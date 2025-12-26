@@ -1,0 +1,6 @@
+Flask
+google-cloud-secret-manager
+google-genai
+fastmcp
+requests
+python-dotenv
