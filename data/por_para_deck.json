@@ -1,0 +1,402 @@
+[
+  {
+    "id": "pp_001",
+    "sentence_before": "Estudié español ",
+    "sentence_after": " tres horas antes de mi clase con el tutor.",
+    "answer": "por",
+    "rule_category": "por_duration",
+    "rule_label": "Duration of time (POR)",
+    "english_hint": "I studied Spanish for three hours before my class with the tutor.",
+    "explanation": "Use 'por' for duration or length of time ('por tres horas')."
+  },
+  {
+    "id": "pp_002",
+    "sentence_before": "Necesito terminar este informe ",
+    "sentence_after": " el viernes a las cinco.",
+    "answer": "para",
+    "rule_category": "para_deadline",
+    "rule_label": "Deadline / Specific future time (PARA)",
+    "english_hint": "I need to finish this report by Friday at five.",
+    "explanation": "Use 'para' for a deadline or specific due date ('para el viernes')."
+  },
+  {
+    "id": "pp_003",
+    "sentence_before": "Compré este regalo ",
+    "sentence_after": " mi madre porque es su cumpleaños.",
+    "answer": "para",
+    "rule_category": "para_recipient",
+    "rule_label": "Recipient / Beneficiary (PARA)",
+    "english_hint": "I bought this gift for my mother because it's her birthday.",
+    "explanation": "Use 'para' when someone is the intended recipient of an object (contrasting pair with 'por' = on behalf of)."
+  },
+  {
+    "id": "pp_004",
+    "sentence_before": "Trabajé el turno de la noche ",
+    "sentence_after": " mi compañero porque estaba enfermo.",
+    "answer": "por",
+    "rule_category": "por_exchange_substitution",
+    "rule_label": "Substitution / On behalf of (POR)",
+    "english_hint": "I worked the night shift for (instead of) my coworker because he was sick.",
+    "explanation": "Use 'por' when doing something in place of or on behalf of someone else."
+  },
+  {
+    "id": "pp_005",
+    "sentence_before": "Mañana salimos ",
+    "sentence_after": " Costa Mujeres muy temprano.",
+    "answer": "para",
+    "rule_category": "para_destination",
+    "rule_label": "Destination (PARA)",
+    "english_hint": "Tomorrow we leave for Costa Mujeres very early.",
+    "explanation": "Use 'para' to indicate a final destination ('salir para + lugar')."
+  },
+  {
+    "id": "pp_006",
+    "sentence_before": "Caminamos ",
+    "sentence_after": " el parque Balboa toda la tarde.",
+    "answer": "por",
+    "rule_category": "por_movement_through",
+    "rule_label": "Movement through / around (POR)",
+    "english_hint": "We walked through/around Balboa Park all afternoon.",
+    "explanation": "Use 'por' for movement through, along, or around a place."
+  },
+  {
+    "id": "pp_007",
+    "sentence_before": "Ahorro dinero ",
+    "sentence_after": " comprar una computadora portátil nueva.",
+    "answer": "para",
+    "rule_category": "para_goal_infinitive",
+    "rule_label": "Purpose / Goal + Infinitive (PARA)",
+    "english_hint": "I am saving money in order to buy a new laptop.",
+    "explanation": "Use 'para' + infinitive to express 'in order to' (purpose or goal)."
+  },
+  {
+    "id": "pp_008",
+    "sentence_before": "Pagué sesenta dólares ",
+    "sentence_after": " el cambio de aceite en el taller mecánico.",
+    "answer": "por",
+    "rule_category": "por_exchange_substitution",
+    "rule_label": "Exchange / Price (POR)",
+    "english_hint": "I paid sixty dollars for the oil change at the mechanic's shop.",
+    "explanation": "Use 'por' for money, trades, and exchanges."
+  },
+  {
+    "id": "pp_009",
+    "sentence_before": "Cancelamos el partido de golf ",
+    "sentence_after": " la lluvia fuerte.",
+    "answer": "por",
+    "rule_category": "por_cause_motive",
+    "rule_label": "Cause / Reason (POR)",
+    "english_hint": "We canceled the golf game because of the heavy rain.",
+    "explanation": "Use 'por' to express the cause or reason something happened ('because of')."
+  },
+  {
+    "id": "pp_010",
+    "sentence_before": "Mi hermana trabaja ",
+    "sentence_after": " una empresa de tecnología en San Diego.",
+    "answer": "para",
+    "rule_category": "para_employment",
+    "rule_label": "Employer / Working for (PARA)",
+    "english_hint": "My sister works for a tech company in San Diego.",
+    "explanation": "Use 'para' to indicate who employs you ('trabajar para + empresa')."
+  },
+  {
+    "id": "pp_011",
+    "sentence_before": "Te envié los apuntes de la clase ",
+    "sentence_after": " correo electrónico.",
+    "answer": "por",
+    "rule_category": "por_means_communication",
+    "rule_label": "Means of communication / transport (POR)",
+    "english_hint": "I sent you the class notes by email.",
+    "explanation": "Use 'por' for the means or channel of communication or travel ('por correo, por teléfono, por avión')."
+  },
+  {
+    "id": "pp_012",
+    "sentence_before": "",
+    "sentence_after": " mí, practicar todos los días es la mejor estrategia.",
+    "answer": "para",
+    "rule_category": "para_opinion_comparison",
+    "rule_label": "Opinion / Point of view (PARA)",
+    "english_hint": "In my opinion, practicing every day is the best strategy.",
+    "explanation": "Use 'para mí' to express a personal opinion ('in my opinion')."
+  },
+  {
+    "id": "pp_013",
+    "sentence_before": "Fuimos al supermercado ",
+    "sentence_after": " café y pan fresco.",
+    "answer": "por",
+    "rule_category": "por_cause_motive",
+    "rule_label": "Object of a search / Fetching (POR)",
+    "english_hint": "We went to the supermarket for (to fetch) coffee and fresh bread.",
+    "explanation": "Use 'ir por' when going to fetch or pick up a specific item (from U2_L8)."
+  },
+  {
+    "id": "pp_014",
+    "sentence_before": "Llevamos el coche al taller ",
+    "sentence_after": " que revisen las llantas.",
+    "answer": "para",
+    "rule_category": "para_goal_infinitive",
+    "rule_label": "Purpose + Subjunctive (PARA QUE)",
+    "english_hint": "We took the car to the shop so that they check the tires.",
+    "explanation": "'Para que' always expresses purpose/goal and triggers the subjunctive."
+  },
+  {
+    "id": "pp_015",
+    "sentence_before": "No dormí bien anoche; ",
+    "sentence_after": " eso estoy muy cansado hoy.",
+    "answer": "por",
+    "rule_category": "por_idiom",
+    "rule_label": "Set Expression (POR ESO)",
+    "english_hint": "I didn't sleep well last night; that's why I'm very tired today.",
+    "explanation": "'Por eso' (therefore / that's why) is a fixed idiomatic expression with 'por'."
+  },
+  {
+    "id": "pp_016",
+    "sentence_before": "",
+    "sentence_after": " ser principiante, pronuncias el español muy bien.",
+    "answer": "para",
+    "rule_category": "para_opinion_comparison",
+    "rule_label": "Comparison / Standard (PARA)",
+    "english_hint": "For a beginner, you pronounce Spanish very well.",
+    "explanation": "Use 'para' when comparing someone against an expected standard ('for a beginner')."
+  },
+  {
+    "id": "pp_017",
+    "sentence_before": "Manejamos a cien kilómetros ",
+    "sentence_after": " hora en la autopista.",
+    "answer": "por",
+    "rule_category": "por_exchange_substitution",
+    "rule_label": "Rate / Unit of measure (POR)",
+    "english_hint": "We drove at 100 kilometers per hour on the highway.",
+    "explanation": "Use 'por' for rates, percentages, and units of measure ('kilómetros por hora')."
+  },
+  {
+    "id": "pp_018",
+    "sentence_before": "La tarea de los mandatos es ",
+    "sentence_after": " mañana sin falta.",
+    "answer": "para",
+    "rule_category": "para_deadline",
+    "rule_label": "Deadline (PARA)",
+    "english_hint": "The commands homework is due tomorrow without fail.",
+    "explanation": "Use 'para' when stating when something is due ('para mañana')."
+  },
+  {
+    "id": "pp_019",
+    "sentence_before": "Vivimos en Madrid ",
+    "sentence_after": " dos años antes de mudarnos a California.",
+    "answer": "por",
+    "rule_category": "por_duration",
+    "rule_label": "Duration of time (POR)",
+    "english_hint": "We lived in Madrid for two years before moving to California.",
+    "explanation": "Use 'por' for elapsed duration of an action ('por dos años')."
+  },
+  {
+    "id": "pp_020",
+    "sentence_before": "Hice el café ",
+    "sentence_after": " todos los invitados en la cocina.",
+    "answer": "para",
+    "rule_category": "para_recipient",
+    "rule_label": "Recipient (PARA)",
+    "english_hint": "I made coffee for all the guests in the kitchen.",
+    "explanation": "Use 'para' when naming the recipients who will receive/enjoy something."
+  },
+  {
+    "id": "pp_021",
+    "sentence_before": "Muchas gracias ",
+    "sentence_after": " ayudarme a sacudir los muebles.",
+    "answer": "por",
+    "rule_category": "por_cause_motive",
+    "rule_label": "Gratitude / Reason (POR)",
+    "english_hint": "Thank you very much for helping me dust the furniture.",
+    "explanation": "Always use 'gracias por' — gratitude points back to the reason/cause."
+  },
+  {
+    "id": "pp_022",
+    "sentence_before": "Este cable sirve ",
+    "sentence_after": " cargar la tableta y el teléfono.",
+    "answer": "para",
+    "rule_category": "para_goal_infinitive",
+    "rule_label": "Function / Purpose (PARA)",
+    "english_hint": "This cable is used for charging the tablet and phone.",
+    "explanation": "Use 'servir para + infinitive' to describe the intended function of an object."
+  },
+  {
+    "id": "pp_023",
+    "sentence_before": "Nos comunicamos ",
+    "sentence_after": " Internet durante la sesión de tutoría.",
+    "answer": "por",
+    "rule_category": "por_means_communication",
+    "rule_label": "Means / Medium (POR)",
+    "english_hint": "We communicated via the Internet during the tutoring session.",
+    "explanation": "Use 'por Internet' for the medium/channel of communication."
+  },
+  {
+    "id": "pp_024",
+    "sentence_before": "El tren de las ocho sale ",
+    "sentence_after": " Los Ángeles en diez minutos.",
+    "answer": "para",
+    "rule_category": "para_destination",
+    "rule_label": "Destination (PARA)",
+    "english_hint": "The eight o'clock train leaves for Los Angeles in ten minutes.",
+    "explanation": "Use 'salir para' for the direction or final destination of travel."
+  },
+  {
+    "id": "pp_025",
+    "sentence_before": "El gato entró a la casa ",
+    "sentence_after": " la ventana del balcón.",
+    "answer": "por",
+    "rule_category": "por_movement_through",
+    "rule_label": "Passage / Through an opening (POR)",
+    "english_hint": "The cat entered the house through the balcony window.",
+    "explanation": "Use 'por' for passing through an opening, doorway, or window."
+  },
+  {
+    "id": "pp_026",
+    "sentence_before": "¡",
+    "sentence_after": " fin logré entender las diferencias del subjuntivo!",
+    "answer": "por",
+    "rule_category": "por_idiom",
+    "rule_label": "Set Expression (POR FIN)",
+    "english_hint": "Finally I managed to understand the subjunctive differences!",
+    "explanation": "'Por fin' (finally / at last) is a fixed expression with 'por'."
+  },
+  {
+    "id": "pp_027",
+    "sentence_before": "Estudio programación ",
+    "sentence_after": " conseguir un mejor puesto.",
+    "answer": "para",
+    "rule_category": "para_goal_infinitive",
+    "rule_label": "Goal + Infinitive (PARA)",
+    "english_hint": "I study programming in order to get a better position.",
+    "explanation": "Use 'para' + infinitive for a forward-looking goal or objective."
+  },
+  {
+    "id": "pp_028",
+    "sentence_before": "Te cambio mi silla vieja ",
+    "sentence_after": " ese estante de madera.",
+    "answer": "por",
+    "rule_category": "por_exchange_substitution",
+    "rule_label": "Trade / Exchange (POR)",
+    "english_hint": "I'll trade you my old chair for that wooden bookshelf.",
+    "explanation": "Use 'por' whenever exchanging one item for another."
+  },
+  {
+    "id": "pp_029",
+    "sentence_before": "Me gusta correr ",
+    "sentence_after": " la playa cada mañana.",
+    "answer": "por",
+    "rule_category": "por_movement_through",
+    "rule_label": "Movement along (POR)",
+    "english_hint": "I like to run along the beach every morning.",
+    "explanation": "Use 'por' for movement along or around an area ('por la playa')."
+  },
+  {
+    "id": "pp_030",
+    "sentence_before": "Hay mucho tráfico; mejor salimos temprano ",
+    "sentence_after": " evitar retrasos.",
+    "answer": "para",
+    "rule_category": "para_goal_infinitive",
+    "rule_label": "Purpose / In order to (PARA)",
+    "english_hint": "There is a lot of traffic; we'd better leave early to avoid delays.",
+    "explanation": "Use 'para evitar' (in order to avoid) — from U2_L13."
+  },
+  {
+    "id": "pp_031",
+    "sentence_before": "¿Hay una gasolinera buena ",
+    "sentence_after": " aquí?",
+    "answer": "por",
+    "rule_category": "por_idiom",
+    "rule_label": "Set Expression (POR AQUÍ)",
+    "english_hint": "Is there a good gas station around here?",
+    "explanation": "'Por aquí' (around here) is a fixed expression for approximate location."
+  },
+  {
+    "id": "pp_032",
+    "sentence_before": "El paquete llegó hoy ",
+    "sentence_after": " la oficina del director.",
+    "answer": "para",
+    "rule_category": "para_recipient",
+    "rule_label": "Recipient / Addressee (PARA)",
+    "english_hint": "The package arrived today for the director's office.",
+    "explanation": "Use 'para' for the intended addressee or recipient of a delivery."
+  },
+  {
+    "id": "pp_033",
+    "sentence_before": "Llegamos tarde a la cena ",
+    "sentence_after": " culpa del tráfico en la autopista.",
+    "answer": "por",
+    "rule_category": "por_cause_motive",
+    "rule_label": "Cause / Fault (POR CULPA DE)",
+    "english_hint": "We arrived late to dinner because of the highway traffic.",
+    "explanation": "'Por culpa de' (because of / due to) always takes 'por'."
+  },
+  {
+    "id": "pp_034",
+    "sentence_before": "Esta casa es demasiado grande ",
+    "sentence_after": " una sola persona.",
+    "answer": "para",
+    "rule_category": "para_opinion_comparison",
+    "rule_label": "Standard / Suitability (PARA)",
+    "english_hint": "This house is too big for just one person.",
+    "explanation": "Use 'para' when evaluating suitability against a standard."
+  },
+  {
+    "id": "pp_035",
+    "sentence_before": "Viajamos a la isla ",
+    "sentence_after": " barco porque el mar estaba tranquilo.",
+    "answer": "por",
+    "rule_category": "por_means_communication",
+    "rule_label": "Means of transportation (POR)",
+    "english_hint": "We traveled to the island by boat because the sea was calm.",
+    "explanation": "Use 'por barco' / 'por tren' / 'por avión' for means of transportation."
+  },
+  {
+    "id": "pp_036",
+    "sentence_before": "Tenemos que pagar el alquiler ",
+    "sentence_after": " el primero de cada mes.",
+    "answer": "para",
+    "rule_category": "para_deadline",
+    "rule_label": "Deadline (PARA)",
+    "english_hint": "We have to pay rent by the first of every month.",
+    "explanation": "Use 'para' for a recurring or specific payment deadline."
+  },
+  {
+    "id": "pp_037",
+    "sentence_before": "Debes revisar los verbos irregulares, ",
+    "sentence_after": " ejemplo: poner, hacer y decir.",
+    "answer": "por",
+    "rule_category": "por_idiom",
+    "rule_label": "Set Expression (POR EJEMPLO)",
+    "english_hint": "You should review irregular verbs, for example: poner, hacer, and decir.",
+    "explanation": "'Por ejemplo' (for example) is a fixed expression with 'por'."
+  },
+  {
+    "id": "pp_038",
+    "sentence_before": "Estuve hablando con mi amigo de México ",
+    "sentence_after": " cuarenta minutos.",
+    "answer": "por",
+    "rule_category": "por_duration",
+    "rule_label": "Duration of time (POR)",
+    "english_hint": "I was talking with my friend from Mexico for forty minutes.",
+    "explanation": "Use 'por' for how long an activity lasted."
+  },
+  {
+    "id": "pp_039",
+    "sentence_before": "Mi primo diseña aplicaciones móviles ",
+    "sentence_after": " un banco internacional.",
+    "answer": "para",
+    "rule_category": "para_employment",
+    "rule_label": "Employer (PARA)",
+    "english_hint": "My cousin designs mobile apps for an international bank.",
+    "explanation": "Use 'para' to name the employer or client organization."
+  },
+  {
+    "id": "pp_040",
+    "sentence_before": "Aunque hace frío, salimos ",
+    "sentence_after": " el aeropuerto a las seis.",
+    "answer": "para",
+    "rule_category": "para_destination",
+    "rule_label": "Destination (PARA)",
+    "english_hint": "Even though it's cold, we're heading for the airport at six.",
+    "explanation": "Use 'salir para' when heading toward a destination."
+  }
+]

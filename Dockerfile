@@ -6,6 +6,8 @@ RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r re
 
 COPY app.py tutor.py voice.py geo_context.py session_logger.py ingest_lessons.py mcp_server.py SKILLS.md ./
 COPY templates ./templates
+COPY activities ./activities
+COPY data ./data
 
 ENV PORT=8080
 EXPOSE 8080

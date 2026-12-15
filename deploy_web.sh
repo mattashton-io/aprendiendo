@@ -65,7 +65,7 @@ gcloud builds submit "${REPO_ROOT}" \
   --substitutions="_IMAGE_URI=${IMAGE_URI}" \
   --project="${PROJECT_ID}" --quiet
 
-echo "==> 7. Deploying ${SERVICE_NAME} to Cloud Run (${REGION}) with native IAP..."
+echo "==> 7. Deploying ${SERVICE_NAME} to Cloud Run (${REGION}) behind Global LB + IAP..."
 gcloud beta run deploy "${SERVICE_NAME}" \
   --image="${IMAGE_URI}" \
   --region="${REGION}" \
@@ -73,16 +73,16 @@ gcloud beta run deploy "${SERVICE_NAME}" \
   --service-account="${SA_EMAIL}" \
   --memory=1Gi \
   --timeout=180 \
-  --iap \
+  --ingress=internal-and-cloud-load-balancing \
+  --no-iap \
   --set-env-vars="GCP_PROJECT_ID=${PROJECT_ID},GCS_LESSONS_BUCKET=${BUCKET_NAME}" \
   --set-secrets="GEMINI_API_KEY=gemini-api-key:latest,MAPS_API_KEY=maps-api-key:latest" \
   --project="${PROJECT_ID}" --quiet
 
-echo "==> 8. Granting IAP Web App User access to ${IAP_USER}..."
-gcloud beta iap web add-iam-policy-binding \
-  --resource-type=cloud-run \
-  --service="${SERVICE_NAME}" \
-  --region="${REGION}" \
+echo "==> 8. Ensuring LB Backend IAP access for ${IAP_USER}..."
+gcloud iap web add-iam-policy-binding \
+  --resource-type=backend-services \
+  --service="aprendiendo-web-backend" \
   --member="user:${IAP_USER}" \
   --role="roles/iap.httpsResourceAccessor" \
   --project="${PROJECT_ID}" --quiet || true
