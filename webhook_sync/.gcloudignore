@@ -1,0 +1,10 @@
+.git/
+.venv/
+.agent/
+.claude/
+.vscode/
+lessons/
+__pycache__/
+*.pyc
+.DS_Store
+.env

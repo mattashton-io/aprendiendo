@@ -9,10 +9,13 @@ load_dotenv()
 
 mcp = FastMCP("aprendiendo_mcp")
 
+TRANSLATE_MODEL = os.getenv("GEMINI_TRANSLATE_MODEL", "gemini-4-hydrogen")
+TRANSLATE_THINKING_LEVEL = os.getenv("GEMINI_TRANSLATE_THINKING_LEVEL", "low")
+
 def get_secret(secret_name):
     """Fetch a secret from Secret Manager or environment variable"""
+    env_name = secret_name.split('/')[-1].upper()
     # Try environment variable first for ease of local dev
-    # env_name = secret_name.split('/')[-1].upper()
     # if os.getenv(env_name):
     #     return os.getenv(env_name)
     
@@ -29,7 +32,16 @@ def get_maps_api_key():
     return get_secret("projects/396631018769/secrets/stay-classy-sd-v2-weather/versions/latest")
 
 def get_gemini_api_key():
-    return get_secret("projects/396631018769/secrets/optics-app-gemini/versions/latest")
+    if os.getenv("GEMINI_API_KEY"):
+        return os.getenv("GEMINI_API_KEY")
+    key = get_secret("projects/396631018769/secrets/optics-app-gemini/versions/latest")
+    if key:
+        return key
+    try:
+        from ingest_lessons import resolve_gemini_api_key
+        return resolve_gemini_api_key()
+    except Exception:
+        return None
 
 def geocode_location(location: str):
     """Helper to geocode a location string using Google Maps Geocoding API"""
@@ -125,7 +137,7 @@ def get_nearby_landmarks(location: str, type: str = "park"):
 @mcp.tool()
 def translate_to_spanish(text: str):
     """
-    Translates context strings or phrases to Spanish using Gemini.
+    Translates context strings or phrases to Spanish using Gemini 4 Hydrogen.
     """
     try:
         api_key = get_gemini_api_key()
@@ -133,11 +145,16 @@ def translate_to_spanish(text: str):
             return {"error": "Gemini API Key not found"}
             
         client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
-            model="gemini-2.0-flash-exp",
-            contents=f"Translate the following English text to natural Spanish for a language tutor: {text}"
+        interaction = client.interactions.create(
+            model=TRANSLATE_MODEL,
+            system_instruction="You are a concise Spanish translator for a language tutor. Return only the natural Spanish translation.",
+            input=f"Translate the following English text to natural Spanish: {text}",
+            generation_config={
+                "thinking_level": TRANSLATE_THINKING_LEVEL,
+            },
+            store=False,
         )
-        return {"translated_text": response.text.strip()}
+        return {"translated_text": (interaction.output_text or "").strip()}
     except Exception as e:
         return {"error": str(e)}
 
