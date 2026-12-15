@@ -4,31 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aprendiendo - Tu Tutor de Español</title>
+  <title>Aprendiendo — Spanish Coaching Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Outfit', sans-serif;
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      background: linear-gradient(135deg, #eef2ff 0%, #dbeafe 50%, #e0e7ff 100%);
     }
 
     .glass {
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .message-bubble {
-      max-width: 80%;
-      border-radius: 20px;
+      max-width: 82%;
+      border-radius: 18px;
       padding: 12px 16px;
-      margin-bottom: 8px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      margin-bottom: 6px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      white-space: pre-wrap;
     }
 
     .user-message {
-      background-color: #3b82f6;
+      background-color: #2563eb;
       color: white;
       align-self: flex-end;
       border-bottom-right-radius: 4px;
@@ -36,83 +37,135 @@
 
     .tutor-message {
       background-color: white;
-      color: #1f2937;
+      color: #1e293b;
       align-self: flex-start;
       border-bottom-left-radius: 4px;
+    }
+
+    .mode-pill.active {
+      background-color: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .live-pulse {
+      animation: pulse 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
     }
   </style>
 </head>
 
 <body class="h-screen flex flex-col">
   <!-- Header -->
-  <header class="p-4 glass shadow-sm z-10">
-    <div class="max-w-4xl mx-auto flex justify-between items-center">
-      <h1 class="text-2xl font-bold text-blue-800">Aprendiendo 🇪🇸</h1>
-      <div class="flex items-center gap-4">
-        <select id="personality-select"
-          class="bg-white/50 border border-blue-200 rounded-lg px-2 py-1 text-sm focus:outline-none">
-          <option value="coach">Coach Sofía (SKILLS.md)</option>
-          <option value="casual">Casual (Mexico City)</option>
-          <option value="formal">Formal (Madrid)</option>
-        </select>
-        <button id="skills-btn" title="View learning progress (SKILLS.md)"
-          class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg text-sm font-medium border border-emerald-200 transition-all">
-          📈 Progress
-        </button>
-        <button id="reset-btn" title="Reset conversation"
-          class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-lg text-sm border border-gray-200 transition-all">
-          ↺
-        </button>
-        <div id="context-chips" class="flex gap-2 text-sm font-medium">
-          <span id="loc-chip" class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full border border-blue-200">📍
-            Loading...</span>
+  <header class="p-3 glass shadow-sm z-10">
+    <div class="max-w-5xl mx-auto flex flex-col gap-2">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center gap-2">
+          <h1 class="text-xl font-bold text-blue-900">Aprendiendo 🇪🇸</h1>
+          <span id="live-badge" class="hidden text-xs font-semibold bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full live-pulse">
+            ● LIVE CALL
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="personality-select"
+            class="bg-white border border-blue-200 rounded-lg px-2.5 py-1 text-sm font-medium focus:outline-none">
+            <option value="coach">Coach Sofía (SKILLS.md)</option>
+            <option value="casual">Mateo (Mexico City)</option>
+            <option value="formal">Profesora Elena (Madrid)</option>
+          </select>
+
+          <button id="geo-btn" title="Use browser GPS location"
+            class="bg-blue-50 hover:bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full text-xs font-medium border border-blue-200 transition-all">
+            📍 <span id="loc-chip">San Diego, CA</span>
+          </button>
+
           <span id="weather-chip"
-            class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full border border-orange-200">☁️
-            --°F</span>
+            class="bg-amber-50 text-amber-800 px-2.5 py-1 rounded-full text-xs font-medium border border-amber-200">
+            ☀️ --°F
+          </span>
+
+          <button id="skills-btn" title="View learning progress (SKILLS.md)"
+            class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-emerald-200 transition-all">
+            📈 Progress
+          </button>
+
+          <button id="save-session-btn" title="Save session summary to GCS & Obsidian"
+            class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-indigo-200 transition-all">
+            💾 Save Session
+          </button>
+
+          <button id="reset-btn" title="Reset conversation"
+            class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-lg text-xs border border-gray-200 transition-all">
+            ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- Activity Mode Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-blue-100/80">
+        <div id="mode-pills" class="flex flex-wrap gap-1.5 text-xs font-medium">
+          <button data-mode="conversation" class="mode-pill active px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">💬 Chat</button>
+          <button data-mode="drill" class="mode-pill px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">🎯 Drill</button>
+          <button data-mode="escuchar" class="mode-pill px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">🎧 Escuchar</button>
+          <button data-mode="roleplay" class="mode-pill px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">🎭 Roleplay</button>
+          <button data-mode="critique" class="mode-pill px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">✍️ Critique</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-1 text-xs text-slate-600 cursor-pointer select-none">
+            <input type="checkbox" id="auto-speak-toggle" class="rounded text-blue-600">
+            🔊 Auto-Voice
+          </label>
+          <button id="live-call-btn"
+            class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition-all">
+            🎙️ Start Live Call
+          </button>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="hidden max-w-5xl mx-auto w-full px-4 pt-2">
+    <div id="toast-text" class="bg-indigo-900 text-white text-xs px-4 py-2 rounded-xl shadow"></div>
+  </div>
+
   <!-- Skills Drawer -->
-  <section id="skills-panel" class="hidden max-w-4xl mx-auto w-full px-4 pt-3">
-    <div class="glass rounded-2xl p-4 max-h-64 overflow-y-auto text-sm text-gray-800 whitespace-pre-wrap shadow-md" id="skills-content">
+  <section id="skills-panel" class="hidden max-w-5xl mx-auto w-full px-4 pt-3">
+    <div class="glass rounded-2xl p-4 max-h-64 overflow-y-auto text-xs text-gray-800 whitespace-pre-wrap shadow-md" id="skills-content">
       Loading SKILLS.md...
     </div>
   </section>
 
   <!-- Chat Area -->
-  <main id="chat-window" class="flex-1 overflow-y-auto p-4 max-w-4xl mx-auto w-full flex flex-col gap-2">
-    <!-- Messages will appear here -->
+  <main id="chat-window" class="flex-1 overflow-y-auto p-4 max-w-5xl mx-auto w-full flex flex-col gap-2">
     <div class="tutor-message message-bubble">
-      ¡Hola! Soy tu tutor de español. ¿Cómo estás hoy? (Hello! I am your Spanish tutor. How are you today?)
+      ¡Hola, Matt! Soy Coach Sofía. ¿Listo para practicar hoy? Elige un modo arriba (Chat, Drill, Escuchar, Roleplay, Critique) o inicia una llamada en vivo con 🎙️ Live Call.
     </div>
   </main>
 
   <!-- Input Area -->
-  <footer class="p-4 glass border-t border-gray-200">
-    <div class="max-w-4xl mx-auto">
-      <div id="help-box"
-        class="hidden mb-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800 animate-pulse">
-        <!-- Translation help goes here -->
-      </div>
-      <div class="flex gap-2">
-        <input type="text" id="user-input" placeholder="Escribe algo en español..."
-          class="flex-1 p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 glass shadow-inner">
+  <footer class="p-3 glass border-t border-gray-200">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex gap-2 items-center">
+        <button id="ptt-btn" title="Hold or click to dictate in Spanish (Gemini 3.5 Transcribe)"
+          class="bg-slate-100 hover:bg-slate-200 text-slate-800 p-3 rounded-xl border border-slate-300 shadow-sm transition-all">
+          🎤
+        </button>
+        <input type="text" id="user-input" placeholder="Escribe o dicta en español..."
+          class="flex-1 p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white shadow-inner text-sm">
         <button id="send-btn"
-          class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-xl shadow-md transition-all active:scale-95">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-          </svg>
-        </button>
-        <button id="help-btn" title="Help with translation"
-          class="bg-purple-100 hover:bg-purple-200 text-purple-700 p-3 rounded-xl border border-purple-200 shadow-sm transition-all">
-          💡
+          class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl shadow-md transition-all active:scale-95 text-sm font-semibold">
+          Send
         </button>
       </div>
-      <div class="mt-2 text-xs text-gray-400 text-center">
-        Conversational Spanish powered by Gemini 4 & Real-time context.
+      <div class="mt-1.5 text-[11px] text-slate-500 text-center">
+        Powered by Gemini 4 & 4 Live · Real-time Maps/Weather Context · Synced to GCS & Obsidian
       </div>
     </div>
   </footer>
@@ -121,34 +174,163 @@
     const chatWindow = document.getElementById('chat-window');
     const userInput = document.getElementById('user-input');
     const sendBtn = document.getElementById('send-btn');
-    const helpBtn = document.getElementById('help-btn');
-    const helpBox = document.getElementById('help-box');
+    const pttBtn = document.getElementById('ptt-btn');
+    const liveCallBtn = document.getElementById('live-call-btn');
+    const liveBadge = document.getElementById('live-badge');
+    const autoSpeakToggle = document.getElementById('auto-speak-toggle');
     const locChip = document.getElementById('loc-chip');
+    const geoBtn = document.getElementById('geo-btn');
     const weatherChip = document.getElementById('weather-chip');
     const personalitySelect = document.getElementById('personality-select');
     const skillsBtn = document.getElementById('skills-btn');
     const skillsPanel = document.getElementById('skills-panel');
     const skillsContent = document.getElementById('skills-content');
+    const saveSessionBtn = document.getElementById('save-session-btn');
     const resetBtn = document.getElementById('reset-btn');
+    const toastBanner = document.getElementById('toast-banner');
+    const toastText = document.getElementById('toast-text');
 
-    const sessionId = crypto.randomUUID ? crypto.randomUUID() : `sess-${Date.now()}`;
-    let lastTutorResponse = "";
+    let sessionId = crypto.randomUUID ? crypto.randomUUID() : `sess-${Date.now()}`;
     let previousInteractionId = null;
+    let currentMode = 'conversation';
+    let currentLocation = 'San Diego, CA';
+    let currentCoords = { lat: null, lng: null };
+    let lastUserText = '';
+    let liveTurnsBuffer = [];
+    let currentAudio = null;
 
-    async function sendMessage() {
-      const message = userInput.value.trim();
+    function showToast(msg, ms = 4000) {
+      toastText.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      setTimeout(() => toastBanner.classList.add('hidden'), ms);
+    }
+
+    function addMessage(text, sender, meta = {}) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex flex-col ${sender === 'user' ? 'items-end' : 'items-start'}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = `${sender}-message message-bubble`;
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+
+      if (sender === 'tutor' && !meta.isSystem) {
+        const actions = document.createElement('div');
+        actions.className = 'flex gap-1.5 ml-1 mb-1 text-[11px]';
+
+        const playBtn = document.createElement('button');
+        playBtn.className = 'px-2 py-0.5 rounded-full bg-white/90 hover:bg-blue-50 border border-slate-200 text-slate-700';
+        playBtn.textContent = '▶ Play';
+        playBtn.onclick = () => playTTS(text, false, playBtn);
+
+        const slowBtn = document.createElement('button');
+        slowBtn.className = 'px-2 py-0.5 rounded-full bg-white/90 hover:bg-blue-50 border border-slate-200 text-slate-700';
+        slowBtn.textContent = '🐢 Slow';
+        slowBtn.onclick = () => playTTS(text, true, slowBtn);
+
+        const explainBtn = document.createElement('button');
+        explainBtn.className = 'px-2 py-0.5 rounded-full bg-white/90 hover:bg-purple-50 border border-slate-200 text-purple-700';
+        explainBtn.textContent = '❓ Explain';
+
+        const explainBox = document.createElement('div');
+        explainBox.className = 'hidden mt-1 max-w-[82%] p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 whitespace-pre-wrap';
+
+        explainBtn.onclick = async () => {
+          if (!explainBox.classList.contains('hidden')) {
+            explainBox.classList.add('hidden');
+            return;
+          }
+          explainBox.textContent = 'Analyzing grammar...';
+          explainBox.classList.remove('hidden');
+          try {
+            const r = await fetch('/tutor/explain', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user_text: meta.userText || '', tutor_text: text })
+            });
+            const d = await r.json();
+            explainBox.textContent = d.explanation || d.error || 'No explanation available.';
+          } catch (e) {
+            explainBox.textContent = 'Could not load grammar explanation.';
+          }
+        };
+
+        actions.appendChild(playBtn);
+        actions.appendChild(slowBtn);
+        actions.appendChild(explainBtn);
+        wrapper.appendChild(actions);
+        wrapper.appendChild(explainBox);
+      }
+
+      chatWindow.appendChild(wrapper);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+      return bubble;
+    }
+
+    async function playTTS(text, slow = false, btn = null) {
+      const origLabel = btn ? btn.textContent : '';
+      if (btn) btn.textContent = '⏳...';
+      try {
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        const resp = await fetch('/voice/speak', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text,
+            personality: personalitySelect.value,
+            slow
+          })
+        });
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          showToast(`TTS error: ${err.error || resp.status}`);
+          return;
+        }
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        currentAudio = new Audio(url);
+        currentAudio.onended = () => URL.revokeObjectURL(url);
+        await currentAudio.play();
+      } catch (e) {
+        showToast('Audio playback failed.');
+      } finally {
+        if (btn) btn.textContent = origLabel;
+      }
+    }
+
+    function updateContext(context) {
+      if (context && !context.error) {
+        if (context.location) {
+          currentLocation = context.location;
+          locChip.textContent = context.location.split(',')[0];
+        }
+        if (context.temperature) {
+          const temp = Math.round(context.temperature.degrees);
+          const unit = (context.temperature.unit || 'F').charAt(0);
+          const desc = context.description ? context.description.text : '';
+          weatherChip.textContent = `🌡️ ${temp}°${unit} ${desc}`;
+        }
+      }
+    }
+
+    async function sendMessage(overrideText = null, modality = 'text') {
+      const message = (overrideText !== null ? overrideText : userInput.value).trim();
       if (!message) return;
 
+      lastUserText = message;
       addMessage(message, 'user');
-      userInput.value = '';
-      helpBox.classList.add('hidden');
+      if (overrideText === null) userInput.value = '';
 
       try {
         const payload = {
-          message: message,
-          location: "San Diego, CA",
+          message,
+          location: currentLocation,
+          lat: currentCoords.lat,
+          lng: currentCoords.lng,
           personality: personalitySelect.value,
-          session_id: sessionId
+          activity_mode: currentMode,
+          session_id: sessionId,
+          input_modality: modality
         };
         if (previousInteractionId) {
           payload.previous_interaction_id = previousInteractionId;
@@ -159,54 +341,293 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-
         const data = await response.json();
 
         if (data.response) {
-          addMessage(data.response, 'tutor');
-          lastTutorResponse = data.response;
-          if (data.interaction_id) {
-            previousInteractionId = data.interaction_id;
-          }
+          addMessage(data.response, 'tutor', { userText: message });
+          if (data.interaction_id) previousInteractionId = data.interaction_id;
           updateContext(data.context);
+          if (autoSpeakToggle.checked || currentMode === 'escuchar') {
+            playTTS(data.response, false);
+          }
         } else if (data.error) {
-          addMessage("Error: " + data.error, 'tutor');
+          addMessage('Error: ' + data.error, 'tutor', { isSystem: true });
         }
       } catch (error) {
-        addMessage("Error connecting to tutor.", 'tutor');
+        addMessage('Error connecting to tutor.', 'tutor', { isSystem: true });
       }
     }
 
-    function addMessage(text, sender) {
-      const div = document.createElement('div');
-      div.className = `${sender}-message message-bubble animate-in slide-in-from-bottom`;
-      div.textContent = text;
-      chatWindow.appendChild(div);
-      chatWindow.scrollTop = chatWindow.scrollHeight;
-    }
-
-    function updateContext(context) {
-      if (context && !context.error) {
-        locChip.textContent = `📍 ${context.location.split(',')[0]}`;
-        if (context.temperature) {
-          const temp = Math.round(context.temperature.degrees);
-          const desc = context.description.text;
-          weatherChip.textContent = `🌡️ ${temp}°${context.temperature.unit.charAt(0)} ${desc}`;
+    // Activity Mode Switching
+    document.querySelectorAll('.mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        previousInteractionId = null;
+        showToast(`Switched to ${btn.textContent} mode.`);
+        if (currentMode === 'drill' || currentMode === 'escuchar' || currentMode === 'roleplay') {
+          sendMessage(`(Start a ${currentMode} activity now)`, 'system');
         }
+      });
+    });
+
+    // Browser GPS Geolocation (with manual city fallback)
+    geoBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        const manual = prompt('Enter your city (e.g., San Diego, CA):', currentLocation);
+        if (manual) { currentLocation = manual; currentCoords = { lat: null, lng: null }; refreshContext(); }
+        return;
       }
+      locChip.textContent = 'Locating...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          refreshContext();
+          showToast('Updated context using your live GPS location.');
+        },
+        () => {
+          const manual = prompt('Location permission denied. Enter city manually:', currentLocation);
+          if (manual) { currentLocation = manual; currentCoords = { lat: null, lng: null }; refreshContext(); }
+          else { locChip.textContent = currentLocation.split(',')[0]; }
+        },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    });
+
+    async function refreshContext() {
+      try {
+        const r = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: '(context refresh)',
+            location: currentLocation,
+            lat: currentCoords.lat,
+            lng: currentCoords.lng,
+            personality: personalitySelect.value,
+            activity_mode: currentMode,
+            session_id: sessionId,
+            context_only: true
+          })
+        });
+        const d = await r.json();
+        updateContext(d.context);
+      } catch (e) {}
     }
 
-    function toggleHelp() {
-      if (lastTutorResponse) {
-        helpBox.textContent = `Hint: If you're stuck, look for keywords. The tutor is speaking about ${locChip.textContent}.`;
-        helpBox.classList.toggle('hidden');
+    // Push-to-Talk (Gemini 3.5 Transcribe)
+    let mediaRecorder = null;
+    let audioChunks = [];
+    pttBtn.addEventListener('click', async () => {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        pttBtn.textContent = '⏳';
+        pttBtn.classList.remove('bg-red-500', 'text-white');
+        return;
       }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          const fd = new FormData();
+          fd.append('audio', blob, 'speech.webm');
+          try {
+            const r = await fetch('/voice/transcribe', { method: 'POST', body: fd });
+            const d = await r.json();
+            if (d.transcript) {
+              await sendMessage(d.transcript, 'voice');
+            } else {
+              showToast(`Transcription error: ${d.error || 'empty'}`);
+            }
+          } catch (e) {
+            showToast('Failed to transcribe audio.');
+          } finally {
+            pttBtn.textContent = '🎤';
+          }
+        };
+        mediaRecorder.start();
+        pttBtn.textContent = '⏹';
+        pttBtn.classList.add('bg-red-500', 'text-white');
+      } catch (e) {
+        showToast('Microphone permission denied.');
+      }
+    });
+
+    // Gemini 4 Live Real-Time Bidirectional Voice Call (Ephemeral Token WebSocket)
+    let liveWs = null;
+    let liveAudioCtx = null;
+    let liveMicStream = null;
+    let liveProcessor = null;
+    let livePlayTime = 0;
+    let pendingLiveUser = '';
+    let pendingLiveTutor = '';
+
+    function float32ToInt16Base64(float32Arr) {
+      const int16 = new Int16Array(float32Arr.length);
+      for (let i = 0; i < float32Arr.length; i++) {
+        const s = Math.max(-1, Math.min(1, float32Arr[i]));
+        int16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+      }
+      const bytes = new Uint8Array(int16.buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
     }
 
-    sendBtn.addEventListener('click', sendMessage);
-    userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
-    helpBtn.addEventListener('click', toggleHelp);
-    personalitySelect.addEventListener('change', () => { previousInteractionId = null; });
+    function playPcm24kChunk(base64Data) {
+      if (!liveAudioCtx) return;
+      const binary = atob(base64Data);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const int16 = new Int16Array(bytes.buffer);
+      const float32 = new Float32Array(int16.length);
+      for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768.0;
+
+      const buffer = liveAudioCtx.createBuffer(1, float32.length, 24000);
+      buffer.copyToChannel(float32, 0);
+      const src = liveAudioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(liveAudioCtx.destination);
+      const startAt = Math.max(liveAudioCtx.currentTime, livePlayTime);
+      src.start(startAt);
+      livePlayTime = startAt + buffer.duration;
+    }
+
+    function stopLiveCall() {
+      if (liveProcessor) { liveProcessor.disconnect(); liveProcessor = null; }
+      if (liveMicStream) { liveMicStream.getTracks().forEach(t => t.stop()); liveMicStream = null; }
+      if (liveWs) { try { liveWs.close(); } catch (e) {} liveWs = null; }
+      if (liveAudioCtx) { try { liveAudioCtx.close(); } catch (e) {} liveAudioCtx = null; }
+      liveCallBtn.textContent = '🎙️ Start Live Call';
+      liveCallBtn.classList.remove('bg-slate-800');
+      liveCallBtn.classList.add('bg-rose-600');
+      liveBadge.classList.add('hidden');
+    }
+
+    liveCallBtn.addEventListener('click', async () => {
+      if (liveWs) {
+        stopLiveCall();
+        showToast('Live Call ended. Click 💾 Save Session to log transcripts to GCS & Obsidian.');
+        return;
+      }
+      liveCallBtn.textContent = '⏳ Connecting...';
+      try {
+        const resp = await fetch('/voice/live-token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            personality: personalitySelect.value,
+            activity_mode: currentMode,
+            location: currentLocation,
+            lat: currentCoords.lat,
+            lng: currentCoords.lng
+          })
+        });
+        const tok = await resp.json();
+        if (!resp.ok || !tok.ws_url) {
+          throw new Error(tok.error || 'Failed to mint Live API token');
+        }
+
+        liveMicStream = await navigator.mediaDevices.getUserMedia({ audio: { sampleRate: 16000, channelCount: 1 } });
+        liveAudioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+        livePlayTime = 0;
+
+        liveWs = new WebSocket(tok.ws_url);
+        liveWs.onopen = () => {
+          liveWs.send(JSON.stringify({ setup: { model: tok.model } }));
+          liveCallBtn.textContent = '⏹ End Live Call';
+          liveCallBtn.classList.remove('bg-rose-600');
+          liveCallBtn.classList.add('bg-slate-800');
+          liveBadge.classList.remove('hidden');
+          showToast('Connected to Gemini 4 Live — start speaking in Spanish!');
+
+          const src = liveAudioCtx.createMediaStreamSource(liveMicStream);
+          liveProcessor = liveAudioCtx.createScriptProcessor(4096, 1, 1);
+          liveProcessor.onaudioprocess = (ev) => {
+            if (!liveWs || liveWs.readyState !== WebSocket.OPEN) return;
+            const b64 = float32ToInt16Base64(ev.inputBuffer.getChannelData(0));
+            liveWs.send(JSON.stringify({
+              realtimeInput: { audio: { mimeType: 'audio/pcm;rate=16000', data: b64 } }
+            }));
+          };
+          src.connect(liveProcessor);
+          liveProcessor.connect(liveAudioCtx.destination);
+        };
+
+        liveWs.onmessage = async (event) => {
+          const raw = event.data instanceof Blob ? await event.data.text() : event.data;
+          const msg = JSON.parse(raw);
+          const sc = msg.serverContent;
+          if (!sc) return;
+
+          if (sc.inputTranscription && sc.inputTranscription.text) {
+            pendingLiveUser += sc.inputTranscription.text;
+          }
+          if (sc.outputTranscription && sc.outputTranscription.text) {
+            pendingLiveTutor += sc.outputTranscription.text;
+          }
+          if (sc.modelTurn && sc.modelTurn.parts) {
+            for (const part of sc.modelTurn.parts) {
+              if (part.inlineData && part.inlineData.data) {
+                playPcm24kChunk(part.inlineData.data);
+              }
+            }
+          }
+          if (sc.turnComplete) {
+            const u = pendingLiveUser.trim();
+            const a = pendingLiveTutor.trim();
+            if (u) addMessage(u, 'user');
+            if (a) addMessage(a, 'tutor', { userText: u });
+            if (u || a) liveTurnsBuffer.push({ user: u, tutor: a, modality: 'voice_live' });
+            pendingLiveUser = '';
+            pendingLiveTutor = '';
+          }
+        };
+
+        liveWs.onerror = () => { showToast('Live WebSocket error.'); stopLiveCall(); };
+        liveWs.onclose = () => { stopLiveCall(); };
+      } catch (e) {
+        showToast(`Live Call failed: ${e.message}`);
+        stopLiveCall();
+      }
+    });
+
+    // Save Session -> GCS + Obsidian reflection
+    saveSessionBtn.addEventListener('click', async () => {
+      saveSessionBtn.textContent = '⏳ Saving...';
+      try {
+        const r = await fetch('/tutor/session/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            session_id: sessionId,
+            personality: personalitySelect.value,
+            activity_mode: currentMode,
+            location: currentLocation,
+            extra_turns: liveTurnsBuffer,
+            refresh_skills: false
+          })
+        });
+        const d = await r.json();
+        if (d.status === 'saved') {
+          liveTurnsBuffer = [];
+          previousInteractionId = null;
+          sessionId = crypto.randomUUID ? crypto.randomUUID() : `sess-${Date.now()}`;
+          showToast(`Saved ${d.turns_saved} turns to GCS (${d.gcs_path}). Run sync_obsidian.py to pull into Obsidian!`, 6000);
+        } else {
+          showToast(d.message || d.error || 'Nothing to save yet.');
+        }
+      } catch (e) {
+        showToast('Failed to save session.');
+      } finally {
+        saveSessionBtn.textContent = '💾 Save Session';
+      }
+    });
 
     skillsBtn.addEventListener('click', async () => {
       skillsPanel.classList.toggle('hidden');
@@ -223,29 +644,21 @@
 
     resetBtn.addEventListener('click', async () => {
       previousInteractionId = null;
+      liveTurnsBuffer = [];
       await fetch('/tutor/reset', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ session_id: sessionId })
       });
-      addMessage('🔄 Session reset. ¡Empecemos de nuevo!', 'tutor');
+      addMessage('🔄 Session reset. ¡Empecemos de nuevo!', 'tutor', { isSystem: true });
     });
 
-    // Initial context load (skip model call)
+    sendBtn.addEventListener('click', () => sendMessage());
+    userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+    personalitySelect.addEventListener('change', () => { previousInteractionId = null; });
+
     window.addEventListener('load', () => {
-      fetch('/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: "(Starting session)",
-          location: "San Diego, CA",
-          personality: personalitySelect.value,
-          session_id: sessionId,
-          context_only: true
-        })
-      }).then(r => r.json()).then(data => {
-        updateContext(data.context);
-      });
+      refreshContext();
     });
   </script>
 </body>

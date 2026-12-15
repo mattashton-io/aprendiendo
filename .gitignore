@@ -21,5 +21,9 @@ venv/
 .DS_Store
 tasks.md
 
+# Obsidian vault & local config (synced via GCS, never committed)
+.obsidian/
+vault/
+
 # Local media / raw lesson artifacts (synced to GCS)
 lessons/

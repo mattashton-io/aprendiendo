@@ -1,0 +1,12 @@
+.git/
+.venv/
+.agent/
+.claude/
+.vscode/
+.obsidian/
+vault/
+lessons/
+__pycache__/
+*.pyc
+.DS_Store
+.env
