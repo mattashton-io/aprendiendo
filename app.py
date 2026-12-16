@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, render_template, request
 
-from activities.por_para import PorParaEngine
+from activities.practice_engine import PRACTICE_MODULES, PracticeRegistry
 from geo_context import get_environment_context
 from tutor import ACTIVITY_MODES, TUTOR_PERSONAS, TutorRole
 from voice import VoiceService
@@ -11,10 +11,10 @@ load_dotenv()
 
 app = Flask(__name__)
 
-# Single TutorRole, VoiceService & PorParaEngine instances own all interactions and activities
+# Single TutorRole, VoiceService & PracticeRegistry instances own all interactions and activities
 tutor = TutorRole()
 voice = VoiceService(api_key=tutor.api_key)
-por_para_engine = PorParaEngine(bucket_name=tutor.bucket_name, project_id=tutor.project_id)
+practice_registry = PracticeRegistry(bucket_name=tutor.bucket_name, project_id=tutor.project_id)
 
 
 def _extract_iap_email() -> str:
@@ -209,35 +209,53 @@ def tutor_skills():
     )
 
 
-@app.route("/activities/por-para/next", methods=["GET"])
-def por_para_next():
+def _normalize_module_id(module_id: str) -> str:
+    return "por_para" if module_id == "por-para" else module_id
+
+
+@app.route("/activities/modules", methods=["GET"])
+def activities_modules():
+    return jsonify({"modules": practice_registry.list_modules()})
+
+
+@app.route("/activities/<module_id>/next", methods=["GET"])
+def activity_next(module_id: str):
+    mid = _normalize_module_id(module_id)
+    if mid not in PRACTICE_MODULES:
+        return jsonify({"error": f"Unknown activity module: {module_id}"}), 404
     exclude_id = request.args.get("exclude_id")
     try:
-        return jsonify(por_para_engine.get_next_card(exclude_id=exclude_id))
+        return jsonify(practice_registry.get(mid).get_next_card(exclude_id=exclude_id))
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
 
-@app.route("/activities/por-para/answer", methods=["POST"])
-def por_para_answer():
+@app.route("/activities/<module_id>/answer", methods=["POST"])
+def activity_answer(module_id: str):
+    mid = _normalize_module_id(module_id)
+    if mid not in PRACTICE_MODULES:
+        return jsonify({"error": f"Unknown activity module: {module_id}"}), 404
     payload = request.get_json(silent=True) or {}
     card_id = payload.get("card_id", "")
     choice = payload.get("choice", "")
     try:
-        return jsonify(por_para_engine.submit_answer(card_id=card_id, choice=choice))
+        return jsonify(practice_registry.get(mid).submit_answer(card_id=card_id, choice=choice))
     except (ValueError, KeyError) as e:
         return jsonify({"error": str(e)}), 400
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
 
-@app.route("/activities/por-para/generate", methods=["POST"])
-def por_para_generate():
+@app.route("/activities/<module_id>/generate", methods=["POST"])
+def activity_generate(module_id: str):
+    mid = _normalize_module_id(module_id)
+    if mid not in PRACTICE_MODULES:
+        return jsonify({"error": f"Unknown activity module: {module_id}"}), 404
     payload = request.get_json(silent=True) or {}
     count = min(int(payload.get("count", 5)), 10)
     location = payload.get("location", "San Diego, CA")
     try:
-        res = por_para_engine.generate_adaptive_cards(
+        res = practice_registry.get(mid).generate_adaptive_cards(
             genai_client=tutor.genai_client,
             count=count,
             location=location,
@@ -247,12 +265,15 @@ def por_para_generate():
         return jsonify({"error": str(e)}), 500
 
 
-@app.route("/activities/por-para/save-log", methods=["POST"])
-def por_para_save_log():
+@app.route("/activities/<module_id>/save-log", methods=["POST"])
+def activity_save_log(module_id: str):
+    mid = _normalize_module_id(module_id)
+    if mid not in PRACTICE_MODULES:
+        return jsonify({"error": f"Unknown activity module: {module_id}"}), 404
     payload = request.get_json(silent=True) or {}
     round_items = payload.get("round_items") or []
     try:
-        return jsonify(por_para_engine.save_round_log(round_items))
+        return jsonify(practice_registry.get(mid).save_round_log(round_items))
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

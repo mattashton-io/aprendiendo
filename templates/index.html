@@ -114,7 +114,7 @@
           <button data-mode="escuchar" class="mode-pill px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">🎧 Escuchar</button>
           <button data-mode="roleplay" class="mode-pill px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">🎭 Roleplay</button>
           <button data-mode="critique" class="mode-pill px-3 py-1 rounded-full border border-blue-200 bg-white text-blue-900">✍️ Critique</button>
-          <button data-mode="por_para" class="mode-pill px-3 py-1 rounded-full border border-indigo-300 bg-indigo-50 text-indigo-900 font-semibold">⚖️ Por vs. Para</button>
+          <button data-mode="practice" class="mode-pill px-3 py-1 rounded-full border border-indigo-300 bg-indigo-50 text-indigo-900 font-semibold">🏋️ Practice Modules</button>
         </div>
 
         <div class="flex items-center gap-2">
@@ -143,12 +143,22 @@
     </div>
   </section>
 
-  <!-- Por vs. Para Interactive Arena -->
-  <section id="por-para-arena" class="hidden flex-1 overflow-y-auto p-4 max-w-3xl mx-auto w-full flex flex-col justify-center gap-4">
-    <div class="glass rounded-3xl p-6 shadow-lg flex flex-col gap-5">
+  <!-- Interactive Practice Modules Arena (FSRS Spaced Repetition) -->
+  <section id="por-para-arena" class="hidden flex-1 overflow-y-auto p-4 max-w-3xl mx-auto w-full flex flex-col justify-start gap-3">
+    <!-- Module Selector Bar -->
+    <div id="practice-module-bar" class="flex flex-wrap gap-1.5 justify-center text-xs font-semibold">
+      <button data-module="por_para" class="practice-tab active px-3 py-1.5 rounded-full bg-indigo-600 text-white border border-indigo-600 shadow-sm">⚖️ Por vs. Para</button>
+      <button data-module="pronombres_relativos" class="practice-tab px-3 py-1.5 rounded-full bg-white text-slate-800 border border-slate-200 hover:bg-indigo-50">🔗 Pronombres Relativos</button>
+      <button data-module="mandatos" class="practice-tab px-3 py-1.5 rounded-full bg-white text-slate-800 border border-slate-200 hover:bg-indigo-50">📣 Mandatos</button>
+      <button data-module="vocab" class="practice-tab px-3 py-1.5 rounded-full bg-white text-slate-800 border border-slate-200 hover:bg-indigo-50">📖 Vocab Review</button>
+      <button data-module="adverbios" class="practice-tab px-3 py-1.5 rounded-full bg-white text-slate-800 border border-slate-200 hover:bg-indigo-50">⚡ Adverbios</button>
+      <button data-module="reflexivos" class="practice-tab px-3 py-1.5 rounded-full bg-white text-slate-800 border border-slate-200 hover:bg-indigo-50">🔄 Reflexivos</button>
+    </div>
+
+    <div class="glass rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col gap-5">
       <!-- Stats Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600 border-b border-blue-100 pb-3">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2">
           <span id="pp-streak" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">🔥 0</span>
           <span id="pp-accuracy" class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full">🎯 --%</span>
           <span id="pp-due" class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">📚 -- due</span>
@@ -157,9 +167,9 @@
       </div>
 
       <!-- Sentence Display -->
-      <div class="text-center py-4 px-2">
-        <p id="pp-sentence" class="text-2xl sm:text-3xl font-semibold text-slate-900 leading-relaxed">
-          Loading Por vs. Para card...
+      <div class="text-center py-3 px-2">
+        <p id="pp-sentence" class="text-xl sm:text-3xl font-semibold text-slate-900 leading-relaxed">
+          Loading practice card...
         </p>
         <div class="mt-3">
           <button id="pp-hint-btn" class="text-xs text-blue-700 hover:underline font-medium">💡 Show English hint</button>
@@ -167,17 +177,8 @@
         </div>
       </div>
 
-      <!-- POR / PARA Buttons -->
-      <div id="pp-choice-row" class="grid grid-cols-2 gap-4">
-        <button id="pp-btn-por" data-choice="por"
-          class="py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xl font-bold shadow-md transition-all active:scale-95">
-          POR <span class="text-xs font-normal opacity-75 block mt-0.5">Press 1</span>
-        </button>
-        <button id="pp-btn-para" data-choice="para"
-          class="py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold shadow-md transition-all active:scale-95">
-          PARA <span class="text-xs font-normal opacity-75 block mt-0.5">Press 2</span>
-        </button>
-      </div>
+      <!-- Dynamic Choice Buttons (2 or 4 options) -->
+      <div id="pp-choice-row" class="grid grid-cols-2 gap-3"></div>
 
       <!-- Instant Feedback Card -->
       <div id="pp-feedback" class="hidden rounded-2xl p-4 border text-sm flex flex-col gap-2">
@@ -260,8 +261,7 @@
     const ppSentence = document.getElementById('pp-sentence');
     const ppHintBtn = document.getElementById('pp-hint-btn');
     const ppHintText = document.getElementById('pp-hint-text');
-    const ppBtnPor = document.getElementById('pp-btn-por');
-    const ppBtnPara = document.getElementById('pp-btn-para');
+    const ppChoiceRow = document.getElementById('pp-choice-row');
     const ppFeedback = document.getElementById('pp-feedback');
     const ppFeedbackTitle = document.getElementById('pp-feedback-title');
     const ppRuleBadge = document.getElementById('pp-rule-badge');
@@ -276,6 +276,7 @@
     const ppDue = document.getElementById('pp-due');
     const ppWeakRule = document.getElementById('pp-weak-rule');
 
+    let activePracticeModule = 'por_para';
     let ppCurrentCard = null;
     let ppAnswered = false;
     let ppLastFullSentence = '';
@@ -516,7 +517,7 @@
       }
     }
 
-    // Por vs. Para Arena Logic
+    // Unified Practice Modules Arena Logic
     function updatePorParaStats(stats) {
       if (!stats) return;
       ppStreak.textContent = `🔥 ${stats.streak}`;
@@ -525,7 +526,28 @@
       if (stats.weakest_rules && stats.weakest_rules.length > 0) {
         const w = stats.weakest_rules[0];
         ppWeakRule.textContent = `Focus: ${w.rule.replace(/_/g, ' ')} (${w.accuracy_pct}%)`;
+      } else {
+        ppWeakRule.textContent = 'FSRS Spaced Repetition';
       }
+    }
+
+    function renderChoiceButtons(options) {
+      ppChoiceRow.innerHTML = '';
+      const palette = [
+        'bg-blue-600 hover:bg-blue-700',
+        'bg-indigo-600 hover:bg-indigo-700',
+        'bg-violet-600 hover:bg-violet-700',
+        'bg-sky-600 hover:bg-sky-700'
+      ];
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.dataset.choice = opt;
+        btn.className = `pp-choice-btn py-3.5 px-3 rounded-2xl ${palette[idx % palette.length]} text-white text-base sm:text-lg font-bold shadow-md transition-all active:scale-95`;
+        const label = activePracticeModule === 'por_para' ? opt.toUpperCase() : opt;
+        btn.innerHTML = `${label} <span class="text-[11px] font-normal opacity-75 block mt-0.5">Press ${idx + 1}</span>`;
+        btn.addEventListener('click', () => submitPorParaChoice(opt));
+        ppChoiceRow.appendChild(btn);
+      });
     }
 
     function renderPorParaSentence(card, filledAnswer = null, isCorrect = null) {
@@ -533,9 +555,9 @@
       const before = document.createTextNode(card.sentence_before || '');
       const blank = document.createElement('span');
       if (filledAnswer) {
-        const displayAns = (!card.sentence_before.trim() || card.sentence_before.trim().endsWith('¡') || card.sentence_before.trim().endsWith('¿'))
-          ? filledAnswer.charAt(0).toUpperCase() + filledAnswer.slice(1)
-          : filledAnswer;
+        const trimmedBefore = (card.sentence_before || '').trim();
+        const needsCap = !trimmedBefore || trimmedBefore.endsWith('¡') || trimmedBefore.endsWith('¿');
+        const displayAns = needsCap ? filledAnswer.charAt(0).toUpperCase() + filledAnswer.slice(1) : filledAnswer;
         blank.textContent = displayAns;
         blank.className = isCorrect
           ? 'px-3 py-0.5 mx-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold'
@@ -550,40 +572,37 @@
       ppSentence.appendChild(after);
     }
 
-    async function loadNextPorParaCard() {
+    async function loadNextPorParaCard(resetExclude = false) {
       ppAnswered = false;
       ppFeedback.classList.add('hidden');
       ppHintText.classList.add('hidden');
-      ppBtnPor.disabled = false;
-      ppBtnPara.disabled = false;
-      ppBtnPor.classList.remove('opacity-50');
-      ppBtnPara.classList.remove('opacity-50');
 
-      const qs = ppCurrentCard ? `?exclude_id=${encodeURIComponent(ppCurrentCard.id)}` : '';
+      const qs = (!resetExclude && ppCurrentCard) ? `?exclude_id=${encodeURIComponent(ppCurrentCard.id)}` : '';
       try {
-        const r = await fetch(`/activities/por-para/next${qs}`);
+        const r = await fetch(`/activities/${activePracticeModule}/next${qs}`);
         const d = await r.json();
         if (d.card) {
           ppCurrentCard = d.card;
           renderPorParaSentence(d.card);
+          renderChoiceButtons(d.card.options || ['por', 'para']);
           ppHintText.textContent = d.card.english_hint || '';
           updatePorParaStats(d.stats);
         }
       } catch (e) {
-        ppSentence.textContent = 'Error loading Por vs. Para card.';
+        ppSentence.textContent = 'Error loading practice card.';
       }
     }
 
     async function submitPorParaChoice(choice) {
       if (!ppCurrentCard || ppAnswered) return;
       ppAnswered = true;
-      ppBtnPor.disabled = true;
-      ppBtnPara.disabled = true;
-      ppBtnPor.classList.add('opacity-50');
-      ppBtnPara.classList.add('opacity-50');
+      document.querySelectorAll('.pp-choice-btn').forEach(b => {
+        b.disabled = true;
+        b.classList.add('opacity-50');
+      });
 
       try {
-        const r = await fetch('/activities/por-para/answer', {
+        const r = await fetch(`/activities/${activePracticeModule}/answer`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ card_id: ppCurrentCard.id, choice })
@@ -624,9 +643,23 @@
       }
     }
 
-    ppBtnPor.addEventListener('click', () => submitPorParaChoice('por'));
-    ppBtnPara.addEventListener('click', () => submitPorParaChoice('para'));
-    ppNextBtn.addEventListener('click', loadNextPorParaCard);
+    document.querySelectorAll('.practice-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        stopAllAudio();
+        document.querySelectorAll('.practice-tab').forEach(t => {
+          t.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+          t.classList.add('bg-white', 'text-slate-800', 'border-slate-200');
+        });
+        tab.classList.remove('bg-white', 'text-slate-800', 'border-slate-200');
+        tab.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        activePracticeModule = tab.dataset.module;
+        ppRoundHistory = [];
+        ppRoundCount.textContent = '0';
+        loadNextPorParaCard(true);
+      });
+    });
+
+    ppNextBtn.addEventListener('click', () => loadNextPorParaCard(false));
     ppHintBtn.addEventListener('click', () => ppHintText.classList.toggle('hidden'));
     ppListenBtn.addEventListener('click', () => {
       if (ppLastFullSentence) playTTS(ppLastFullSentence, false, ppListenBtn);
@@ -635,15 +668,15 @@
     ppGenerateBtn.addEventListener('click', async () => {
       ppGenerateBtn.textContent = '⏳ Generating...';
       try {
-        const r = await fetch('/activities/por-para/generate', {
+        const r = await fetch(`/activities/${activePracticeModule}/generate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ count: 5, location: currentLocation })
         });
         const d = await r.json();
         if (d.generated_count) {
-          showToast(`Added ${d.generated_count} fresh adaptive Por vs. Para cards (deck: ${d.deck_size})!`);
-          await loadNextPorParaCard();
+          showToast(`Added ${d.generated_count} fresh adaptive cards (deck: ${d.deck_size})!`);
+          await loadNextPorParaCard(false);
         } else {
           showToast(d.error || 'Could not generate cards.');
         }
@@ -658,7 +691,7 @@
       if (!ppRoundHistory.length) { showToast('Answer at least 1 card first!'); return; }
       ppSaveRoundBtn.textContent = '⏳ Saving...';
       try {
-        const r = await fetch('/activities/por-para/save-log', {
+        const r = await fetch(`/activities/${activePracticeModule}/save-log`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ round_items: ppRoundHistory })
@@ -667,7 +700,7 @@
         if (d.status === 'saved') {
           ppRoundHistory = [];
           ppRoundCount.textContent = '0';
-          showToast(`Saved Por vs. Para round (${d.score}) to GCS for Obsidian!`, 5000);
+          showToast(`Saved round (${d.score}) to GCS for Obsidian!`, 5000);
         } else {
           showToast(d.message || d.error || 'Could not save round.');
         }
@@ -679,11 +712,16 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (currentMode !== 'por_para') return;
+      if (currentMode !== 'practice') return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      if (!ppAnswered && (e.key === '1' || e.key === 'ArrowLeft')) submitPorParaChoice('por');
-      else if (!ppAnswered && (e.key === '2' || e.key === 'ArrowRight')) submitPorParaChoice('para');
-      else if (ppAnswered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); loadNextPorParaCard(); }
+      const opts = (ppCurrentCard && ppCurrentCard.options) || [];
+      if (!ppAnswered && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (opts[idx]) submitPorParaChoice(opts[idx]);
+      } else if (ppAnswered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        loadNextPorParaCard(false);
+      }
     });
 
     // Activity Mode Switching
@@ -694,12 +732,12 @@
         currentMode = btn.dataset.mode;
         previousInteractionId = null;
 
-        if (currentMode === 'por_para') {
+        if (currentMode === 'practice') {
           stopAllAudio();
           chatWindow.classList.add('hidden');
           chatFooter.classList.add('hidden');
           porParaArena.classList.remove('hidden');
-          loadNextPorParaCard();
+          loadNextPorParaCard(true);
           return;
         } else {
           porParaArena.classList.add('hidden');
@@ -1008,7 +1046,7 @@
       previousInteractionId = null;
       const label = personalitySelect.options[personalitySelect.selectedIndex].text;
       addDivider(`Switched tutor to ${label}`);
-      if (currentMode !== 'por_para') {
+      if (currentMode !== 'practice') {
         sendMessage(`Greet the student briefly in character as ${label} and ask one short opening question.`, 'system', true);
       }
     });

@@ -79,7 +79,14 @@ gcloud beta run deploy "${SERVICE_NAME}" \
   --set-secrets="GEMINI_API_KEY=gemini-api-key:latest,MAPS_API_KEY=maps-api-key:latest" \
   --project="${PROJECT_ID}" --quiet
 
-echo "==> 8. Ensuring LB Backend IAP access for ${IAP_USER}..."
+echo "==> 8. Ensuring IAP Service Agent can invoke Cloud Run & LB Backend IAP access for ${IAP_USER}..."
+PROJECT_NUMBER="$(gcloud projects describe "${PROJECT_ID}" --format='value(projectNumber)' --quiet)"
+gcloud run services add-iam-policy-binding "${SERVICE_NAME}" \
+  --region="${REGION}" \
+  --member="serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-iap.iam.gserviceaccount.com" \
+  --role="roles/run.invoker" \
+  --project="${PROJECT_ID}" --quiet >/dev/null
+
 gcloud iap web add-iam-policy-binding \
   --resource-type=backend-services \
   --service="aprendiendo-web-backend" \
