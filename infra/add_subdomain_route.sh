@@ -42,6 +42,12 @@ gcloud compute backend-services add-backend "${BACKEND_NAME}" \
   --project="${PROJECT_ID}" --quiet 2>/dev/null || true
 
 if [[ "${ENABLE_IAP}" == "true" ]]; then
+  PROJECT_NUMBER="$(gcloud projects describe "${PROJECT_ID}" --format='value(projectNumber)' --quiet)"
+  gcloud run services add-iam-policy-binding "${SERVICE}" \
+    --region="${REGION}" \
+    --member="serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-iap.iam.gserviceaccount.com" \
+    --role="roles/run.invoker" \
+    --project="${PROJECT_ID}" --quiet >/dev/null || true
   gcloud compute backend-services update "${BACKEND_NAME}" \
     --global --iap=enabled --project="${PROJECT_ID}" --quiet || true
   gcloud iap web add-iam-policy-binding \

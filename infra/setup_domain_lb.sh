@@ -142,6 +142,14 @@ gcloud compute backend-services add-backend "${BACKEND_NAME}" \
   --project="${PROJECT_ID}" --quiet 2>/dev/null || true
 
 echo "==> 7. Enabling IAP on ${BACKEND_NAME} and granting access to ${IAP_USER}..."
+PROJECT_NUMBER="$(gcloud projects describe "${PROJECT_ID}" --format='value(projectNumber)' --quiet)"
+gcloud beta services identity create --service=iap.googleapis.com --project="${PROJECT_ID}" --quiet >/dev/null 2>&1 || true
+gcloud run services add-iam-policy-binding "${CLOUD_RUN_SERVICE}" \
+  --region="${REGION}" \
+  --member="serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-iap.iam.gserviceaccount.com" \
+  --role="roles/run.invoker" \
+  --project="${PROJECT_ID}" --quiet >/dev/null
+
 gcloud compute backend-services update "${BACKEND_NAME}" \
   --global \
   --iap=enabled \

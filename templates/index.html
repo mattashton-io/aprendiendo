@@ -74,9 +74,9 @@
         <div class="flex flex-wrap items-center gap-2">
           <select id="personality-select"
             class="bg-white border border-blue-200 rounded-lg px-2.5 py-1 text-sm font-medium focus:outline-none">
-            <option value="coach">Coach Sofía (SKILLS.md)</option>
-            <option value="casual">Mateo (Mexico City)</option>
-            <option value="formal">Profesora Elena (Madrid)</option>
+            <option value="coach">Coach Sofía (Structured Tutor)</option>
+            <option value="casual">Mateo (Mexico City · Casual)</option>
+            <option value="formal">Profesora Elena (Madrid · Formal)</option>
           </select>
 
           <button id="geo-btn" title="Use browser GPS location"
@@ -289,6 +289,49 @@
     let lastUserText = '';
     let liveTurnsBuffer = [];
     let currentAudio = null;
+    let currentAudioUrl = null;
+    let ttsRequestSeq = 0;
+    let ttsAbortController = null;
+    let activeChatController = null;
+    let typingBubble = null;
+
+    function stopAllAudio() {
+      ttsRequestSeq++;
+      if (ttsAbortController) {
+        try { ttsAbortController.abort(); } catch (e) {}
+        ttsAbortController = null;
+      }
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+        currentAudio = null;
+      }
+      if (currentAudioUrl) {
+        try { URL.revokeObjectURL(currentAudioUrl); } catch (e) {}
+        currentAudioUrl = null;
+      }
+    }
+
+    function addDivider(label) {
+      const div = document.createElement('div');
+      div.className = 'self-center text-[11px] font-medium text-slate-500 bg-white/70 border border-slate-200 px-3 py-0.5 rounded-full my-1';
+      div.textContent = label;
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function setTypingIndicator(visible) {
+      if (typingBubble) {
+        typingBubble.remove();
+        typingBubble = null;
+      }
+      if (visible) {
+        typingBubble = document.createElement('div');
+        typingBubble.className = 'tutor-message message-bubble text-slate-400 italic text-sm';
+        typingBubble.textContent = 'Escribiendo...';
+        chatWindow.appendChild(typingBubble);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+    }
 
     function showToast(msg, ms = 4000) {
       toastText.textContent = msg;
@@ -359,31 +402,43 @@
     }
 
     async function playTTS(text, slow = false, btn = null) {
+      stopAllAudio();
+      const mySeq = ttsRequestSeq;
+      ttsAbortController = new AbortController();
       const origLabel = btn ? btn.textContent : '';
       if (btn) btn.textContent = '⏳...';
       try {
-        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
         const resp = await fetch('/voice/speak', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: ttsAbortController.signal,
           body: JSON.stringify({
             text,
             personality: personalitySelect.value,
             slow
           })
         });
+        if (mySeq !== ttsRequestSeq) return;
         if (!resp.ok) {
           const err = await resp.json().catch(() => ({}));
           showToast(`TTS error: ${err.error || resp.status}`);
           return;
         }
         const blob = await resp.blob();
+        if (mySeq !== ttsRequestSeq) return;
         const url = URL.createObjectURL(blob);
+        currentAudioUrl = url;
         currentAudio = new Audio(url);
-        currentAudio.onended = () => URL.revokeObjectURL(url);
+        currentAudio.onended = () => {
+          if (currentAudioUrl === url) {
+            URL.revokeObjectURL(url);
+            currentAudioUrl = null;
+            currentAudio = null;
+          }
+        };
         await currentAudio.play();
       } catch (e) {
-        showToast('Audio playback failed.');
+        if (e.name !== 'AbortError') showToast('Audio playback failed.');
       } finally {
         if (btn) btn.textContent = origLabel;
       }
@@ -404,13 +459,20 @@
       }
     }
 
-    async function sendMessage(overrideText = null, modality = 'text') {
+    async function sendMessage(overrideText = null, modality = 'text', silentUserBubble = false) {
       const message = (overrideText !== null ? overrideText : userInput.value).trim();
       if (!message) return;
 
+      // Cancel any previous in-flight chat request so rapid clicks never pile up
+      if (activeChatController) {
+        try { activeChatController.abort(); } catch (e) {}
+      }
+      activeChatController = new AbortController();
+
       lastUserText = message;
-      addMessage(message, 'user');
+      if (!silentUserBubble) addMessage(message, 'user');
       if (overrideText === null) userInput.value = '';
+      setTypingIndicator(true);
 
       try {
         const payload = {
@@ -430,12 +492,14 @@
         const response = await fetch('/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: activeChatController.signal,
           body: JSON.stringify(payload)
         });
         const data = await response.json();
+        setTypingIndicator(false);
 
         if (data.response) {
-          addMessage(data.response, 'tutor', { userText: message });
+          addMessage(data.response, 'tutor', { userText: silentUserBubble ? '' : message });
           if (data.interaction_id) previousInteractionId = data.interaction_id;
           updateContext(data.context);
           if (autoSpeakToggle.checked || currentMode === 'escuchar') {
@@ -445,7 +509,10 @@
           addMessage('Error: ' + data.error, 'tutor', { isSystem: true });
         }
       } catch (error) {
-        addMessage('Error connecting to tutor.', 'tutor', { isSystem: true });
+        setTypingIndicator(false);
+        if (error.name !== 'AbortError') {
+          addMessage('Error connecting to tutor. Please try again.', 'tutor', { isSystem: true });
+        }
       }
     }
 
@@ -628,6 +695,7 @@
         previousInteractionId = null;
 
         if (currentMode === 'por_para') {
+          stopAllAudio();
           chatWindow.classList.add('hidden');
           chatFooter.classList.add('hidden');
           porParaArena.classList.remove('hidden');
@@ -639,9 +707,9 @@
           chatFooter.classList.remove('hidden');
         }
 
-        showToast(`Switched to ${btn.textContent} mode.`);
+        addDivider(`${btn.textContent} mode`);
         if (currentMode === 'drill' || currentMode === 'escuchar' || currentMode === 'roleplay') {
-          sendMessage(`(Start a ${currentMode} activity now)`, 'system');
+          sendMessage(`Start a ${currentMode} activity now.`, 'system', true);
         }
       });
     });
@@ -694,6 +762,7 @@
     let mediaRecorder = null;
     let audioChunks = [];
     pttBtn.addEventListener('click', async () => {
+      stopAllAudio();
       if (mediaRecorder && mediaRecorder.state === 'recording') {
         mediaRecorder.stop();
         pttBtn.textContent = '⏳';
@@ -784,6 +853,7 @@
     }
 
     liveCallBtn.addEventListener('click', async () => {
+      stopAllAudio();
       if (liveWs) {
         stopLiveCall();
         showToast('Live Call ended. Click 💾 Save Session to log transcripts to GCS & Obsidian.');
@@ -906,17 +976,20 @@
     skillsBtn.addEventListener('click', async () => {
       skillsPanel.classList.toggle('hidden');
       if (!skillsPanel.classList.contains('hidden')) {
+        skillsContent.textContent = 'Loading learning progress...';
         try {
           const r = await fetch('/tutor/skills');
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
           const d = await r.json();
-          skillsContent.textContent = d.skills || 'No SKILLS.md generated yet.';
+          skillsContent.textContent = d.skills || 'No learning profile generated yet.';
         } catch (e) {
-          skillsContent.textContent = 'Error loading SKILLS.md.';
+          skillsContent.textContent = 'Could not load learning profile. Try again in a moment.';
         }
       }
     });
 
     resetBtn.addEventListener('click', async () => {
+      stopAllAudio();
       previousInteractionId = null;
       liveTurnsBuffer = [];
       await fetch('/tutor/reset', {
@@ -924,12 +997,21 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ session_id: sessionId })
       });
-      addMessage('🔄 Session reset. ¡Empecemos de nuevo!', 'tutor', { isSystem: true });
+      addDivider('Session reset');
+      addMessage('¡Empecemos de nuevo! ¿De qué te gustaría hablar hoy?', 'tutor', { isSystem: true });
     });
 
     sendBtn.addEventListener('click', () => sendMessage());
     userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
-    personalitySelect.addEventListener('change', () => { previousInteractionId = null; });
+    personalitySelect.addEventListener('change', () => {
+      stopAllAudio();
+      previousInteractionId = null;
+      const label = personalitySelect.options[personalitySelect.selectedIndex].text;
+      addDivider(`Switched tutor to ${label}`);
+      if (currentMode !== 'por_para') {
+        sendMessage(`Greet the student briefly in character as ${label} and ask one short opening question.`, 'system', true);
+      }
+    });
 
     window.addEventListener('load', () => {
       refreshContext();

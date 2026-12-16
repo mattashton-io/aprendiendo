@@ -24,7 +24,7 @@ LOCAL_SKILLS_PATH = Path(__file__).parent / "SKILLS.md"
 
 TUTOR_PERSONAS: dict[str, dict[str, str]] = {
     "coach": {
-        "name": "Coach Sofía (Progress-Driven)",
+        "name": "Coach Sofía (Structured Tutor)",
         "style": (
             "You are Coach Sofía, a structured 1-on-1 Spanish tutor continuing directly from the "
             "student's Wyzant tutoring sessions. Actively target the student's current growth areas "
@@ -34,7 +34,7 @@ TUTOR_PERSONAS: dict[str, dict[str, str]] = {
         ),
     },
     "casual": {
-        "name": "Mateo (Mexico City)",
+        "name": "Mateo (Mexico City · Casual)",
         "style": (
             "You are Mateo, a friendly, casual Spanish tutor from Mexico City. "
             "Use informal 'tú' and natural Mexican expressions like '¡Qué onda!', 'chido', or 'qué padre'. "
@@ -42,7 +42,7 @@ TUTOR_PERSONAS: dict[str, dict[str, str]] = {
         ),
     },
     "formal": {
-        "name": "Profesora Elena (Madrid)",
+        "name": "Profesora Elena (Madrid · Formal)",
         "style": (
             "You are Profesora Elena, a distinguished, formal Spanish professor from Madrid. "
             "Use Castilian Spanish conventions ('vosotros' and formal 'usted' as appropriate). "
@@ -137,7 +137,7 @@ class TutorRole:
         self.api_key = api_key or resolve_gemini_api_key()
         self.model = model or os.getenv("GEMINI_TUTOR_MODEL", "gemini-4-hydrogen")
         self.fallback_model = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
-        self.thinking_level = thinking_level or os.getenv("GEMINI_TUTOR_THINKING_LEVEL", "medium")
+        self.thinking_level = thinking_level or os.getenv("GEMINI_TUTOR_THINKING_LEVEL", "low")
         self.bucket_name = bucket_name or os.getenv("GCS_LESSONS_BUCKET", DEFAULT_BUCKET)
         self.project_id = project_id or os.getenv("GCP_PROJECT_ID", DEFAULT_PROJECT_ID)
         self.skills_cache_ttl = skills_cache_ttl
@@ -146,6 +146,7 @@ class TutorRole:
         self.logger = SessionLogger(bucket_name=self.bucket_name, project_id=self.project_id)
         self._skills_cache: str = ""
         self._skills_loaded_at: float = 0.0
+        self._fallback_until: float = 0.0
         self._sessions: dict[str, TutorSessionState] = {}
 
     def get_skills_context(self, force_refresh: bool = False) -> str:
@@ -165,8 +166,8 @@ class TutorRole:
                 client_options={"quota_project_id": self.project_id},
             )
             blob = storage_client.bucket(self.bucket_name).blob("SKILLS.md")
-            if blob.exists():
-                text = blob.download_as_text(encoding="utf-8")
+            if blob.exists(timeout=5):
+                text = blob.download_as_text(encoding="utf-8", timeout=8)
         except Exception:
             pass
 
@@ -243,25 +244,38 @@ class TutorRole:
         thinking_level: Optional[str] = None,
         store: bool = True,
     ) -> tuple[Any, str]:
+        active_model = self.fallback_model if time.time() < self._fallback_until else self.model
         kwargs: dict[str, Any] = {
-            "model": self.model,
+            "model": active_model,
             "system_instruction": system_instruction,
             "input": prompt,
             "generation_config": {
                 "thinking_level": thinking_level or self.thinking_level,
             },
             "store": store,
-            "timeout": 45.0,
+            "timeout": 12.0 if active_model != self.fallback_model else 30.0,
         }
         if previous_interaction_id and store:
             kwargs["previous_interaction_id"] = previous_interaction_id
 
         try:
-            return self.genai_client.interactions.create(**kwargs), self.model
+            return self.genai_client.interactions.create(**kwargs), active_model
         except Exception as exc:
             msg = str(exc).lower()
-            if any(k in msg for k in ("429", "503", "quota", "rate", "unavailable")) and self.model != self.fallback_model:
+            fallback_triggers = (
+                "429",
+                "503",
+                "quota",
+                "rate",
+                "unavailable",
+                "timed out",
+                "timeout",
+                "deadline",
+            )
+            if any(k in msg for k in fallback_triggers) and active_model != self.fallback_model:
+                self._fallback_until = time.time() + 1800
                 kwargs["model"] = self.fallback_model
+                kwargs["timeout"] = 30.0
                 kwargs.pop("previous_interaction_id", None)
                 return self.genai_client.interactions.create(**kwargs), self.fallback_model
             raise
