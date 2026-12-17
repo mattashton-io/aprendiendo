@@ -1,22 +1,802 @@
 [
-  {"id": "cmd_001", "sentence_before": "¡", "sentence_after": " la verdad ahora mismo! (tú, decir)", "options": ["Di", "Dice", "Digas", "Decir"], "answer": "Di", "rule_category": "cmd_tu_aff_irreg", "rule_label": "Irregular affirmative tú (DECIR -> DI)", "english_hint": "Tell the truth right now!", "explanation": "Irregular affirmative tú command: ven, di, sal, haz, ten, ve, pon, sé."},
-  {"id": "cmd_002", "sentence_before": "No ", "sentence_after": " tarde a la clase de español. (tú, llegar)", "options": ["llegues", "llegas", "llega", "llegue"], "answer": "llegues", "rule_category": "cmd_tu_neg", "rule_label": "Negative tú command (-GAR -> -GUES)", "english_hint": "Don't arrive late to Spanish class.", "explanation": "Negative tú commands use present subjunctive; -gar verbs change g -> gu before e."},
-  {"id": "cmd_003", "sentence_before": "Por favor, ", "sentence_after": " aquí su nombre completo. (usted, escribir)", "options": ["escriba", "escribe", "escribas", "escriben"], "answer": "escriba", "rule_category": "cmd_usted", "rule_label": "Formal usted command (-IR -> -A)", "english_hint": "Please write your full name here.", "explanation": "Formal usted commands take the opposite subjunctive ending (-er/-ir -> -a)."},
-  {"id": "cmd_004", "sentence_before": "Señores, ", "sentence_after": " al autobús antes de las ocho. (ustedes, subirse)", "options": ["súbanse", "suben", "se suban", "subanse"], "answer": "súbanse", "rule_category": "cmd_ustedes_reflexive", "rule_label": "Formal reflexive ustedes + accent (SÚBANSE)", "english_hint": "Gentlemen, get on the bus before eight.", "explanation": "Attach reflexive 'se' to affirmative ustedes command 'suban' and add an accent to preserve stress: 'súbanse'."},
-  {"id": "cmd_005", "sentence_before": "Por favor, ", "sentence_after": " la tarea antes de salir. (tú, hacer)", "options": ["haz", "hace", "hagas", "haga"], "answer": "haz", "rule_category": "cmd_tu_aff_irreg", "rule_label": "Irregular affirmative tú (HACER -> HAZ)", "english_hint": "Please do the homework before leaving.", "explanation": "'Hacer' has an irregular affirmative tú command: 'haz'."},
-  {"id": "cmd_006", "sentence_before": "No ", "sentence_after": " el coche en la zona roja. (tú, estacionar)", "options": ["estaciones", "estacionas", "estaciona", "estacione"], "answer": "estaciones", "rule_category": "cmd_tu_neg", "rule_label": "Negative tú command (-AR -> -ES)", "english_hint": "Don't park the car in the red zone.", "explanation": "Negative tú commands use opposite vowel (-ar -> -es)."},
-  {"id": "cmd_007", "sentence_before": "Doctor, ", "sentence_after": " qué medicina debo tomar. (usted, decirme)", "options": ["dígame", "dime", "me diga", "díceme"], "answer": "dígame", "rule_category": "cmd_usted_pronoun", "rule_label": "Formal usted + attached pronoun (DÍGAME)", "english_hint": "Doctor, tell me what medicine I should take.", "explanation": "Formal usted command of 'decir' is 'diga'; attach 'me' and add accent -> 'dígame'."},
-  {"id": "cmd_008", "sentence_before": "No ", "sentence_after": " todavía, falta poco para terminar. (ustedes, irse)", "options": ["se vayan", "váyanse", "se van", "vayan"], "answer": "se vayan", "rule_category": "cmd_ustedes_neg_reflexive", "rule_label": "Negative reflexive ustedes (NO SE VAYAN)", "english_hint": "Don't leave yet, we're almost finished.", "explanation": "In negative commands, reflexive pronouns always go BEFORE the subjunctive verb: 'no se vayan'."},
-  {"id": "cmd_009", "sentence_before": "¡", "sentence_after": " la computadora portátil en el escritorio! (tú, poner)", "options": ["Pon", "Pone", "Pongas", "Ponga"], "answer": "Pon", "rule_category": "cmd_tu_aff_irreg", "rule_label": "Irregular affirmative tú (PONER -> PON)", "english_hint": "Put the laptop on the desk!", "explanation": "'Poner' has the irregular affirmative tú command 'pon'."},
-  {"id": "cmd_010", "sentence_before": "No ", "sentence_after": " miedo de cometer errores al hablar. (tú, tener)", "options": ["tengas", "tienes", "ten", "tenga"], "answer": "tengas", "rule_category": "cmd_tu_neg_irreg", "rule_label": "Negative tú irregular (NO TENGAS)", "english_hint": "Don't be afraid to make mistakes when speaking.", "explanation": "Negative tú command uses yo-stem subjunctive: tengo -> 'no tengas'."},
-  {"id": "cmd_011", "sentence_before": "Por favor, ", "sentence_after": " los muebles antes de pasar la aspiradora. (usted, sacudir)", "options": ["sacuda", "sacude", "sacudas", "sacudan"], "answer": "sacuda", "rule_category": "cmd_usted", "rule_label": "Formal usted command (-IR -> -A)", "english_hint": "Please dust the furniture before vacuuming.", "explanation": "Formal usted command takes -a for -er/-ir verbs: 'sacuda'."},
-  {"id": "cmd_012", "sentence_before": "Si estás cansado, ", "sentence_after": " un poco en el sillón. (tú, acostarse)", "options": ["acuéstate", "te acuestas", "acuestate", "no te acuestes"], "answer": "acuéstate", "rule_category": "cmd_tu_aff_reflexive", "rule_label": "Affirmative reflexive tú + accent (ACUÉSTATE)", "english_hint": "If you're tired, lie down a bit in the armchair.", "explanation": "Attach 'te' to 'acuesta' and add an accent mark on the stressed syllable: 'acuéstate'."},
-  {"id": "cmd_013", "sentence_before": "No ", "sentence_after": " la contraseña con nadie. (usted, compartir)", "options": ["comparta", "comparte", "compartas", "compartan"], "answer": "comparta", "rule_category": "cmd_usted_neg", "rule_label": "Negative usted command (NO COMPARTA)", "english_hint": "Don't share the password with anyone.", "explanation": "Both affirmative and negative usted commands use the same 3rd-person subjunctive form."},
-  {"id": "cmd_014", "sentence_before": "¡", "sentence_after": " paciencia, el español mejora cada día! (tú, tener)", "options": ["Ten", "Tiene", "Tengas", "Tenga"], "answer": "Ten", "rule_category": "cmd_tu_aff_irreg", "rule_label": "Irregular affirmative tú (TENER -> TEN)", "english_hint": "Have patience, Spanish improves every day!", "explanation": "'Tener' has the irregular affirmative tú command 'ten'."},
-  {"id": "cmd_015", "sentence_before": "Señora, ", "sentence_after": " por favor, ya es su turno. (usted, levantarse)", "options": ["levántese", "levántate", "se levante", "levanta"], "answer": "levántese", "rule_category": "cmd_usted_reflexive", "rule_label": "Formal reflexive usted (LEVÁNTESE)", "english_hint": "Ma'am, please stand up, it's your turn now.", "explanation": "Formal usted command 'levante' + attached 'se' + accent -> 'levántese'."},
-  {"id": "cmd_016", "sentence_before": "Chicos, ", "sentence_after": " la basura antes de acostarse. (ustedes, sacar)", "options": ["saquen", "sacan", "saque", "saca"], "answer": "saquen", "rule_category": "cmd_ustedes_car", "rule_label": "Formal ustedes (-CAR -> -QUEN)", "english_hint": "Guys, take out the trash before going to bed.", "explanation": "Ustedes command of -car verb changes c -> qu before e: 'saquen'."},
-  {"id": "cmd_017", "sentence_before": "No ", "sentence_after": " tan rápido por la autopista. (tú, conducir)", "options": ["conduzcas", "conduces", "conduce", "conduzca"], "answer": "conduzcas", "rule_category": "cmd_tu_neg_irreg", "rule_label": "Negative tú (-CER/-CIR -> -ZCAS)", "english_hint": "Don't drive so fast on the highway.", "explanation": "Negative tú uses yo-stem subjunctive: conduzco -> 'no conduzcas'."},
-  {"id": "cmd_018", "sentence_before": "Si ves a Mateo, ", "sentence_after": " que lo llamo luego. (tú, decirle)", "options": ["dile", "dígale", "le di", "dícale"], "answer": "dile", "rule_category": "cmd_tu_aff_pronoun", "rule_label": "Affirmative tú + IOP (DILE)", "english_hint": "If you see Mateo, tell him I'll call him later.", "explanation": "Attach 'le' to irregular tú command 'di' -> 'dile' (2 syllables, no accent needed)."},
-  {"id": "cmd_019", "sentence_before": "Por favor, ", "sentence_after": " con nosotros a la playa mañana. (tú, venir)", "options": ["ven", "viene", "vengas", "venga"], "answer": "ven", "rule_category": "cmd_tu_aff_irreg", "rule_label": "Irregular affirmative tú (VENIR -> VEN)", "english_hint": "Please come with us to the beach tomorrow.", "explanation": "'Venir' has the irregular affirmative tú command 'ven'."},
-  {"id": "cmd_020", "sentence_before": "No ", "sentence_after": " el archivo sin guardarlo primero. (ustedes, cerrar)", "options": ["cierren", "cierran", "cierra", "cierre"], "answer": "cierren", "rule_category": "cmd_ustedes_stem", "rule_label": "Negative ustedes stem-changer (NO CIERREN)", "english_hint": "Don't close the file without saving it first.", "explanation": "Stem-changing -ar verb (e -> ie) in ustedes subjunctive command: 'no cierren'."}
+  {
+    "id": "cmd_001",
+    "sentence_before": "¡",
+    "sentence_after": " la verdad ahora mismo! (tú, decir)",
+    "options": [
+      "Di",
+      "Dice",
+      "Digas",
+      "Decir"
+    ],
+    "answer": "Di",
+    "rule_category": "cmd_tu_aff_irreg",
+    "rule_label": "Irregular affirmative tú (DECIR -> DI)",
+    "english_hint": "Tell the truth right now!",
+    "explanation": "Irregular affirmative tú command: ven, di, sal, haz, ten, ve, pon, sé."
+  },
+  {
+    "id": "cmd_002",
+    "sentence_before": "No ",
+    "sentence_after": " tarde a la clase de español. (tú, llegar)",
+    "options": [
+      "llegues",
+      "llegas",
+      "llega",
+      "llegue"
+    ],
+    "answer": "llegues",
+    "rule_category": "cmd_tu_neg",
+    "rule_label": "Negative tú command (-GAR -> -GUES)",
+    "english_hint": "Don't arrive late to Spanish class.",
+    "explanation": "Negative tú commands use present subjunctive; -gar verbs change g -> gu before e."
+  },
+  {
+    "id": "cmd_003",
+    "sentence_before": "Por favor, ",
+    "sentence_after": " aquí su nombre completo. (usted, escribir)",
+    "options": [
+      "escriba",
+      "escribe",
+      "escribas",
+      "escriben"
+    ],
+    "answer": "escriba",
+    "rule_category": "cmd_usted",
+    "rule_label": "Formal usted command (-IR -> -A)",
+    "english_hint": "Please write your full name here.",
+    "explanation": "Formal usted commands take the opposite subjunctive ending (-er/-ir -> -a)."
+  },
+  {
+    "id": "cmd_004",
+    "sentence_before": "Señores, ",
+    "sentence_after": " al autobús antes de las ocho. (ustedes, subirse)",
+    "options": [
+      "súbanse",
+      "suben",
+      "se suban",
+      "subanse"
+    ],
+    "answer": "súbanse",
+    "rule_category": "cmd_ustedes_reflexive",
+    "rule_label": "Formal reflexive ustedes + accent (SÚBANSE)",
+    "english_hint": "Gentlemen, get on the bus before eight.",
+    "explanation": "Attach reflexive 'se' to affirmative ustedes command 'suban' and add an accent to preserve stress: 'súbanse'."
+  },
+  {
+    "id": "cmd_005",
+    "sentence_before": "Por favor, ",
+    "sentence_after": " la tarea antes de salir. (tú, hacer)",
+    "options": [
+      "haz",
+      "hace",
+      "hagas",
+      "haga"
+    ],
+    "answer": "haz",
+    "rule_category": "cmd_tu_aff_irreg",
+    "rule_label": "Irregular affirmative tú (HACER -> HAZ)",
+    "english_hint": "Please do the homework before leaving.",
+    "explanation": "'Hacer' has an irregular affirmative tú command: 'haz'."
+  },
+  {
+    "id": "cmd_006",
+    "sentence_before": "No ",
+    "sentence_after": " el coche en la zona roja. (tú, estacionar)",
+    "options": [
+      "estaciones",
+      "estacionas",
+      "estaciona",
+      "estacione"
+    ],
+    "answer": "estaciones",
+    "rule_category": "cmd_tu_neg",
+    "rule_label": "Negative tú command (-AR -> -ES)",
+    "english_hint": "Don't park the car in the red zone.",
+    "explanation": "Negative tú commands use opposite vowel (-ar -> -es)."
+  },
+  {
+    "id": "cmd_007",
+    "sentence_before": "Doctor, ",
+    "sentence_after": " qué medicina debo tomar. (usted, decirme)",
+    "options": [
+      "dígame",
+      "dime",
+      "me diga",
+      "díceme"
+    ],
+    "answer": "dígame",
+    "rule_category": "cmd_usted_pronoun",
+    "rule_label": "Formal usted + attached pronoun (DÍGAME)",
+    "english_hint": "Doctor, tell me what medicine I should take.",
+    "explanation": "Formal usted command of 'decir' is 'diga'; attach 'me' and add accent -> 'dígame'."
+  },
+  {
+    "id": "cmd_008",
+    "sentence_before": "No ",
+    "sentence_after": " todavía, falta poco para terminar. (ustedes, irse)",
+    "options": [
+      "se vayan",
+      "váyanse",
+      "se van",
+      "vayan"
+    ],
+    "answer": "se vayan",
+    "rule_category": "cmd_ustedes_neg_reflexive",
+    "rule_label": "Negative reflexive ustedes (NO SE VAYAN)",
+    "english_hint": "Don't leave yet, we're almost finished.",
+    "explanation": "In negative commands, reflexive pronouns always go BEFORE the subjunctive verb: 'no se vayan'."
+  },
+  {
+    "id": "cmd_009",
+    "sentence_before": "¡",
+    "sentence_after": " la computadora portátil en el escritorio! (tú, poner)",
+    "options": [
+      "Pon",
+      "Pone",
+      "Pongas",
+      "Ponga"
+    ],
+    "answer": "Pon",
+    "rule_category": "cmd_tu_aff_irreg",
+    "rule_label": "Irregular affirmative tú (PONER -> PON)",
+    "english_hint": "Put the laptop on the desk!",
+    "explanation": "'Poner' has the irregular affirmative tú command 'pon'."
+  },
+  {
+    "id": "cmd_010",
+    "sentence_before": "No ",
+    "sentence_after": " miedo de cometer errores al hablar. (tú, tener)",
+    "options": [
+      "tengas",
+      "tienes",
+      "ten",
+      "tenga"
+    ],
+    "answer": "tengas",
+    "rule_category": "cmd_tu_neg_irreg",
+    "rule_label": "Negative tú irregular (NO TENGAS)",
+    "english_hint": "Don't be afraid to make mistakes when speaking.",
+    "explanation": "Negative tú command uses yo-stem subjunctive: tengo -> 'no tengas'."
+  },
+  {
+    "id": "cmd_011",
+    "sentence_before": "Por favor, ",
+    "sentence_after": " los muebles antes de pasar la aspiradora. (usted, sacudir)",
+    "options": [
+      "sacuda",
+      "sacude",
+      "sacudas",
+      "sacudan"
+    ],
+    "answer": "sacuda",
+    "rule_category": "cmd_usted",
+    "rule_label": "Formal usted command (-IR -> -A)",
+    "english_hint": "Please dust the furniture before vacuuming.",
+    "explanation": "Formal usted command takes -a for -er/-ir verbs: 'sacuda'."
+  },
+  {
+    "id": "cmd_012",
+    "sentence_before": "Si estás cansado, ",
+    "sentence_after": " un poco en el sillón. (tú, acostarse)",
+    "options": [
+      "acuéstate",
+      "te acuestas",
+      "acuestate",
+      "no te acuestes"
+    ],
+    "answer": "acuéstate",
+    "rule_category": "cmd_tu_aff_reflexive",
+    "rule_label": "Affirmative reflexive tú + accent (ACUÉSTATE)",
+    "english_hint": "If you're tired, lie down a bit in the armchair.",
+    "explanation": "Attach 'te' to 'acuesta' and add an accent mark on the stressed syllable: 'acuéstate'."
+  },
+  {
+    "id": "cmd_013",
+    "sentence_before": "No ",
+    "sentence_after": " la contraseña con nadie. (usted, compartir)",
+    "options": [
+      "comparta",
+      "comparte",
+      "compartas",
+      "compartan"
+    ],
+    "answer": "comparta",
+    "rule_category": "cmd_usted_neg",
+    "rule_label": "Negative usted command (NO COMPARTA)",
+    "english_hint": "Don't share the password with anyone.",
+    "explanation": "Both affirmative and negative usted commands use the same 3rd-person subjunctive form."
+  },
+  {
+    "id": "cmd_014",
+    "sentence_before": "¡",
+    "sentence_after": " paciencia, el español mejora cada día! (tú, tener)",
+    "options": [
+      "Ten",
+      "Tiene",
+      "Tengas",
+      "Tenga"
+    ],
+    "answer": "Ten",
+    "rule_category": "cmd_tu_aff_irreg",
+    "rule_label": "Irregular affirmative tú (TENER -> TEN)",
+    "english_hint": "Have patience, Spanish improves every day!",
+    "explanation": "'Tener' has the irregular affirmative tú command 'ten'."
+  },
+  {
+    "id": "cmd_015",
+    "sentence_before": "Señora, ",
+    "sentence_after": " por favor, ya es su turno. (usted, levantarse)",
+    "options": [
+      "levántese",
+      "levántate",
+      "se levante",
+      "levanta"
+    ],
+    "answer": "levántese",
+    "rule_category": "cmd_usted_reflexive",
+    "rule_label": "Formal reflexive usted (LEVÁNTESE)",
+    "english_hint": "Ma'am, please stand up, it's your turn now.",
+    "explanation": "Formal usted command 'levante' + attached 'se' + accent -> 'levántese'."
+  },
+  {
+    "id": "cmd_016",
+    "sentence_before": "Chicos, ",
+    "sentence_after": " la basura antes de acostarse. (ustedes, sacar)",
+    "options": [
+      "saquen",
+      "sacan",
+      "saque",
+      "saca"
+    ],
+    "answer": "saquen",
+    "rule_category": "cmd_ustedes_car",
+    "rule_label": "Formal ustedes (-CAR -> -QUEN)",
+    "english_hint": "Guys, take out the trash before going to bed.",
+    "explanation": "Ustedes command of -car verb changes c -> qu before e: 'saquen'."
+  },
+  {
+    "id": "cmd_017",
+    "sentence_before": "No ",
+    "sentence_after": " tan rápido por la autopista. (tú, conducir)",
+    "options": [
+      "conduzcas",
+      "conduces",
+      "conduce",
+      "conduzca"
+    ],
+    "answer": "conduzcas",
+    "rule_category": "cmd_tu_neg_irreg",
+    "rule_label": "Negative tú (-CER/-CIR -> -ZCAS)",
+    "english_hint": "Don't drive so fast on the highway.",
+    "explanation": "Negative tú uses yo-stem subjunctive: conduzco -> 'no conduzcas'."
+  },
+  {
+    "id": "cmd_018",
+    "sentence_before": "Si ves a Mateo, ",
+    "sentence_after": " que lo llamo luego. (tú, decirle)",
+    "options": [
+      "dile",
+      "dígale",
+      "le di",
+      "dícale"
+    ],
+    "answer": "dile",
+    "rule_category": "cmd_tu_aff_pronoun",
+    "rule_label": "Affirmative tú + IOP (DILE)",
+    "english_hint": "If you see Mateo, tell him I'll call him later.",
+    "explanation": "Attach 'le' to irregular tú command 'di' -> 'dile' (2 syllables, no accent needed)."
+  },
+  {
+    "id": "cmd_019",
+    "sentence_before": "Por favor, ",
+    "sentence_after": " con nosotros a la playa mañana. (tú, venir)",
+    "options": [
+      "ven",
+      "viene",
+      "vengas",
+      "venga"
+    ],
+    "answer": "ven",
+    "rule_category": "cmd_tu_aff_irreg",
+    "rule_label": "Irregular affirmative tú (VENIR -> VEN)",
+    "english_hint": "Please come with us to the beach tomorrow.",
+    "explanation": "'Venir' has the irregular affirmative tú command 'ven'."
+  },
+  {
+    "id": "cmd_020",
+    "sentence_before": "No ",
+    "sentence_after": " el archivo sin guardarlo primero. (ustedes, cerrar)",
+    "options": [
+      "cierren",
+      "cierran",
+      "cierra",
+      "cierre"
+    ],
+    "answer": "cierren",
+    "rule_category": "cmd_ustedes_stem",
+    "rule_label": "Negative ustedes stem-changer (NO CIERREN)",
+    "english_hint": "Don't close the file without saving it first.",
+    "explanation": "Stem-changing -ar verb (e -> ie) in ustedes subjunctive command: 'no cierren'."
+  },
+  {
+    "id": "cmd_021",
+    "sentence_before": "Para empezar la reunión, ",
+    "sentence_after": " los documentos sobre la mesa, por favor.",
+    "answer": "ponga",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Usted command (regular)",
+    "english_hint": "Put (formal usted)",
+    "explanation": "With a formal usted address, regular -ar verbs take -e and -er/-ir verbs take -a. Poner becomes ponga.",
+    "options": [
+      "ponga",
+      "pongas",
+      "pongan",
+      "pon"
+    ]
+  },
+  {
+    "id": "cmd_022",
+    "sentence_before": "Antes de salir de casa, ",
+    "sentence_after": " la luz para ahorrar energía.",
+    "answer": "apagues",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Negative Tú command",
+    "english_hint": "Don't turn off (informal tú)",
+    "explanation": "Negative informal commands use the present subjunctive form. For tú, apagar becomes apagues.",
+    "options": [
+      "apagues",
+      "apague",
+      "apagan",
+      "apaga"
+    ]
+  },
+  {
+    "id": "cmd_023",
+    "sentence_before": "Jóvenes, ",
+    "sentence_after": " temprano mañana para aprovechar el día.",
+    "answer": "levántense",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Ustedes command with reflexive pronoun",
+    "english_hint": "Get up (formal ustedes)",
+    "explanation": "For ustedes, the imperative uses the third-person plural subjunctive plus the attached pronoun -se.",
+    "options": [
+      "levántense",
+      "levántate",
+      "levanten",
+      "levanta"
+    ]
+  },
+  {
+    "id": "cmd_024",
+    "sentence_before": "Amigo, ",
+    "sentence_after": "me la verdad sobre lo que pasó ayer.",
+    "answer": "di",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command (irregular)",
+    "english_hint": "Tell (informal tú)",
+    "explanation": "Decir has an irregular affirmative informal command form: di.",
+    "options": [
+      "di",
+      "dice",
+      "digas",
+      "decir"
+    ]
+  },
+  {
+    "id": "cmd_025",
+    "sentence_before": "Profesora, ",
+    "sentence_after": "me más tiempo para terminar el ensayo.",
+    "answer": "dé",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Usted command (dar)",
+    "english_hint": "Give (formal usted)",
+    "explanation": "The verb dar in the formal usted command takes a written accent to distinguish it from the preposition de: dé.",
+    "options": [
+      "dé",
+      "des",
+      "den",
+      "doy"
+    ]
+  },
+  {
+    "id": "cmd_026",
+    "sentence_before": "Hijo, ",
+    "sentence_after": " la verdad a tus padres y no mintás.",
+    "answer": "di",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command (irregular)",
+    "english_hint": "Tell (informal tú)",
+    "explanation": "The affirmative command for decir in informal tú is di.",
+    "options": [
+      "di",
+      "dices",
+      "digas",
+      "haz"
+    ]
+  },
+  {
+    "id": "cmd_027",
+    "sentence_before": "Muchachos, ",
+    "sentence_after": " con cuidado por la carretera mojada.",
+    "answer": "conduzcan",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Ustedes command",
+    "english_hint": "Drive (formal ustedes)",
+    "explanation": "Conducir requires a stem change in the subjunctive, leading to conduzcan for usted/ustedes.",
+    "options": [
+      "conduzcan",
+      "conduces",
+      "conduzcanse",
+      "conduce"
+    ]
+  },
+  {
+    "id": "cmd_028",
+    "sentence_before": "Catalina, ",
+    "sentence_after": " las manos antes de sentarte a comer.",
+    "answer": "lávate",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command with reflexive",
+    "english_hint": "Wash yourself (informal tú)",
+    "explanation": "Affirmative tú commands attach the reflexive pronoun at the end and require an accent mark.",
+    "options": [
+      "lávate",
+      "lávese",
+      "lavas",
+      "lave"
+    ]
+  },
+  {
+    "id": "cmd_029",
+    "sentence_before": "Estimados clientes, ",
+    "sentence_after": " su cinturón de seguridad durante todo el vuelo.",
+    "answer": "abrochen",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Ustedes command",
+    "english_hint": "Fasten (formal ustedes)",
+    "explanation": "For plural formal address (ustedes), abrochar becomes abrochen.",
+    "options": [
+      "abrochen",
+      "abroches",
+      "abrocha",
+      "abrochense"
+    ]
+  },
+  {
+    "id": "cmd_030",
+    "sentence_before": "Carlos, ",
+    "sentence_after": " tarde a la cita con el director.",
+    "answer": "no llegues",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Negative Tú command",
+    "english_hint": "Don't arrive (informal tú)",
+    "explanation": "Negative tú commands use the subjunctive with no. Llegar changes g to gu: no llegues.",
+    "options": [
+      "no llegues",
+      "no llegas",
+      "no llegue",
+      "no llegáis"
+    ]
+  },
+  {
+    "id": "cmd_031",
+    "sentence_before": "Maestro, ",
+    "sentence_after": "me la regla gramatical otra vez.",
+    "answer": "explique",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Usted command (-car verb)",
+    "english_hint": "Explain (formal usted)",
+    "explanation": "Verbs ending in -car change c to qu in the formal command: explique.",
+    "options": [
+      "explique",
+      "explicas",
+      "expliques",
+      "expliquen"
+    ]
+  },
+  {
+    "id": "cmd_032",
+    "sentence_before": "Hermano, ",
+    "sentence_after": "me un favor y tráeme agua.",
+    "answer": "haz",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command (irregular)",
+    "english_hint": "Do/Make (informal tú)",
+    "explanation": "Hacer has an irregular affirmative informal command form: haz.",
+    "options": [
+      "haz",
+      "haces",
+      "hagas",
+      "hazme"
+    ]
+  },
+  {
+    "id": "cmd_033",
+    "sentence_before": "Licenciado, ",
+    "sentence_after": " este contrato antes de firmarlo.",
+    "answer": "lea",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Usted command (-er verb)",
+    "english_hint": "Read (formal usted)",
+    "explanation": "Leer in the formal usted command takes the -er/-ir subjunctive ending: lea.",
+    "options": [
+      "lea",
+      "leas",
+      "lean",
+      "lee"
+    ]
+  },
+  {
+    "id": "cmd_034",
+    "sentence_before": "Valeria, ",
+    "sentence_after": " la puerta cuando salgas de la oficina.",
+    "answer": "cierra",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command (stem-changing)",
+    "english_hint": "Close (informal tú)",
+    "explanation": "Cerrar is an e->ie stem-changing verb, resulting in cierra for the affirmative tú command.",
+    "options": [
+      "cierra",
+      "cierre",
+      "cierres",
+      "cerrá"
+    ]
+  },
+  {
+    "id": "cmd_035",
+    "sentence_before": "Clientes, ",
+    "sentence_after": " la amabilidad de esperar un momento.",
+    "answer": "tengan",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Ustedes command (tener)",
+    "english_hint": "Have (formal ustedes)",
+    "explanation": "Tener uses the stem teng- in the subjunctive, yielding tengan for ustedes.",
+    "options": [
+      "tengan",
+      "ten",
+      "tengas",
+      "tenga"
+    ]
+  },
+  {
+    "id": "cmd_036",
+    "sentence_before": "Mariana, ",
+    "sentence_after": " tus juguetes del suelo por favor.",
+    "answer": "recoge",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command",
+    "english_hint": "Pick up (informal tú)",
+    "explanation": "Affirmative informal tú commands use the third-person singular present indicative form: recoge.",
+    "options": [
+      "recoge",
+      "recojas",
+      "recoja",
+      "recoges"
+    ]
+  },
+  {
+    "id": "cmd_037",
+    "sentence_before": "Jefa, ",
+    "sentence_after": " en cuenta mi propuesta para el proyecto.",
+    "answer": "tenga",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Usted command (tener)",
+    "english_hint": "Keep/Have (formal usted)",
+    "explanation": "The formal usted command for tener is tenga.",
+    "options": [
+      "tenga",
+      "tengas",
+      "tengan",
+      "ten"
+    ]
+  },
+  {
+    "id": "cmd_038",
+    "sentence_before": "Mateo, ",
+    "sentence_after": " tan grosero con tus compañeros de clase.",
+    "answer": "no seas",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Negative Tú command (ser)",
+    "english_hint": "Don't be (informal tú)",
+    "explanation": "Ser is irregular in negative informal commands: no seas.",
+    "options": [
+      "no seas",
+      "no eres",
+      "no sea",
+      "no sé"
+    ]
+  },
+  {
+    "id": "cmd_039",
+    "sentence_before": "Estudiantes, ",
+    "sentence_after": " silencio durante el examen final.",
+    "answer": "guarden",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Ustedes command",
+    "english_hint": "Keep (formal ustedes)",
+    "explanation": "For ustedses, regular -ar verbs take -en. Guardar becomes guarden.",
+    "options": [
+      "guarden",
+      "guardes",
+      "guardenes",
+      "guarda"
+    ]
+  },
+  {
+    "id": "cmd_040",
+    "sentence_before": "Lucía, ",
+    "sentence_after": " temprano a la estación para no perder el tren.",
+    "answer": "ve",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command (ir)",
+    "english_hint": "Go (informal tú)",
+    "explanation": "Ir has an irregular affirmative informal command form: ve.",
+    "options": [
+      "ve",
+      "vas",
+      "vaya",
+      "vayas"
+    ]
+  },
+  {
+    "id": "cmd_041",
+    "sentence_before": "Gerente, ",
+    "sentence_after": " este documento con su firma autorizada.",
+    "answer": "valide",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Usted command",
+    "english_hint": "Validate (formal usted)",
+    "explanation": "Regular -ar verbs in the formal usted command end in -e. Validar becomes valide.",
+    "options": [
+      "valide",
+      "valides",
+      "validen",
+      "valida"
+    ]
+  },
+  {
+    "id": "cmd_042",
+    "sentence_before": "Braulio, ",
+    "sentence_after": " tus llaves en la mesa del recibidor.",
+    "answer": "pon",
+    "rule_category": "mandatos_formales_e_informales",
+    "rule_label": "Affirmative Tú command (poner)",
+    "english_hint": "Put (informal tú)",
+    "explanation": "Poner has an irregular affirmative informal command form: pon.",
+    "options": [
+      "pon",
+      "pongas",
+      "ponga",
+      "pones"
+    ]
+  },
+  {
+    "id": "cmd_043",
+    "sentence_before": "Por favor, ",
+    "sentence_after": " este documento antes de firmarlo.",
+    "answer": "lea",
+    "rule_category": "mandatos_formales",
+    "rule_label": "Usted command (-ar verb)",
+    "english_hint": "Read (formal singular)",
+    "explanation": "The subject is 'usted' (implied by 'Por favor'), so the formal imperative for 'leer' (an -er verb, wait, leer is -er, so 'lea' is correct for usted).",
+    "options": [
+      "lea",
+      "lees",
+      "leas",
+      "lean"
+    ]
+  },
+  {
+    "id": "cmd_044",
+    "sentence_before": "No te ",
+    "sentence_after": " tarde a la cita de mañana.",
+    "answer": "duermas",
+    "rule_category": "mandatos_informales",
+    "rule_label": "Negative tú command with stem-change",
+    "english_hint": "Don't fall asleep (informal)",
+    "explanation": "Negative tú commands require the subjunctive mood. The verb 'dormirse' stem-changes o->ue, so the negative command is 'no te duermas'.",
+    "options": [
+      "duermes",
+      "duermas",
+      "duerme",
+      "duerman"
+    ]
+  },
+  {
+    "id": "cmd_045",
+    "sentence_before": "Hijos, ",
+    "sentence_after": " la verdad sobre lo que pasó.",
+    "answer": "digan",
+    "rule_category": "mandatos_formales",
+    "rule_label": "Ustedes command (irregular)",
+    "english_hint": "Tell (formal plural)",
+    "explanation": "Addressing 'hijos' as a group requires the ustedes command. 'Decir' is irregular in the subjunctive, making the ustedes command 'digan'.",
+    "options": [
+      "digan",
+      "digamos",
+      "dicen",
+      "digan"
+    ]
+  },
+  {
+    "id": "cmd_046",
+    "sentence_before": "Ana, ",
+    "sentence_after": " los platos sucios de la cocina.",
+    "answer": "lava",
+    "rule_category": "mandatos_informales",
+    "rule_label": "Affirmative tú command",
+    "english_hint": "Wash (informal)",
+    "explanation": "Affirmative tú commands use the third-person singular present indicative form. For 'lavar', it is 'lava'.",
+    "options": [
+      "lavas",
+      "lave",
+      "lava",
+      "laven"
+    ]
+  },
+  {
+    "id": "cmd_047",
+    "sentence_before": "Señor Pérez, ",
+    "sentence_after": " sentado un momento, por favor.",
+    "answer": "espere",
+    "rule_category": "mandatos_formales",
+    "rule_label": "Usted command",
+    "english_hint": "Wait (formal)",
+    "explanation": "Addressing 'Señor Pérez' requires the formal usted command. The correct form of 'esperar' for usted is 'espere'.",
+    "options": [
+      "espere",
+      "espera",
+      "espere",
+      "esperen"
+    ]
+  },
+  {
+    "id": "cmd_048",
+    "sentence_before": "Santiago, no me ",
+    "sentence_after": " mentiras nunca más.",
+    "answer": "digas",
+    "rule_category": "mandatos_informales",
+    "rule_label": "Negative tú command (irregular)",
+    "english_hint": "Don't tell (informal)",
+    "explanation": "The negative tú command for 'decir' is 'no digas'.",
+    "options": [
+      "digas",
+      "dices",
+      "diga",
+      "digan"
+    ]
+  },
+  {
+    "id": "cmd_049",
+    "sentence_before": "Doctor, ",
+    "sentence_after": "me los resultados de los análisis.",
+    "answer": "explique",
+    "rule_category": "mandatos_formales",
+    "rule_label": "Usted command (-ar verb)",
+    "english_hint": "Explain (formal)",
+    "explanation": "Addressing 'Doctor' requires the usted form. The subjunctive form for 'explicar' with usted is 'explique'.",
+    "options": [
+      "explique",
+      "explicas",
+      "expliques",
+      "expliquen"
+    ]
+  },
+  {
+    "id": "cmd_050",
+    "sentence_before": "Camila, ",
+    "sentence_after": " temprano para terminar el informe.",
+    "answer": "llega",
+    "rule_category": "mandatos_informales",
+    "rule_label": "Affirmative tú command",
+    "english_hint": "Arrive (informal)",
+    "explanation": "Affirmative tú command for 'llegar' is the third-person singular indicative, which is 'llega'.",
+    "options": [
+      "llegues",
+      "llegue",
+      "llega",
+      "lleguen"
+    ]
+  }
 ]

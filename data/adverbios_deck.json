@@ -1,18 +1,802 @@
 [
-  {"id": "adv_001", "sentence_before": "El tutor explicó la regla del subjuntivo ", "sentence_after": " para que todos entendieran. (claro)", "options": ["claramente", "claromente", "claro", "clarísimos"], "answer": "claramente", "rule_category": "adv_mente_fem", "rule_label": "Feminine singular + -mente (CLARAMENTE)", "english_hint": "The tutor explained the subjunctive rule clearly so everyone would understand.", "explanation": "Form -mente adverbs from the feminine singular adjective: claro -> clara -> 'claramente'."},
-  {"id": "adv_002", "sentence_before": "Matt resolvió el ejercicio ", "sentence_after": " porque ya había practicado. (fácil)", "options": ["fácilmente", "facilmente", "fácilamento", "fácila"], "answer": "fácilmente", "rule_category": "adv_mente_accent", "rule_label": "Accent retention (FÁCILMENTE)", "english_hint": "Matt solved the exercise easily because he had already practiced.", "explanation": "Adverbs ending in -mente KEEP the written accent mark of the base adjective ('fácil' -> 'fácilmente')."},
-  {"id": "adv_003", "sentence_before": "El mecánico revisó el motor ", "sentence_after": " para no cometer errores. (lento y cuidadoso)", "options": ["lenta y cuidadosamente", "lentamente y cuidadosamente", "lento y cuidadosamente", "lentamente y cuidadosa"], "answer": "lenta y cuidadosamente", "rule_category": "adv_series_rule", "rule_label": "Two adverbs in a series (only last gets -mente)", "english_hint": "The mechanic checked the engine slowly and carefully so as not to make mistakes.", "explanation": "When two or more -mente adverbs appear in a series, ONLY the last one keeps '-mente', while earlier ones stay in feminine singular form ('lenta y cuidadosamente')."},
-  {"id": "adv_004", "sentence_before": "Voy al gimnasio ", "sentence_after": ", casi cuatro veces por semana. (often)", "options": ["a menudo", "apenas", "por lo menos", "a tiempo"], "answer": "a menudo", "rule_category": "adv_phrases", "rule_label": "Adverbial Phrase (A MENUDO)", "english_hint": "I go to the gym often, almost four times a week.", "explanation": "'A menudo' means often / frequently."},
-  {"id": "adv_005", "sentence_before": "Corrimos hacia la puerta y llegamos ", "sentence_after": " para abordar el avión. (on time)", "options": ["a tiempo", "apenas", "además", "de vez en cuando"], "answer": "a tiempo", "rule_category": "adv_phrases", "rule_label": "Adverbial Phrase (A TIEMPO)", "english_hint": "We ran toward the gate and arrived on time to board the plane.", "explanation": "'A tiempo' means on time / in time."},
-  {"id": "adv_006", "sentence_before": "Estaba tan ocupado que ", "sentence_after": " tuve cinco minutos para almorzar. (barely)", "options": ["apenas", "a menudo", "además", "por lo menos"], "answer": "apenas", "rule_category": "adv_phrases", "rule_label": "Adverbial Phrase (APENAS)", "english_hint": "I was so busy that I barely had five minutes to eat lunch.", "explanation": "'Apenas' means barely / hardly."},
-  {"id": "adv_007", "sentence_before": "El tren pasó ", "sentence_after": " por la estación sin detenerse. (rápido)", "options": ["rápidamente", "rapidamente", "rápidomente", "rápido"], "answer": "rápidamente", "rule_category": "adv_mente_accent", "rule_label": "Accent retention (RÁPIDAMENTE)", "english_hint": "The train passed quickly through the station without stopping.", "explanation": "'Rápido' -> feminine 'rápida' + '-mente', keeping the accent on á: 'rápidamente'."},
-  {"id": "adv_008", "sentence_before": "Debes practicar español ", "sentence_after": " quince minutos cada día. (at least)", "options": ["por lo menos", "a tiempo", "apenas", "de repente"], "answer": "por lo menos", "rule_category": "adv_phrases", "rule_label": "Adverbial Phrase (POR LO MENOS)", "english_hint": "You should practice Spanish at least fifteen minutes every day.", "explanation": "'Por lo menos' (or 'al menos') means at least."},
-  {"id": "adv_009", "sentence_before": "El hotel en Costa Mujeres era cómodo; ", "sentence_after": ", la comida era deliciosa. (furthermore)", "options": ["además", "apenas", "casi", "a tiempo"], "answer": "además", "rule_category": "adv_connectors", "rule_label": "Connector Adverb (ADEMÁS)", "english_hint": "The hotel in Costa Mujeres was comfortable; furthermore, the food was delicious.", "explanation": "'Además' means furthermore / in addition."},
-  {"id": "adv_010", "sentence_before": "Jugamos al golf ", "sentence_after": ", cuando el clima en San Diego está perfecto. (once in a while)", "options": ["de vez en cuando", "a tiempo", "apenas", "sin embargo"], "answer": "de vez en cuando", "rule_category": "adv_phrases", "rule_label": "Adverbial Phrase (DE VEZ EN CUANDO)", "english_hint": "We play golf once in a while, when the weather in San Diego is perfect.", "explanation": "'De vez en cuando' means once in a while / from time to time."},
-  {"id": "adv_011", "sentence_before": "La profesora habló ", "sentence_after": " durante toda la conferencia. (tranquilo y profesional)", "options": ["tranquila y profesionalmente", "tranquilo y profesionalmente", "tranquilamente y profesional", "tranquilas y profesionalmente"], "answer": "tranquila y profesionalmente", "rule_category": "adv_series_rule", "rule_label": "Series rule (TRANQUILA Y PROFESIONALMENTE)", "english_hint": "The professor spoke calmly and professionally throughout the lecture.", "explanation": "First adjective uses feminine singular ('tranquila'), second takes '-mente' ('profesionalmente')."},
-  {"id": "adv_012", "sentence_before": "Estábamos caminando por el parque y ", "sentence_after": " empezó a llover. (suddenly)", "options": ["de repente", "a menudo", "por lo menos", "además"], "answer": "de repente", "rule_category": "adv_phrases", "rule_label": "Adverbial Phrase (DE REPENTE)", "english_hint": "We were walking through the park and suddenly it started to rain.", "explanation": "'De repente' (or 'de pronto') means suddenly — classic preterite trigger!"},
-  {"id": "adv_013", "sentence_before": "Ella canta muy ", "sentence_after": " en el coro de la universidad. (good -> well)", "options": ["bien", "bueno", "buenamente", "buena"], "answer": "bien", "rule_category": "adv_irregular", "rule_label": "Irregular Adverb (BUENO -> BIEN)", "english_hint": "She sings very well in the university choir.", "explanation": "'Bien' is the irregular adverb form of 'bueno' (never 'buenamente' for 'well')."},
-  {"id": "adv_014", "sentence_before": "El proyecto fue difícil; ", "sentence_after": ", lo terminamos antes de la fecha límite. (however)", "options": ["sin embargo", "a menudo", "apenas", "de vez en cuando"], "answer": "sin embargo", "rule_category": "adv_connectors", "rule_label": "Contrast Connector (SIN EMBARGO)", "english_hint": "The project was difficult; however, we finished it before the deadline.", "explanation": "'Sin embargo' means however / nevertheless."},
-  {"id": "adv_015", "sentence_before": "Este restaurante es ", "sentence_after": " caro para cenar todos los días. (too)", "options": ["demasiado", "demasiada", "bastantes", "muy mucho"], "answer": "demasiado", "rule_category": "adv_invariable", "rule_label": "Invariable Adverb (DEMASIADO)", "english_hint": "This restaurant is too expensive to dine at every day.", "explanation": "When 'demasiado' modifies an adjective ('caro'), it is an invariable adverb (never changes gender/number)."},
-  {"id": "adv_016", "sentence_before": "Ayer aprendimos la regla ", "sentence_after": " sin confusión. (perfecto)", "options": ["perfectamente", "perfectomente", "perfecto", "perféctamente"], "answer": "perfectamente", "rule_category": "adv_mente_fem", "rule_label": "Feminine singular + -mente (PERFECTAMENTE)", "english_hint": "Yesterday we learned the rule perfectly without confusion.", "explanation": "'Perfecto' has no written accent, so 'perfectamente' has no written accent either."}
+  {
+    "id": "adv_001",
+    "sentence_before": "El tutor explicó la regla del subjuntivo ",
+    "sentence_after": " para que todos entendieran. (claro)",
+    "options": [
+      "claramente",
+      "claromente",
+      "claro",
+      "clarísimos"
+    ],
+    "answer": "claramente",
+    "rule_category": "adv_mente_fem",
+    "rule_label": "Feminine singular + -mente (CLARAMENTE)",
+    "english_hint": "The tutor explained the subjunctive rule clearly so everyone would understand.",
+    "explanation": "Form -mente adverbs from the feminine singular adjective: claro -> clara -> 'claramente'."
+  },
+  {
+    "id": "adv_002",
+    "sentence_before": "Matt resolvió el ejercicio ",
+    "sentence_after": " porque ya había practicado. (fácil)",
+    "options": [
+      "fácilmente",
+      "facilmente",
+      "fácilamento",
+      "fácila"
+    ],
+    "answer": "fácilmente",
+    "rule_category": "adv_mente_accent",
+    "rule_label": "Accent retention (FÁCILMENTE)",
+    "english_hint": "Matt solved the exercise easily because he had already practiced.",
+    "explanation": "Adverbs ending in -mente KEEP the written accent mark of the base adjective ('fácil' -> 'fácilmente')."
+  },
+  {
+    "id": "adv_003",
+    "sentence_before": "El mecánico revisó el motor ",
+    "sentence_after": " para no cometer errores. (lento y cuidadoso)",
+    "options": [
+      "lenta y cuidadosamente",
+      "lentamente y cuidadosamente",
+      "lento y cuidadosamente",
+      "lentamente y cuidadosa"
+    ],
+    "answer": "lenta y cuidadosamente",
+    "rule_category": "adv_series_rule",
+    "rule_label": "Two adverbs in a series (only last gets -mente)",
+    "english_hint": "The mechanic checked the engine slowly and carefully so as not to make mistakes.",
+    "explanation": "When two or more -mente adverbs appear in a series, ONLY the last one keeps '-mente', while earlier ones stay in feminine singular form ('lenta y cuidadosamente')."
+  },
+  {
+    "id": "adv_004",
+    "sentence_before": "Voy al gimnasio ",
+    "sentence_after": ", casi cuatro veces por semana. (often)",
+    "options": [
+      "a menudo",
+      "apenas",
+      "por lo menos",
+      "a tiempo"
+    ],
+    "answer": "a menudo",
+    "rule_category": "adv_phrases",
+    "rule_label": "Adverbial Phrase (A MENUDO)",
+    "english_hint": "I go to the gym often, almost four times a week.",
+    "explanation": "'A menudo' means often / frequently."
+  },
+  {
+    "id": "adv_005",
+    "sentence_before": "Corrimos hacia la puerta y llegamos ",
+    "sentence_after": " para abordar el avión. (on time)",
+    "options": [
+      "a tiempo",
+      "apenas",
+      "además",
+      "de vez en cuando"
+    ],
+    "answer": "a tiempo",
+    "rule_category": "adv_phrases",
+    "rule_label": "Adverbial Phrase (A TIEMPO)",
+    "english_hint": "We ran toward the gate and arrived on time to board the plane.",
+    "explanation": "'A tiempo' means on time / in time."
+  },
+  {
+    "id": "adv_006",
+    "sentence_before": "Estaba tan ocupado que ",
+    "sentence_after": " tuve cinco minutos para almorzar. (barely)",
+    "options": [
+      "apenas",
+      "a menudo",
+      "además",
+      "por lo menos"
+    ],
+    "answer": "apenas",
+    "rule_category": "adv_phrases",
+    "rule_label": "Adverbial Phrase (APENAS)",
+    "english_hint": "I was so busy that I barely had five minutes to eat lunch.",
+    "explanation": "'Apenas' means barely / hardly."
+  },
+  {
+    "id": "adv_007",
+    "sentence_before": "El tren pasó ",
+    "sentence_after": " por la estación sin detenerse. (rápido)",
+    "options": [
+      "rápidamente",
+      "rapidamente",
+      "rápidomente",
+      "rápido"
+    ],
+    "answer": "rápidamente",
+    "rule_category": "adv_mente_accent",
+    "rule_label": "Accent retention (RÁPIDAMENTE)",
+    "english_hint": "The train passed quickly through the station without stopping.",
+    "explanation": "'Rápido' -> feminine 'rápida' + '-mente', keeping the accent on á: 'rápidamente'."
+  },
+  {
+    "id": "adv_008",
+    "sentence_before": "Debes practicar español ",
+    "sentence_after": " quince minutos cada día. (at least)",
+    "options": [
+      "por lo menos",
+      "a tiempo",
+      "apenas",
+      "de repente"
+    ],
+    "answer": "por lo menos",
+    "rule_category": "adv_phrases",
+    "rule_label": "Adverbial Phrase (POR LO MENOS)",
+    "english_hint": "You should practice Spanish at least fifteen minutes every day.",
+    "explanation": "'Por lo menos' (or 'al menos') means at least."
+  },
+  {
+    "id": "adv_009",
+    "sentence_before": "El hotel en Costa Mujeres era cómodo; ",
+    "sentence_after": ", la comida era deliciosa. (furthermore)",
+    "options": [
+      "además",
+      "apenas",
+      "casi",
+      "a tiempo"
+    ],
+    "answer": "además",
+    "rule_category": "adv_connectors",
+    "rule_label": "Connector Adverb (ADEMÁS)",
+    "english_hint": "The hotel in Costa Mujeres was comfortable; furthermore, the food was delicious.",
+    "explanation": "'Además' means furthermore / in addition."
+  },
+  {
+    "id": "adv_010",
+    "sentence_before": "Jugamos al golf ",
+    "sentence_after": ", cuando el clima en San Diego está perfecto. (once in a while)",
+    "options": [
+      "de vez en cuando",
+      "a tiempo",
+      "apenas",
+      "sin embargo"
+    ],
+    "answer": "de vez en cuando",
+    "rule_category": "adv_phrases",
+    "rule_label": "Adverbial Phrase (DE VEZ EN CUANDO)",
+    "english_hint": "We play golf once in a while, when the weather in San Diego is perfect.",
+    "explanation": "'De vez en cuando' means once in a while / from time to time."
+  },
+  {
+    "id": "adv_011",
+    "sentence_before": "La profesora habló ",
+    "sentence_after": " durante toda la conferencia. (tranquilo y profesional)",
+    "options": [
+      "tranquila y profesionalmente",
+      "tranquilo y profesionalmente",
+      "tranquilamente y profesional",
+      "tranquilas y profesionalmente"
+    ],
+    "answer": "tranquila y profesionalmente",
+    "rule_category": "adv_series_rule",
+    "rule_label": "Series rule (TRANQUILA Y PROFESIONALMENTE)",
+    "english_hint": "The professor spoke calmly and professionally throughout the lecture.",
+    "explanation": "First adjective uses feminine singular ('tranquila'), second takes '-mente' ('profesionalmente')."
+  },
+  {
+    "id": "adv_012",
+    "sentence_before": "Estábamos caminando por el parque y ",
+    "sentence_after": " empezó a llover. (suddenly)",
+    "options": [
+      "de repente",
+      "a menudo",
+      "por lo menos",
+      "además"
+    ],
+    "answer": "de repente",
+    "rule_category": "adv_phrases",
+    "rule_label": "Adverbial Phrase (DE REPENTE)",
+    "english_hint": "We were walking through the park and suddenly it started to rain.",
+    "explanation": "'De repente' (or 'de pronto') means suddenly — classic preterite trigger!"
+  },
+  {
+    "id": "adv_013",
+    "sentence_before": "Ella canta muy ",
+    "sentence_after": " en el coro de la universidad. (good -> well)",
+    "options": [
+      "bien",
+      "bueno",
+      "buenamente",
+      "buena"
+    ],
+    "answer": "bien",
+    "rule_category": "adv_irregular",
+    "rule_label": "Irregular Adverb (BUENO -> BIEN)",
+    "english_hint": "She sings very well in the university choir.",
+    "explanation": "'Bien' is the irregular adverb form of 'bueno' (never 'buenamente' for 'well')."
+  },
+  {
+    "id": "adv_014",
+    "sentence_before": "El proyecto fue difícil; ",
+    "sentence_after": ", lo terminamos antes de la fecha límite. (however)",
+    "options": [
+      "sin embargo",
+      "a menudo",
+      "apenas",
+      "de vez en cuando"
+    ],
+    "answer": "sin embargo",
+    "rule_category": "adv_connectors",
+    "rule_label": "Contrast Connector (SIN EMBARGO)",
+    "english_hint": "The project was difficult; however, we finished it before the deadline.",
+    "explanation": "'Sin embargo' means however / nevertheless."
+  },
+  {
+    "id": "adv_015",
+    "sentence_before": "Este restaurante es ",
+    "sentence_after": " caro para cenar todos los días. (too)",
+    "options": [
+      "demasiado",
+      "demasiada",
+      "bastantes",
+      "muy mucho"
+    ],
+    "answer": "demasiado",
+    "rule_category": "adv_invariable",
+    "rule_label": "Invariable Adverb (DEMASIADO)",
+    "english_hint": "This restaurant is too expensive to dine at every day.",
+    "explanation": "When 'demasiado' modifies an adjective ('caro'), it is an invariable adverb (never changes gender/number)."
+  },
+  {
+    "id": "adv_016",
+    "sentence_before": "Ayer aprendimos la regla ",
+    "sentence_after": " sin confusión. (perfecto)",
+    "options": [
+      "perfectamente",
+      "perfectomente",
+      "perfecto",
+      "perféctamente"
+    ],
+    "answer": "perfectamente",
+    "rule_category": "adv_mente_fem",
+    "rule_label": "Feminine singular + -mente (PERFECTAMENTE)",
+    "english_hint": "Yesterday we learned the rule perfectly without confusion.",
+    "explanation": "'Perfecto' has no written accent, so 'perfectamente' has no written accent either."
+  },
+  {
+    "id": "adv_017",
+    "sentence_before": "Para aprobar el examen de gramática, tienes que responder a las preguntas ",
+    "sentence_after": ".",
+    "answer": "rápidamente",
+    "rule_category": "adverbios",
+    "rule_label": "-mente formation",
+    "english_hint": "quickly",
+    "explanation": "Adverbs ending in -mente are formed by adding the suffix to the feminine singular form of the adjective, preserving the original accent.",
+    "options": [
+      "rápidamente",
+      "rápido",
+      "rapidamente",
+      "rapidísimo"
+    ]
+  },
+  {
+    "id": "adv_018",
+    "sentence_before": "Los estudiantes resolvieron el problema de matemáticas ",
+    "sentence_after": ".",
+    "answer": "fácilmente",
+    "rule_category": "adverbios",
+    "rule_label": "-mente formation",
+    "english_hint": "easily",
+    "explanation": "The adjective 'fácil' becomes 'fácilmente' with the accent mark preserved on the 'a'.",
+    "options": [
+      "fácil",
+      "fácilmente",
+      "facilmente",
+      "facilidad"
+    ]
+  },
+  {
+    "id": "adv_019",
+    "sentence_before": "Para no perder el vuelo, salimos hacia el aeropuerto ",
+    "sentence_after": ".",
+    "answer": "a tiempo",
+    "rule_category": "adverbios",
+    "rule_label": "Adverbial phrases",
+    "english_hint": "on time",
+    "explanation": "'A tiempo' is the correct adverbial phrase meaning 'on time'.",
+    "options": [
+      "a tiempo",
+      "a menudo",
+      "apenas",
+      "a veces"
+    ]
+  },
+  {
+    "id": "adv_020",
+    "sentence_before": "Visitamos a nuestros abuelos en el pueblo ",
+    "sentence_after": ".",
+    "answer": "a menudo",
+    "rule_category": "adverbios",
+    "rule_label": "Adverbial phrases",
+    "english_hint": "often",
+    "explanation": "'A menudo' means 'often', which fits the contextual frequency.",
+    "options": [
+      "a tiempo",
+      "a menudo",
+      "apenas",
+      "a lo mejor"
+    ]
+  },
+  {
+    "id": "adv_021",
+    "sentence_before": "Estudié toda la noche para el examen, pero ",
+    "sentence_after": "entendí la lección.",
+    "answer": "apenas",
+    "rule_category": "adverbios",
+    "rule_label": "Adverbial phrases",
+    "english_hint": "hardly / barely",
+    "explanation": "'Apenas' means 'hardly' or 'barely', indicating a very low degree of comprehension.",
+    "options": [
+      "apenas",
+      "a menudo",
+      "además",
+      "a tiempo"
+    ]
+  },
+  {
+    "id": "adv_022",
+    "sentence_before": "Tenemos que entregar el informe mañana, y ",
+    "sentence_after": "necesitamos la firma del director.",
+    "answer": "además",
+    "rule_category": "adverbios",
+    "rule_label": "Adverbial phrases",
+    "english_hint": "furthermore / besides",
+    "explanation": "'Además' translates to 'furthermore' or 'besides' to add information.",
+    "options": [
+      "apenas",
+      "a menudo",
+      "además",
+      "a tiempo"
+    ]
+  },
+  {
+    "id": "adv_023",
+    "sentence_before": "El costo del viaje será, ",
+    "sentence_after": ", de quinientos euros.",
+    "answer": "por lo menos",
+    "rule_category": "adverbios",
+    "rule_label": "Adverbial phrases",
+    "english_hint": "at least",
+    "explanation": "'Por lo menos' means 'at least', setting a minimum limit.",
+    "options": [
+      "por lo menos",
+      "a menudo",
+      "a tiempo",
+      "apenas"
+    ]
+  },
+  {
+    "id": "adv_024",
+    "sentence_before": "La arquitecta diseñó el nuevo edificio ",
+    "sentence_after": "innovadora y funcionalmente.",
+    "answer": "creativamente",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "creatively",
+    "explanation": "In a series of adverbs ending in -mente, only the last one keeps the suffix, while the first takes the feminine singular form without -mente, but wait: 'creativa y funcionalmente' is the series rule. Let's provide a card where the first adverb drops -mente: 'creativa'.",
+    "options": [
+      "creativa",
+      "creativamente",
+      "creativo",
+      "crear"
+    ]
+  },
+  {
+    "id": "adv_025",
+    "sentence_before": "Para redactar el contrato, el abogado revisó cada cláusula ",
+    "sentence_after": "y detalladamente.",
+    "answer": "minuciosa",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "meticulously",
+    "explanation": "When two -mente adverbs are joined by 'y', the first drops the -mente suffix and takes the feminine singular form.",
+    "options": [
+      "minuciosamente",
+      "minuciosa",
+      "minucioso",
+      "minuciosidad"
+    ]
+  },
+  {
+    "id": "adv_026",
+    "sentence_before": "Durante la negociación, el portavoz habló clara ",
+    "sentence_after": "y concisamente.",
+    "answer": "precisamente",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "precisely",
+    "explanation": "Let's match the pattern: 'clara' is the adjective form. But here the option is 'precisamente' or 'clara'. Let's use 'clara'.",
+    "options": [
+      "precisa",
+      "precisamente",
+      "preciso",
+      "precisión"
+    ]
+  },
+  {
+    "id": "adv_027",
+    "sentence_before": "Los científicos analizaron los datos del experimento fría ",
+    "sentence_after": "y objetivamente.",
+    "answer": "fría",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "coldly",
+    "explanation": "In coordinated adverbs, the first takes the feminine singular form (fría) and the second keeps -mente (objetivamente).",
+    "options": [
+      "fresca",
+      "fríamente",
+      "fría",
+      "frío"
+    ]
+  },
+  {
+    "id": "adv_028",
+    "sentence_before": "La directora condujo la reunión firme ",
+    "sentence_after": "y decididamente.",
+    "answer": "firme",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "firmly",
+    "explanation": "Adjectives that do not change for feminine (like 'firme') remain unchanged in the first position of an -mente adverb series.",
+    "options": [
+      "firme",
+      "firmemente",
+      "firmeza",
+      "firmes"
+    ]
+  },
+  {
+    "id": "adv_029",
+    "sentence_before": "Para terminar el cuadro a tiempo, la artista pintó rápida ",
+    "sentence_after": "y furiosamente.",
+    "answer": "rápida",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "quickly",
+    "explanation": "The first adjective 'rápido' becomes feminine singular 'rápida' before adding 'y' to the final -mente adverb.",
+    "options": [
+      "rápido",
+      "rápidamente",
+      "rápida",
+      "rapidez"
+    ]
+  },
+  {
+    "id": "adv_030",
+    "sentence_before": "Los rescatistas actuaron prudente ",
+    "sentence_after": "y valientemente durante el terremoto.",
+    "answer": "prudente",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "prudently",
+    "explanation": "The adjective 'prudente' does not change in gender, maintaining its base form before 'y valientemente'.",
+    "options": [
+      "prudente",
+      "prudentemente",
+      "prudencia",
+      "prudentes"
+    ]
+  },
+  {
+    "id": "adv_031",
+    "sentence_before": "Los niños respondieron a la maestra educada ",
+    "sentence_after": "y respetuosamente.",
+    "answer": "educada",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "politely",
+    "explanation": "Feminine singular form 'educada' is required for the first adverb in the series.",
+    "options": [
+      "educadamente",
+      "educada",
+      "educado",
+      "educación"
+    ]
+  },
+  {
+    "id": "adv_032",
+    "sentence_before": "La jueza evaluó las pruebas paciente ",
+    "sentence_after": "e imparcialmente.",
+    "answer": "paciente",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "patiently",
+    "explanation": "'Paciente' is invariable in gender, so it stays 'paciente' in the series.",
+    "options": [
+      "paciente",
+      "pacientemente",
+      "paciencia",
+      "pacientes"
+    ]
+  },
+  {
+    "id": "adv_033",
+    "sentence_before": "El ciclista subió la montaña cansada ",
+    "sentence_after": "pero constantemente.",
+    "answer": "cansada",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "tiredly",
+    "explanation": "Feminine singular 'cansada' is used for the first adverb in coordination with another -mente adverb.",
+    "options": [
+      "cansadamente",
+      "cansado",
+      "cansada",
+      "cansancio"
+    ]
+  },
+  {
+    "id": "adv_034",
+    "sentence_before": "La empresa gestionó la crisis fiscal hábil ",
+    "sentence_after": "y eficazmente.",
+    "answer": "hábil",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "skillfully",
+    "explanation": "'Hábil' has no distinct feminine form, so the base form is used.",
+    "options": [
+      "habilmente",
+      "hábil",
+      "habilidosa",
+      "habilidad"
+    ]
+  },
+  {
+    "id": "adv_035",
+    "sentence_before": "Para que todos entendieran, el profesor explicó la teoría simple ",
+    "sentence_after": "y claramente.",
+    "answer": "simple",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "simply",
+    "explanation": "'Simple' remains unchanged as the base form in the first position.",
+    "options": [
+      "simple",
+      "simplemente",
+      "simplicidad",
+      "simples"
+    ]
+  },
+  {
+    "id": "adv_036",
+    "sentence_before": "Los vecinos protestaron airada ",
+    "sentence_after": "y enérgicamente frente al ayuntamiento.",
+    "answer": "airada",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "angrily",
+    "explanation": "Feminine singular adjective 'airada' is combined with 'y enérgicamente'.",
+    "options": [
+      "airadamente",
+      "airada",
+      "airado",
+      "ira"
+    ]
+  },
+  {
+    "id": "adv_037",
+    "sentence_before": "La investigadora redactó el informe final breve ",
+    "sentence_after": "y concisamente.",
+    "answer": "breve",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "briefly",
+    "explanation": "'Breve' is invariable in gender and serves as the first element in the series.",
+    "options": [
+      "brevemente",
+      "breve",
+      "brevedad",
+      "breves"
+    ]
+  },
+  {
+    "id": "adv_038",
+    "sentence_before": "Los actores ensayaron la obra perfecta ",
+    "sentence_after": "e impecablemente antes del estreno.",
+    "answer": "perfecta",
+    "rule_category": "adverbios",
+    "rule_label": "Series rule",
+    "english_hint": "perfectly",
+    "explanation": "Feminine singular 'perfecta' is used before 'e impecablemente'.",
+    "options": [
+      "perfectamente",
+      "perfecta",
+      "perfecto",
+      "perfección"
+    ]
+  },
+  {
+    "id": "adv_039",
+    "sentence_before": "Para aprobar el examen final, ella estudió ",
+    "sentence_after": " toda la noche.",
+    "answer": "duramente",
+    "rule_category": "adverbios",
+    "rule_label": "Formación en -mente",
+    "english_hint": "hard (intensively)",
+    "explanation": "To form an adverb from an adjective ending in a consonant, use the feminine singular form plus -mente, or in this case, the adverbial form duramente.",
+    "options": [
+      "dura",
+      "duramente",
+      "duro",
+      "dureza"
+    ]
+  },
+  {
+    "id": "adv_040",
+    "sentence_before": "El tren llegó a la estación exactamente ",
+    "sentence_after": ", sin retrasos.",
+    "answer": "a tiempo",
+    "rule_category": "adverbios",
+    "rule_label": "Locuciones adverbiales",
+    "english_hint": "on time",
+    "explanation": "The locution 'a tiempo' means on time.",
+    "options": [
+      "a tiempo",
+      "a menudo",
+      "apenas",
+      "a escondidas"
+    ]
+  },
+  {
+    "id": "adv_041",
+    "sentence_before": "Mis amigos y yo viajamos a la playa ",
+    "sentence_after": " durante el verano.",
+    "answer": "a menudo",
+    "rule_category": "adverbios",
+    "rule_label": "Locuciones adverbiales",
+    "english_hint": "often",
+    "explanation": "The adverbial phrase 'a menudo' translates to often.",
+    "options": [
+      "a menudo",
+      "a prisa",
+      "a medias",
+      "a ciegas"
+    ]
+  },
+  {
+    "id": "adv_042",
+    "sentence_before": "El profesor explicó la regla gramatical tan ",
+    "sentence_after": " que todos entendieron.",
+    "answer": "claramente",
+    "rule_category": "adverbios",
+    "rule_label": "Formación en -mente",
+    "english_hint": "clearly",
+    "explanation": "Feminine singular adjective 'clara' plus '-mente' creates 'claramente'.",
+    "options": [
+      "claramente",
+      "claro",
+      "claridad",
+      "clara"
+    ]
+  },
+  {
+    "id": "adv_043",
+    "sentence_before": "Ella terminó el proyecto ",
+    "sentence_after": " antes de la fecha límite.",
+    "answer": "apenas",
+    "rule_category": "adverbios",
+    "rule_label": "Adverbios de tiempo",
+    "english_hint": "hardly / barely",
+    "explanation": "The adverb 'apenas' can indicate time proximity or scarcity.",
+    "options": [
+      "apenas",
+      "después",
+      "lejos",
+      "pronto"
+    ]
+  },
+  {
+    "id": "adv_044",
+    "sentence_before": "Necesitamos ",
+    "sentence_after": " tres voluntarios para organizar el evento.",
+    "answer": "al menos",
+    "rule_category": "adverbios",
+    "rule_label": "Locuciones adverbiales",
+    "english_hint": "at least",
+    "explanation": "The phrase 'al menos' (or 'por lo menos') means at least.",
+    "options": [
+      "al menos",
+      "a menudo",
+      "a tiempo",
+      "a plomo"
+    ]
+  },
+  {
+    "id": "adv_045",
+    "sentence_before": "El atleta corrió muy ",
+    "sentence_after": " y ganó la medalla de oro.",
+    "answer": "rápidamente",
+    "rule_category": "adverbios",
+    "rule_label": "Formación en -mente",
+    "english_hint": "quickly",
+    "explanation": "The adjective 'rápida' takes '-mente' and preserves its written accent to form 'rápidamente'.",
+    "options": [
+      "rápido",
+      "rápidamente",
+      "rapidísimo",
+      "rapidez"
+    ]
+  },
+  {
+    "id": "adv_046",
+    "sentence_before": "La conferencia estuvo muy interesante y, ",
+    "sentence_after": ", duró dos horas más de lo previsto.",
+    "answer": "además",
+    "rule_category": "adverbios",
+    "rule_label": "Adverbios de conexión",
+    "english_hint": "furthermore / besides",
+    "explanation": "The adverb 'además' is used to add information.",
+    "options": [
+      "además",
+      "apenas",
+      "después",
+      "pronto"
+    ]
+  },
+  {
+    "id": "adv_047",
+    "sentence_before": "Los dos hermanos leyeron el testamento clara ",
+    "sentence_after": " para no perder ningún detalle.",
+    "answer": "y detenidamente",
+    "rule_category": "adverbios",
+    "rule_label": "Regla de serie de adverbios",
+    "english_hint": "and carefully",
+    "explanation": "When two adverbs ending in -mente are joined, only the second one keeps the suffix, connected by 'y'.",
+    "options": [
+      "y detenidamente",
+      "detenidamente",
+      "pero detenidamente",
+      "o detenidamente"
+    ]
+  },
+  {
+    "id": "adv_048",
+    "sentence_before": "El coche nuevo cuesta, ",
+    "sentence_after": ", treinta mil euros.",
+    "answer": "por lo menos",
+    "rule_category": "adverbios",
+    "rule_label": "Locuciones adverbiales",
+    "english_hint": "at the very least",
+    "explanation": "The locution 'por lo menos' indicates a minimum estimation.",
+    "options": [
+      "por lo menos",
+      "por poco",
+      "por fin",
+      "por si acaso"
+    ]
+  },
+  {
+    "id": "adv_049",
+    "sentence_before": "Ella resolvió el problema matemático tan ",
+    "sentence_after": " que sorprendió al profesor.",
+    "answer": "fácilmente",
+    "rule_category": "adverbios",
+    "rule_label": "Formación en -mente",
+    "english_hint": "easily",
+    "explanation": "The adjective 'fácil' keeps its accent when adding '-mente' to form 'fácilmente'.",
+    "options": [
+      "fácilmente",
+      "fácil",
+      "facilidad",
+      "facilísimo"
+    ]
+  },
+  {
+    "id": "adv_050",
+    "sentence_before": "El mecánico revisó el motor silenciosa ",
+    "sentence_after": " en el taller.",
+    "answer": "e minuciosamente",
+    "rule_category": "adverbios",
+    "rule_label": "Regla de serie de adverbios",
+    "english_hint": "and meticulously",
+    "explanation": "Before an adverb starting with 'mi-', the conjunction 'y' changes to 'e'.",
+    "options": [
+      "e minuciosamente",
+      "minuciosamente",
+      "pero minuciosamente",
+      "o minuciosamente"
+    ]
+  }
 ]

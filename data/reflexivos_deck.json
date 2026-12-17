@@ -1,18 +1,802 @@
 [
-  {"id": "ref_001", "sentence_before": "Ayer ", "sentence_after": " las llaves del coche en el parque. (I accidentally lost)", "options": ["se me perdieron", "se me perdió", "me perdí", "se nos perdió"], "answer": "se me perdieron", "rule_category": "ref_accidental_se_plural", "rule_label": "Accidental SE — Plural Agreement (SE ME PERDIERON)", "english_hint": "Yesterday I accidentally lost the car keys in the park.", "explanation": "In accidental 'se', the verb agrees with the affected object: 'las llaves' (plural) -> 'se me perdieron'."},
-  {"id": "ref_002", "sentence_before": "¡Qué pena! ", "sentence_after": " la copa de vino en la cocina. (I accidentally broke)", "options": ["Se me rompió", "Se me rompieron", "Me rompí", "Se rompió me"], "answer": "Se me rompió", "rule_category": "ref_accidental_se_singular", "rule_label": "Accidental SE — Singular Agreement (SE ME ROMPIÓ)", "english_hint": "What a shame! I accidentally broke the wineglass in the kitchen.", "explanation": "'La copa' is singular, so the accidental 'se' verb is singular: 'Se me rompió'."},
-  {"id": "ref_003", "sentence_before": "Tomás y Macarena ", "sentence_after": " la mano al conocerse. (shook each other's hand)", "options": ["se dan", "nos damos", "te das", "me doy"], "answer": "se dan", "rule_category": "ref_reciprocal", "rule_label": "Reciprocal Reflexive (SE DAN LA MANO)", "english_hint": "Tomás and Macarena shake hands when meeting.", "explanation": "Reciprocal actions ('each other') use plural reflexive pronouns (nos/os/se) with plural verbs (from U2_L13)."},
-  {"id": "ref_004", "sentence_before": "Mi hermano y yo ", "sentence_after": " muy bien desde niños. (get along with each other)", "options": ["nos llevamos", "se llevan", "me llevo", "os lleváis"], "answer": "nos llevamos", "rule_category": "ref_reciprocal", "rule_label": "Reciprocal Reflexive (NOS LLEVAMOS BIEN)", "english_hint": "My brother and I have gotten along very well since we were kids.", "explanation": "'Mi hermano y yo' = 'nosotros' -> reciprocal pronoun 'nos' + 'llevamos'."},
-  {"id": "ref_005", "sentence_before": "Todos los días ", "sentence_after": " a las seis y media para correr. (yo, levantarse)", "options": ["me levanto", "te levantas", "se levanta", "levanto me"], "answer": "me levanto", "rule_category": "ref_daily", "rule_label": "Daily Reflexive (ME LEVANTO)", "english_hint": "Every day I get up at 6:30 to run.", "explanation": "Place the reflexive pronoun 'me' directly before the conjugated verb."},
-  {"id": "ref_006", "sentence_before": "A Elena ", "sentence_after": " los apuntes en casa. (she accidentally forgot)", "options": ["se le olvidaron", "se le olvidó", "se olvidó", "le olvidaron"], "answer": "se le olvidaron", "rule_category": "ref_accidental_se_plural", "rule_label": "Accidental SE — Plural (SE LE OLVIDARON)", "english_hint": "Elena accidentally forgot the notes at home.", "explanation": "'Los apuntes' is plural -> 'se le olvidaron'."},
-  {"id": "ref_007", "sentence_before": "Los dos amigos ", "sentence_after": " con un abrazo en el aeropuerto. (greeted each other)", "options": ["se saludaron", "se saludó", "nos saludamos", "me saludé"], "answer": "se saludaron", "rule_category": "ref_reciprocal", "rule_label": "Reciprocal Preterite (SE SALUDARON)", "english_hint": "The two friends greeted each other with a hug at the airport.", "explanation": "Plural third-person reciprocal action: 'se saludaron'."},
-  {"id": "ref_008", "sentence_before": "Al bajarnos del coche, ", "sentence_after": " el teléfono al suelo. (my phone accidentally fell)", "options": ["se me cayó", "se me cayeron", "me caí", "se te cayó"], "answer": "se me cayó", "rule_category": "ref_accidental_se_singular", "rule_label": "Accidental SE — Singular (SE ME CAYÓ)", "english_hint": "Getting out of the car, my phone accidentally fell to the ground.", "explanation": "'El teléfono' is singular -> 'se me cayó' ('me caí' would mean I myself fell!)."},
-  {"id": "ref_009", "sentence_before": "Antes de acostarme, siempre ", "sentence_after": " los dientes. (yo, cepillarse)", "options": ["me cepillo", "cepillarme", "se cepilla", "nos cepillamos"], "answer": "me cepillo", "rule_category": "ref_daily", "rule_label": "Daily Reflexive (ME CEPILLO)", "english_hint": "Before going to bed, I always brush my teeth.", "explanation": "With body parts and reflexive verbs in Spanish, use the definite article ('los dientes'), not 'mis'."},
-  {"id": "ref_010", "sentence_before": "En nuestra clase, todos ", "sentence_after": " cuando hay una duda difícil. (help each other)", "options": ["nos ayudamos", "se ayuda", "me ayudo", "te ayudas"], "answer": "nos ayudamos", "rule_category": "ref_reciprocal", "rule_label": "Reciprocal Reflexive (NOS AYUDAMOS)", "english_hint": "In our class, we all help each other when there's a tough question.", "explanation": "'Nuestra clase' includes 'nosotros' -> 'nos ayudamos'."},
-  {"id": "ref_011", "sentence_before": "Mientras jugaba al fútbol, Matt ", "sentence_after": " el pie. (hurt his foot)", "options": ["se lastimó", "se lastimaron", "me lastimé", "lastimó se"], "answer": "se lastimó", "rule_category": "ref_body_injury", "rule_label": "Reflexive Injury (SE LASTIMÓ)", "english_hint": "While playing soccer, Matt hurt his foot.", "explanation": "'Lastimarse el pie' (from U2_L8) is reflexive; 3rd-person singular -> 'se lastimó'."},
-  {"id": "ref_012", "sentence_before": "A nosotros ", "sentence_after": " la gasolina en medio de la autopista. (we ran out of gas)", "options": ["se nos acabó", "se nos acabaron", "nos acabamos", "se me acabó"], "answer": "se nos acabó", "rule_category": "ref_accidental_se_singular", "rule_label": "Accidental SE — Singular (SE NOS ACABÓ)", "english_hint": "We ran out of gas in the middle of the highway.", "explanation": "'La gasolina' is singular, and the IOP for 'nosotros' is 'nos' -> 'se nos acabó'."},
-  {"id": "ref_013", "sentence_before": "Mis padres ", "sentence_after": " en una cafetería en Madrid hace treinta años. (met each other)", "options": ["se conocieron", "se conocían", "nos conocimos", "se conoció"], "answer": "se conocieron", "rule_category": "ref_reciprocal", "rule_label": "Reciprocal Preterite (SE CONOCIERON)", "english_hint": "My parents met each other at a café in Madrid thirty years ago.", "explanation": "Reciprocal 'conocerse' in preterite means 'met each other for the first time'."},
-  {"id": "ref_014", "sentence_before": "Voy a ", "sentence_after": " una chaqueta porque hace frío afuera. (yo, ponerse)", "options": ["ponerme", "ponerse", "me poner", "ponerte"], "answer": "ponerme", "rule_category": "ref_infinitive_attach", "rule_label": "Reflexive Pronoun on Infinitive (PONERME)", "english_hint": "I'm going to put on a jacket because it's cold outside.", "explanation": "Attach 'me' to the infinitive ('voy a ponerme') or place it before 'voy' ('me voy a poner')."},
-  {"id": "ref_015", "sentence_before": "A mis primos ", "sentence_after": " los boletos del concierto. (they accidentally lost the tickets)", "options": ["se les perdieron", "se les perdió", "se le perdieron", "les perdieron"], "answer": "se les perdieron", "rule_category": "ref_accidental_se_plural", "rule_label": "Accidental SE — Plural IOP + Verb (SE LES PERDIERON)", "english_hint": "My cousins accidentally lost the concert tickets.", "explanation": "'Mis primos' -> IOP 'les'; 'los boletos' (plural) -> 'perdieron' -> 'se les perdieron'."},
-  {"id": "ref_016", "sentence_before": "Después de graduarse, Sofía y Carlos ", "sentence_after": " en la playa. (got engaged)", "options": ["se comprometieron", "se comprometió", "nos comprometimos", "comprometieron se"], "answer": "se comprometieron", "rule_category": "ref_reciprocal", "rule_label": "Reciprocal Verb (COMPROMETERSE)", "english_hint": "After graduating, Sofía and Carlos got engaged on the beach.", "explanation": "'Comprometerse' (from U2_L13) = to get engaged; plural preterite -> 'se comprometieron'."}
+  {
+    "id": "ref_001",
+    "sentence_before": "Ayer ",
+    "sentence_after": " las llaves del coche en el parque. (I accidentally lost)",
+    "options": [
+      "se me perdieron",
+      "se me perdió",
+      "me perdí",
+      "se nos perdió"
+    ],
+    "answer": "se me perdieron",
+    "rule_category": "ref_accidental_se_plural",
+    "rule_label": "Accidental SE — Plural Agreement (SE ME PERDIERON)",
+    "english_hint": "Yesterday I accidentally lost the car keys in the park.",
+    "explanation": "In accidental 'se', the verb agrees with the affected object: 'las llaves' (plural) -> 'se me perdieron'."
+  },
+  {
+    "id": "ref_002",
+    "sentence_before": "¡Qué pena! ",
+    "sentence_after": " la copa de vino en la cocina. (I accidentally broke)",
+    "options": [
+      "Se me rompió",
+      "Se me rompieron",
+      "Me rompí",
+      "Se rompió me"
+    ],
+    "answer": "Se me rompió",
+    "rule_category": "ref_accidental_se_singular",
+    "rule_label": "Accidental SE — Singular Agreement (SE ME ROMPIÓ)",
+    "english_hint": "What a shame! I accidentally broke the wineglass in the kitchen.",
+    "explanation": "'La copa' is singular, so the accidental 'se' verb is singular: 'Se me rompió'."
+  },
+  {
+    "id": "ref_003",
+    "sentence_before": "Tomás y Macarena ",
+    "sentence_after": " la mano al conocerse. (shook each other's hand)",
+    "options": [
+      "se dan",
+      "nos damos",
+      "te das",
+      "me doy"
+    ],
+    "answer": "se dan",
+    "rule_category": "ref_reciprocal",
+    "rule_label": "Reciprocal Reflexive (SE DAN LA MANO)",
+    "english_hint": "Tomás and Macarena shake hands when meeting.",
+    "explanation": "Reciprocal actions ('each other') use plural reflexive pronouns (nos/os/se) with plural verbs (from U2_L13)."
+  },
+  {
+    "id": "ref_004",
+    "sentence_before": "Mi hermano y yo ",
+    "sentence_after": " muy bien desde niños. (get along with each other)",
+    "options": [
+      "nos llevamos",
+      "se llevan",
+      "me llevo",
+      "os lleváis"
+    ],
+    "answer": "nos llevamos",
+    "rule_category": "ref_reciprocal",
+    "rule_label": "Reciprocal Reflexive (NOS LLEVAMOS BIEN)",
+    "english_hint": "My brother and I have gotten along very well since we were kids.",
+    "explanation": "'Mi hermano y yo' = 'nosotros' -> reciprocal pronoun 'nos' + 'llevamos'."
+  },
+  {
+    "id": "ref_005",
+    "sentence_before": "Todos los días ",
+    "sentence_after": " a las seis y media para correr. (yo, levantarse)",
+    "options": [
+      "me levanto",
+      "te levantas",
+      "se levanta",
+      "levanto me"
+    ],
+    "answer": "me levanto",
+    "rule_category": "ref_daily",
+    "rule_label": "Daily Reflexive (ME LEVANTO)",
+    "english_hint": "Every day I get up at 6:30 to run.",
+    "explanation": "Place the reflexive pronoun 'me' directly before the conjugated verb."
+  },
+  {
+    "id": "ref_006",
+    "sentence_before": "A Elena ",
+    "sentence_after": " los apuntes en casa. (she accidentally forgot)",
+    "options": [
+      "se le olvidaron",
+      "se le olvidó",
+      "se olvidó",
+      "le olvidaron"
+    ],
+    "answer": "se le olvidaron",
+    "rule_category": "ref_accidental_se_plural",
+    "rule_label": "Accidental SE — Plural (SE LE OLVIDARON)",
+    "english_hint": "Elena accidentally forgot the notes at home.",
+    "explanation": "'Los apuntes' is plural -> 'se le olvidaron'."
+  },
+  {
+    "id": "ref_007",
+    "sentence_before": "Los dos amigos ",
+    "sentence_after": " con un abrazo en el aeropuerto. (greeted each other)",
+    "options": [
+      "se saludaron",
+      "se saludó",
+      "nos saludamos",
+      "me saludé"
+    ],
+    "answer": "se saludaron",
+    "rule_category": "ref_reciprocal",
+    "rule_label": "Reciprocal Preterite (SE SALUDARON)",
+    "english_hint": "The two friends greeted each other with a hug at the airport.",
+    "explanation": "Plural third-person reciprocal action: 'se saludaron'."
+  },
+  {
+    "id": "ref_008",
+    "sentence_before": "Al bajarnos del coche, ",
+    "sentence_after": " el teléfono al suelo. (my phone accidentally fell)",
+    "options": [
+      "se me cayó",
+      "se me cayeron",
+      "me caí",
+      "se te cayó"
+    ],
+    "answer": "se me cayó",
+    "rule_category": "ref_accidental_se_singular",
+    "rule_label": "Accidental SE — Singular (SE ME CAYÓ)",
+    "english_hint": "Getting out of the car, my phone accidentally fell to the ground.",
+    "explanation": "'El teléfono' is singular -> 'se me cayó' ('me caí' would mean I myself fell!)."
+  },
+  {
+    "id": "ref_009",
+    "sentence_before": "Antes de acostarme, siempre ",
+    "sentence_after": " los dientes. (yo, cepillarse)",
+    "options": [
+      "me cepillo",
+      "cepillarme",
+      "se cepilla",
+      "nos cepillamos"
+    ],
+    "answer": "me cepillo",
+    "rule_category": "ref_daily",
+    "rule_label": "Daily Reflexive (ME CEPILLO)",
+    "english_hint": "Before going to bed, I always brush my teeth.",
+    "explanation": "With body parts and reflexive verbs in Spanish, use the definite article ('los dientes'), not 'mis'."
+  },
+  {
+    "id": "ref_010",
+    "sentence_before": "En nuestra clase, todos ",
+    "sentence_after": " cuando hay una duda difícil. (help each other)",
+    "options": [
+      "nos ayudamos",
+      "se ayuda",
+      "me ayudo",
+      "te ayudas"
+    ],
+    "answer": "nos ayudamos",
+    "rule_category": "ref_reciprocal",
+    "rule_label": "Reciprocal Reflexive (NOS AYUDAMOS)",
+    "english_hint": "In our class, we all help each other when there's a tough question.",
+    "explanation": "'Nuestra clase' includes 'nosotros' -> 'nos ayudamos'."
+  },
+  {
+    "id": "ref_011",
+    "sentence_before": "Mientras jugaba al fútbol, Matt ",
+    "sentence_after": " el pie. (hurt his foot)",
+    "options": [
+      "se lastimó",
+      "se lastimaron",
+      "me lastimé",
+      "lastimó se"
+    ],
+    "answer": "se lastimó",
+    "rule_category": "ref_body_injury",
+    "rule_label": "Reflexive Injury (SE LASTIMÓ)",
+    "english_hint": "While playing soccer, Matt hurt his foot.",
+    "explanation": "'Lastimarse el pie' (from U2_L8) is reflexive; 3rd-person singular -> 'se lastimó'."
+  },
+  {
+    "id": "ref_012",
+    "sentence_before": "A nosotros ",
+    "sentence_after": " la gasolina en medio de la autopista. (we ran out of gas)",
+    "options": [
+      "se nos acabó",
+      "se nos acabaron",
+      "nos acabamos",
+      "se me acabó"
+    ],
+    "answer": "se nos acabó",
+    "rule_category": "ref_accidental_se_singular",
+    "rule_label": "Accidental SE — Singular (SE NOS ACABÓ)",
+    "english_hint": "We ran out of gas in the middle of the highway.",
+    "explanation": "'La gasolina' is singular, and the IOP for 'nosotros' is 'nos' -> 'se nos acabó'."
+  },
+  {
+    "id": "ref_013",
+    "sentence_before": "Mis padres ",
+    "sentence_after": " en una cafetería en Madrid hace treinta años. (met each other)",
+    "options": [
+      "se conocieron",
+      "se conocían",
+      "nos conocimos",
+      "se conoció"
+    ],
+    "answer": "se conocieron",
+    "rule_category": "ref_reciprocal",
+    "rule_label": "Reciprocal Preterite (SE CONOCIERON)",
+    "english_hint": "My parents met each other at a café in Madrid thirty years ago.",
+    "explanation": "Reciprocal 'conocerse' in preterite means 'met each other for the first time'."
+  },
+  {
+    "id": "ref_014",
+    "sentence_before": "Voy a ",
+    "sentence_after": " una chaqueta porque hace frío afuera. (yo, ponerse)",
+    "options": [
+      "ponerme",
+      "ponerse",
+      "me poner",
+      "ponerte"
+    ],
+    "answer": "ponerme",
+    "rule_category": "ref_infinitive_attach",
+    "rule_label": "Reflexive Pronoun on Infinitive (PONERME)",
+    "english_hint": "I'm going to put on a jacket because it's cold outside.",
+    "explanation": "Attach 'me' to the infinitive ('voy a ponerme') or place it before 'voy' ('me voy a poner')."
+  },
+  {
+    "id": "ref_015",
+    "sentence_before": "A mis primos ",
+    "sentence_after": " los boletos del concierto. (they accidentally lost the tickets)",
+    "options": [
+      "se les perdieron",
+      "se les perdió",
+      "se le perdieron",
+      "les perdieron"
+    ],
+    "answer": "se les perdieron",
+    "rule_category": "ref_accidental_se_plural",
+    "rule_label": "Accidental SE — Plural IOP + Verb (SE LES PERDIERON)",
+    "english_hint": "My cousins accidentally lost the concert tickets.",
+    "explanation": "'Mis primos' -> IOP 'les'; 'los boletos' (plural) -> 'perdieron' -> 'se les perdieron'."
+  },
+  {
+    "id": "ref_016",
+    "sentence_before": "Después de graduarse, Sofía y Carlos ",
+    "sentence_after": " en la playa. (got engaged)",
+    "options": [
+      "se comprometieron",
+      "se comprometió",
+      "nos comprometimos",
+      "comprometieron se"
+    ],
+    "answer": "se comprometieron",
+    "rule_category": "ref_reciprocal",
+    "rule_label": "Reciprocal Verb (COMPROMETERSE)",
+    "english_hint": "After graduating, Sofía and Carlos got engaged on the beach.",
+    "explanation": "'Comprometerse' (from U2_L13) = to get engaged; plural preterite -> 'se comprometieron'."
+  },
+  {
+    "id": "ref_017",
+    "sentence_before": "Por las mañanas, ",
+    "sentence_after": " a las siete para ir a trabajar.",
+    "answer": "me levanto",
+    "rule_category": "daily_routine",
+    "rule_label": "Reflexive Routine",
+    "english_hint": "I get up",
+    "explanation": "The action of getting oneself up is reflexive.",
+    "options": [
+      "me levanto",
+      "levanto",
+      "me levanta",
+      "levanta"
+    ]
+  },
+  {
+    "id": "ref_018",
+    "sentence_before": "Elena y Carlos ",
+    "sentence_after": " un fuerte abrazo antes de despedirse.",
+    "answer": "se dan",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Action",
+    "english_hint": "they give each other",
+    "explanation": "Reciprocal verbs use plural reflexive pronouns to show a mutual action between two or more people.",
+    "options": [
+      "se dan",
+      "dan",
+      "se da",
+      "da"
+    ]
+  },
+  {
+    "id": "ref_019",
+    "sentence_before": "¡Ay no! ",
+    "sentence_after": " el teléfono móvil en el autobús.",
+    "answer": "se me olvidó",
+    "rule_category": "accidental_se",
+    "rule_label": "Accidental Singular",
+    "english_hint": "I accidentally left behind (my phone)",
+    "explanation": "El teléfono móvil is singular, so the accidental se construction requires the singular verb form.",
+    "options": [
+      "se me olvidó",
+      "me olvidé",
+      "se me olvidaron",
+      "olvidé"
+    ]
+  },
+  {
+    "id": "ref_020",
+    "sentence_before": "Durante la reunión, los directores ",
+    "sentence_after": " cordialmente con un apretón de manos.",
+    "answer": "se saludaron",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Past",
+    "english_hint": "they greeted each other",
+    "explanation": "This expresses a reciprocal action in the preterite tense.",
+    "options": [
+      "se saludaron",
+      "saludaron",
+      "se saludaba",
+      "saludaban"
+    ]
+  },
+  {
+    "id": "ref_021",
+    "sentence_before": "Carmen y Mateo ",
+    "sentence_after": " muchísimo en las redes sociales.",
+    "answer": "se critican",
+    "rule_category": "reciprocal",
+    "rule_label": "Mutual Criticism",
+    "english_hint": "they criticize each other",
+    "explanation": "Reciprocal reflexive used for mutual actions.",
+    "options": [
+      "se critican",
+      "critican",
+      "se critica",
+      "critica"
+    ]
+  },
+  {
+    "id": "ref_022",
+    "sentence_before": "Hija, por favor, ",
+    "sentence_after": " los dientes antes de ver la televisión.",
+    "answer": "lávate",
+    "rule_category": "daily_routine",
+    "rule_label": "Reflexive Imperative",
+    "english_hint": "wash (your teeth)",
+    "explanation": "Affirmative imperative for tu with a reflexive pronoun attached at the end.",
+    "options": [
+      "lávate",
+      "lava",
+      "te lavas",
+      "lavas"
+    ]
+  },
+  {
+    "id": "ref_023",
+    "sentence_before": "Por desgracia, ",
+    "sentence_after": " las llaves de la oficina.",
+    "answer": "se me perdieron",
+    "rule_category": "accidental_se",
+    "rule_label": "Accidental Plural",
+    "english_hint": "I accidentally lost the keys",
+    "explanation": "Las llaves is plural, so the verb must agree in the plural form (perdieron).",
+    "options": [
+      "se me perdieron",
+      "se me perdió",
+      "me perdí",
+      "perdieron"
+    ]
+  },
+  {
+    "id": "ref_024",
+    "sentence_before": "En cuanto suena el despertador, ",
+    "sentence_after": " de la cama inmediatamente.",
+    "answer": "salgo",
+    "rule_category": "daily_routine",
+    "rule_label": "Non-reflexive vs Reflexive",
+    "english_hint": "I leave / I go out",
+    "explanation": "Salir does not require a reflexive pronoun when simply leaving a place or bed in this context, though levantar is reflexive.",
+    "options": [
+      "salgo",
+      "me salgo",
+      "salgo me",
+      "me salgues"
+    ]
+  },
+  {
+    "id": "ref_025",
+    "sentence_before": "Los vecinos de enfrente siempre ",
+    "sentence_after": " cuando se cruzan en el portal.",
+    "answer": "se sonríen",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Smile",
+    "english_hint": "they smile at each other",
+    "explanation": "Reciprocal action involving smiling at one another.",
+    "options": [
+      "se sonríen",
+      "sonríen",
+      "se sonríe",
+      "sonríe"
+    ]
+  },
+  {
+    "id": "ref_026",
+    "sentence_before": "Julio y Beatriz ",
+    "sentence_after": " cartas de amor durante todo el verano.",
+    "answer": "se escribían",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Imperfect",
+    "english_hint": "they wrote to each other",
+    "explanation": "Imperfect tense used for a continuous reciprocal action in the past.",
+    "options": [
+      "se escribían",
+      "escribían",
+      "se escribió",
+      "escribía"
+    ]
+  },
+  {
+    "id": "ref_027",
+    "sentence_before": "¡Qué despiste! ",
+    "sentence_after": " las gafas de sol en la playa.",
+    "answer": "se me quedaron",
+    "rule_category": "accidental_se",
+    "rule_label": "Accidental Plural Leaving",
+    "english_hint": "I accidentally left behind the sunglasses",
+    "explanation": "Gafas de sol is plural, requiring the plural verb 'quedaron'.",
+    "options": [
+      "se me quedaron",
+      "se me quedó",
+      "me quedé",
+      "quedaron"
+    ]
+  },
+  {
+    "id": "ref_028",
+    "sentence_before": "Para mantener una buena salud, ",
+    "sentence_after": " frutas y verduras frescas todos los días.",
+    "answer": "como",
+    "rule_category": "daily_routine",
+    "rule_label": "Aspectual Se",
+    "english_hint": "I eat",
+    "explanation": "Comer can take an aspectual 'me' (me como todo), but without an object specifying totality, standard 'como' is correct.",
+    "options": [
+      "como",
+      "me como",
+      "comemos",
+      "nos como"
+    ]
+  },
+  {
+    "id": "ref_029",
+    "sentence_before": "En la clase de yoga, ",
+    "sentence_after": " profundamente para relajarnos.",
+    "answer": "respiramos",
+    "rule_category": "daily_routine",
+    "rule_label": "Non-reflexive Action",
+    "english_hint": "we breathe",
+    "explanation": "Respirar is an intransitive action here and does not take a reflexive pronoun.",
+    "options": [
+      "respiramos",
+      "nos respiramos",
+      "respiro",
+      "nos respiramos"
+    ]
+  },
+  {
+    "id": "ref_030",
+    "sentence_before": "Durante la discusión, María y Juan ",
+    "sentence_after": " gritos sin escucharse.",
+    "answer": "se lanzaban",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Plural",
+    "english_hint": "they threw at each other",
+    "explanation": "Reciprocal action in the imperfect tense.",
+    "options": [
+      "se lanzaban",
+      "lanzaban",
+      "se lanzó",
+      "lanzaba"
+    ]
+  },
+  {
+    "id": "ref_031",
+    "sentence_before": "¡Qué torpe soy! ",
+    "sentence_after": " los documentos importantes en casa.",
+    "answer": "se me olvidaron",
+    "rule_category": "accidental_se",
+    "rule_label": "Accidental Plural Documents",
+    "english_hint": "I accidentally forgot the documents",
+    "explanation": "Los documentos is plural, so 'olvidaron' is required.",
+    "options": [
+      "se me olvidaron",
+      "se me olvidó",
+      "me olvidé",
+      "olvidé"
+    ]
+  },
+  {
+    "id": "ref_032",
+    "sentence_before": "Por las noches, los niños ",
+    "sentence_after": " temprano para descansar bien.",
+    "answer": "se acuestan",
+    "rule_category": "daily_routine",
+    "rule_label": "Reflexive Routine Plural",
+    "english_hint": "they go to bed",
+    "explanation": "Plural subject los niños requires plural reflexive verb form.",
+    "options": [
+      "se acuestan",
+      "acuestan",
+      "se acuesta",
+      "acuesta"
+    ]
+  },
+  {
+    "id": "ref_033",
+    "sentence_before": "El profesor y los alumnos ",
+    "sentence_after": " respeto mutuo durante el curso.",
+    "answer": "se deben",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Obligation",
+    "english_hint": "they owe each other",
+    "explanation": "Expresses a reciprocal dynamic between teacher and students.",
+    "options": [
+      "se deben",
+      "deben",
+      "se debe",
+      "debe"
+    ]
+  },
+  {
+    "id": "ref_034",
+    "sentence_before": "Cuidado con el café, que ",
+    "sentence_after": " encima de la camisa.",
+    "answer": "se te cayó",
+    "rule_category": "accidental_se",
+    "rule_label": "Accidental Singular Drop",
+    "english_hint": "it accidentally fell on you",
+    "explanation": "El café is singular, so the accidental construction uses 'cayó'.",
+    "options": [
+      "se te cayó",
+      "te caíste",
+      "se te cayeron",
+      "cayó"
+    ]
+  },
+  {
+    "id": "ref_035",
+    "sentence_before": "La jefa y su asistente ",
+    "sentence_after": " las tareas de la oficina equitativamente.",
+    "answer": "se reparten",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Sharing",
+    "english_hint": "they share with each other",
+    "explanation": "Reciprocal reflexive indicating a mutual division of labor.",
+    "options": [
+      "se reparten",
+      "reparten",
+      "se reparte",
+      "reparte"
+    ]
+  },
+  {
+    "id": "ref_036",
+    "sentence_before": "¡Vaya día! ",
+    "sentence_after": " la cartera con todo el dinero.",
+    "answer": "se me perdió",
+    "rule_category": "accidental_se",
+    "rule_label": "Accidental Singular Loss",
+    "english_hint": "I accidentally lost my wallet",
+    "explanation": "La cartera is singular, requiring the singular 'perdió'.",
+    "options": [
+      "se me perdió",
+      "me perdí",
+      "se me perdieron",
+      "perdió"
+    ]
+  },
+  {
+    "id": "ref_037",
+    "sentence_before": "Los socios del club ",
+    "sentence_after": " una vez al mes para cenar juntos.",
+    "answer": "se reúnen",
+    "rule_category": "reciprocal",
+    "rule_label": "Reciprocal Gathering",
+    "english_hint": "they meet / gather",
+    "explanation": "Reunirse is inherently reflexive when people come together.",
+    "options": [
+      "se reúnen",
+      "reúnen",
+      "se reúne",
+      "reúne"
+    ]
+  },
+  {
+    "id": "ref_038",
+    "sentence_before": "Antes de salir de fiesta, mis amigas ",
+    "sentence_after": " con mucho perfume.",
+    "answer": "se perfuman",
+    "rule_category": "daily_routine",
+    "rule_label": "Reflexive Grooming",
+    "english_hint": "they perfume themselves",
+    "explanation": "Grooming action performed on oneself by a plural subject.",
+    "options": [
+      "se perfuman",
+      "perfuman",
+      "se perfuma",
+      "perfuma"
+    ]
+  },
+  {
+    "id": "ref_039",
+    "sentence_before": "Cada mañana, Alicia ",
+    "sentence_after": " a las seis para ir a correr.",
+    "answer": "se levanta",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Daily Routine Reflexives",
+    "english_hint": "She gets up",
+    "explanation": "For the third-person singular subject 'Alicia', the correct reflexive pronoun and verb form is 'se levanta'.",
+    "options": [
+      "se levanta",
+      "te levantas",
+      "nos levantamos",
+      "me levanto"
+    ]
+  },
+  {
+    "id": "ref_040",
+    "sentence_before": "Después de dorcir bien, Elena ",
+    "sentence_after": " con agua fría.",
+    "answer": "se ducha",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Daily Routine Reflexives",
+    "english_hint": "She showers",
+    "explanation": "Subject 'Elena' requires the third-person singular reflexive form 'se ducha'.",
+    "options": [
+      "nos duchamos",
+      "se ducha",
+      "te duchas",
+      "me ducho"
+    ]
+  },
+  {
+    "id": "ref_041",
+    "sentence_before": "En cuanto entro al baño, ",
+    "sentence_after": " los dientes con pasta de menta.",
+    "answer": "me lavo",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Daily Routine Reflexives",
+    "english_hint": "I brush",
+    "explanation": "The first-person singular subject 'yo' (implied) takes the reflexive pronoun 'me' and verb 'lavo'.",
+    "options": [
+      "te lavas",
+      "se lava",
+      "nos lavamos",
+      "me lavo"
+    ]
+  },
+  {
+    "id": "ref_042",
+    "sentence_before": "Antes de salir de casa, los dos hermanos ",
+    "sentence_after": " cariñosamente.",
+    "answer": "se saludan",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Reciprocal Reflexives",
+    "english_hint": "They greet each other",
+    "explanation": "A reciprocal action between plural subjects 'los dos hermanos' requires the third-person plural form 'se saludan'.",
+    "options": [
+      "nos saludamos",
+      "se saludan",
+      "os saludáis",
+      "me saludo"
+    ]
+  },
+  {
+    "id": "ref_043",
+    "sentence_before": "Sofía y Tomás tienen una relación excelente; siempre ",
+    "sentence_after": " cuando tienen un problema.",
+    "answer": "se ayudan",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Reciprocal Reflexives",
+    "english_hint": "They help each other",
+    "explanation": "Reciprocal meaning 'each other' with 'Sofía y Tomás' calls for 'se ayudan'.",
+    "options": [
+      "se ayudan",
+      "nos ayudamos",
+      "os ayudáis",
+      "me ayudo"
+    ]
+  },
+  {
+    "id": "ref_044",
+    "sentence_before": "Al encontrarse en la entrada, los diplomáticos ",
+    "sentence_after": " formalmente.",
+    "answer": "se saludan",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Reciprocal Reflexives",
+    "english_hint": "They shake hands / greet each other",
+    "explanation": "Plural subject 'los diplomáticos' performing a mutual action uses 'se saludan'.",
+    "options": [
+      "se saludan",
+      "nos saludamos",
+      "os saludáis",
+      "me saludo"
+    ]
+  },
+  {
+    "id": "ref_045",
+    "sentence_before": "¡Qué despiste! Maestra, ",
+    "sentence_after": " el bolígrafo en el aula.",
+    "answer": "se me perdió",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Accidental 'Se' (Singular)",
+    "english_hint": "I accidentally lost the pen",
+    "explanation": "The noun 'el bolígrafo' is singular, so the verb agrees as 'perdió'.",
+    "options": [
+      "se me perdió",
+      "se me perdieron",
+      "se te perdió",
+      "se nos perdió"
+    ]
+  },
+  {
+    "id": "ref_046",
+    "sentence_before": "Por desgracia, mientras caminaba por la calle, ",
+    "sentence_after": " las llaves de la oficina.",
+    "answer": "se me perdieron",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Accidental 'Se' (Plural)",
+    "english_hint": "I accidentally lost the keys",
+    "explanation": "The noun 'las llaves' is plural, requiring the plural verb form 'perdieron'.",
+    "options": [
+      "se me perdió",
+      "se me perdieron",
+      "se te perdió",
+      "se nos perdió"
+    ]
+  },
+  {
+    "id": "ref_047",
+    "sentence_before": "Al cocinar la cena, sin querer ",
+    "sentence_after": " la memoria USB con toda la información.",
+    "answer": "se me olvidó",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Accidental 'Se' (Singular)",
+    "english_hint": "I accidentally forgot the USB drive",
+    "explanation": "The singular noun 'la memoria USB' dictates the singular verb 'olvidó'.",
+    "options": [
+      "se me olvidó",
+      "se me olvidaron",
+      "se te olvidó",
+      "se os olvidó"
+    ]
+  },
+  {
+    "id": "ref_048",
+    "sentence_before": "Al salir de viaje de negocios, ",
+    "sentence_after": " los documentos importantes en casa.",
+    "answer": "se le olvidaron",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Accidental 'Se' (Plural)",
+    "english_hint": "He accidentally left behind the important documents",
+    "explanation": "The plural noun 'los documentos' requires the plural verb form 'olvidaron'.",
+    "options": [
+      "se le olvidó",
+      "se le olvidaron",
+      "se me olvidó",
+      "se te olvidó"
+    ]
+  },
+  {
+    "id": "ref_049",
+    "sentence_before": "Maestro, disculpe, hoy ",
+    "sentence_after": " el autobús y por eso llegué tarde.",
+    "answer": "se me pasó",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Accidental 'Se' (Singular)",
+    "english_hint": "I missed the bus accidentally",
+    "explanation": "The singular noun 'el autobús' requires the singular verb 'pasó'.",
+    "options": [
+      "se me pasó",
+      "se me pasaron",
+      "se te pasó",
+      "se nos pasó"
+    ]
+  },
+  {
+    "id": "ref_050",
+    "sentence_before": "Mientras leía las instrucciones, ",
+    "sentence_after": " varios detalles muy importantes.",
+    "answer": "se me escaparon",
+    "rule_category": "verbos_reflexivos",
+    "rule_label": "Accidental 'Se' (Plural)",
+    "english_hint": "Several very important details escaped me",
+    "explanation": "The plural noun 'varios detalles' demands the plural verb 'escaparon'.",
+    "options": [
+      "se me escapó",
+      "se me escaparon",
+      "se te escapó",
+      "se nos escapó"
+    ]
+  }
 ]

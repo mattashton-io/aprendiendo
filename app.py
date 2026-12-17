@@ -4,6 +4,7 @@ from flask import Flask, Response, jsonify, render_template, request
 
 from activities.practice_engine import PRACTICE_MODULES, PracticeRegistry
 from geo_context import get_environment_context
+from learning_optimizer import run_daily_rollup
 from tutor import ACTIVITY_MODES, TUTOR_PERSONAS, TutorRole
 from voice import VoiceService
 
@@ -274,6 +275,28 @@ def activity_save_log(module_id: str):
     round_items = payload.get("round_items") or []
     try:
         return jsonify(practice_registry.get(mid).save_round_log(round_items))
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/jobs/daily-rollup", methods=["POST"])
+def jobs_daily_rollup():
+    """Offload daily practice counters & chat logs to GCS Markdown + re-synthesize SKILLS.md."""
+    payload = request.get_json(silent=True) or {}
+    target_date = payload.get("date")
+    refresh_skills = bool(payload.get("refresh_skills", True))
+    try:
+        result = run_daily_rollup(
+            genai_client=tutor.genai_client,
+            practice_registry=practice_registry,
+            bucket_name=tutor.bucket_name,
+            project_id=tutor.project_id,
+            target_date=target_date,
+            refresh_skills=refresh_skills,
+        )
+        if result.get("skills_updated"):
+            tutor.get_skills_context(force_refresh=True)
+        return jsonify(result)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 

@@ -23,6 +23,7 @@ from google import genai
 from google.cloud import storage
 
 from ingest_lessons import DEFAULT_BUCKET, DEFAULT_PROJECT_ID
+from learning_optimizer import today_local_str
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 GEN_MODEL = os.getenv("GEMINI_ACTIVITY_MODEL", "gemini-3.5-flash-lite")
@@ -149,6 +150,12 @@ class PracticeEngine:
             "total_answered": 0,
             "total_correct": 0,
             "streak": 0,
+            "daily_date": today_local_str(),
+            "daily_answered": 0,
+            "daily_correct": 0,
+            "daily_streak": 0,
+            "daily_missed": [],
+            "recent_missed": [],
         }
         self._loaded = False
 
@@ -194,6 +201,88 @@ class PracticeEngine:
                 pass
 
         self._loaded = True
+        self._rollover_if_new_day()
+
+    def _rollover_if_new_day(self) -> Optional[str]:
+        """If calendar day changed (America/New_York), offload yesterday's progress and reset daily counters."""
+        today = today_local_str()
+        prev_date = self._state.get("daily_date")
+        if not prev_date:
+            self._state["daily_date"] = today
+            return None
+        if prev_date == today:
+            return None
+
+        offloaded_path = None
+        if self._state.get("daily_answered", 0) > 0:
+            offloaded_path = self.offload_and_reset_daily(force_date=prev_date, new_date=today)
+        else:
+            self._state["daily_date"] = today
+            self._state["daily_answered"] = 0
+            self._state["daily_correct"] = 0
+            self._state["daily_streak"] = 0
+            self._state["daily_missed"] = []
+            self._save_state()
+        return offloaded_path
+
+    def offload_and_reset_daily(
+        self,
+        force_date: Optional[str] = None,
+        new_date: Optional[str] = None,
+    ) -> Optional[str]:
+        """Write daily practice progress to GCS `parsed/daily_progress/` and reset daily counters."""
+        self._ensure_loaded()
+        answered = self._state.get("daily_answered", 0)
+        if answered <= 0:
+            if new_date:
+                self._state["daily_date"] = new_date
+                self._save_state()
+            return None
+
+        date_str = force_date or self._state.get("daily_date") or today_local_str()
+        correct = self._state.get("daily_correct", 0)
+        pct = round((correct / answered) * 100) if answered else 0
+        missed = self._state.get("daily_missed") or []
+
+        missed_lines = [
+            f"- **{m.get('full_sentence', '')}** *(chose `{m.get('choice')}`, correct `{m.get('answer')}` — {m.get('rule_label', '')})*"
+            for m in missed
+        ]
+        missed_md = "\n".join(missed_lines) if missed_lines else "- *No mistakes recorded today!*"
+
+        md = (
+            "---\n"
+            f'title: "Daily Progress — {self.meta["title"]} ({date_str})"\n'
+            "type: daily-progress\n"
+            f"date: {date_str}\n"
+            f"activity_mode: {self.module_id}\n"
+            f"answered: {answered}\n"
+            f"correct: {correct}\n"
+            f"accuracy_pct: {pct}\n"
+            f"tags: [spanish, daily-progress, {self.meta['tag']}, fsrs]\n"
+            "---\n\n"
+            f"# Daily Progress: {self.meta['title']} — {date_str}\n\n"
+            f"- **Score:** `{correct}/{answered}` (`{pct}%`)\n"
+            f"- **Related:** [[00-Aprendiendo-Dashboard]], [[SKILLS]], {self.meta['obsidian_link']}\n\n"
+            "## Missed Items to Reinforce\n\n"
+            f"{missed_md}\n"
+        )
+
+        gcs_path = f"parsed/daily_progress/{date_str}_{self.module_id}.md"
+        bucket = self._get_bucket()
+        if bucket is not None:
+            bucket.blob(gcs_path).upload_from_string(
+                md, content_type="text/markdown; charset=utf-8"
+            )
+
+        # Reset daily counters while preserving lifetime FSRS memory schedules
+        self._state["daily_date"] = new_date or today_local_str()
+        self._state["daily_answered"] = 0
+        self._state["daily_correct"] = 0
+        self._state["daily_streak"] = 0
+        self._state["daily_missed"] = []
+        self._save_state()
+        return gcs_path
 
     def _save_state(self) -> None:
         bucket = self._get_bucket()
@@ -224,9 +313,14 @@ class PracticeEngine:
 
     def get_stats_summary(self) -> dict[str, Any]:
         self._ensure_loaded()
+        self._rollover_if_new_day()
         total = self._state.get("total_answered", 0)
         correct = self._state.get("total_correct", 0)
         accuracy = round((correct / total) * 100) if total else 0
+
+        d_total = self._state.get("daily_answered", 0)
+        d_correct = self._state.get("daily_correct", 0)
+        d_accuracy = round((d_correct / d_total) * 100) if d_total else 0
 
         rule_stats: dict[str, dict[str, int]] = self._state.get("rule_stats", {})
         weak_rules: list[tuple[float, str, int]] = []
@@ -254,10 +348,15 @@ class PracticeEngine:
             "module_id": self.module_id,
             "title": self.meta["title"],
             "emoji": self.meta["emoji"],
+            "daily_date": self._state.get("daily_date", today_local_str()),
+            "daily_answered": d_total,
+            "daily_correct": d_correct,
+            "daily_accuracy_pct": d_accuracy,
+            "daily_streak": self._state.get("daily_streak", 0),
             "total_answered": total,
             "total_correct": correct,
             "accuracy_pct": accuracy,
-            "streak": self._state.get("streak", 0),
+            "streak": self._state.get("daily_streak", 0),
             "deck_size": len(self._cards_by_id),
             "due_count": due_count,
             "weakest_rules": [
@@ -319,6 +418,7 @@ class PracticeEngine:
 
     def submit_answer(self, card_id: str, choice: str) -> dict[str, Any]:
         self._ensure_loaded()
+        self._rollover_if_new_day()
         if card_id not in self._cards_by_id:
             raise KeyError(f"Unknown card_id: {card_id}")
 
@@ -340,12 +440,34 @@ class PracticeEngine:
         updated_card, _ = self.scheduler.review_card(fsrs_card, rating)
         fsrs_cards[card_id] = updated_card.to_dict()
 
+        before = card["sentence_before"]
+        needs_cap = not before.strip() or before.strip().endswith(("¡", "¿", ".", "!", "?"))
+        ans_display = answer_str[0].upper() + answer_str[1:] if needs_cap and answer_str else answer_str
+        full_sentence = f"{before}{ans_display}{card['sentence_after']}"
+
         self._state["total_answered"] = self._state.get("total_answered", 0) + 1
+        self._state["daily_answered"] = self._state.get("daily_answered", 0) + 1
         if correct:
             self._state["total_correct"] = self._state.get("total_correct", 0) + 1
+            self._state["daily_correct"] = self._state.get("daily_correct", 0) + 1
             self._state["streak"] = self._state.get("streak", 0) + 1
+            self._state["daily_streak"] = self._state.get("daily_streak", 0) + 1
         else:
             self._state["streak"] = 0
+            self._state["daily_streak"] = 0
+            miss_record = {
+                "card_id": card_id,
+                "full_sentence": full_sentence,
+                "choice": choice_norm,
+                "answer": answer_str,
+                "rule_label": card.get("rule_label", ""),
+                "rule_category": card.get("rule_category", "general"),
+            }
+            self._state.setdefault("daily_missed", []).append(miss_record)
+            recent = self._state.setdefault("recent_missed", [])
+            recent.append(miss_record)
+            if len(recent) > 15:
+                del recent[:-15]
 
         rule_cat = card.get("rule_category", "general")
         r_stats = self._state.setdefault("rule_stats", {}).setdefault(
@@ -356,11 +478,6 @@ class PracticeEngine:
             r_stats["correct"] += 1
 
         self._save_state()
-
-        before = card["sentence_before"]
-        needs_cap = not before.strip() or before.strip().endswith(("¡", "¿", ".", "!", "?"))
-        ans_display = answer_str[0].upper() + answer_str[1:] if needs_cap and answer_str else answer_str
-        full_sentence = f"{before}{ans_display}{card['sentence_after']}"
 
         return {
             "correct": correct,
@@ -385,6 +502,14 @@ class PracticeEngine:
         stats = self.get_stats_summary()
         weak = [w["rule"] for w in stats.get("weakest_rules", [])]
         focus_str = ", ".join(weak) if weak else "core B1+/B2 rules for this topic"
+        recent_missed = self._state.get("recent_missed") or []
+        missed_context = ""
+        if recent_missed:
+            examples = "; ".join(
+                f"{m.get('full_sentence')} (missed: chose {m.get('choice')})"
+                for m in recent_missed[-4:]
+            )
+            missed_context = f" The learner recently missed these patterns—design fresh parallel drills reinforcing them: {examples}."
 
         schema = {
             "type": "object",
@@ -422,7 +547,7 @@ class PracticeEngine:
         prompt = (
             f"Generate {count} brand-new, 100% unambiguous {self.meta['gen_guidance']} "
             f"Tailor themes for a learner in {location} (travel, Mexico, tech, cars, housing, daily life, golf). "
-            f"Prioritize these rule categories: {focus_str}. "
+            f"Prioritize these rule categories: {focus_str}.{missed_context} "
             "Ensure `answer` matches one element in `options` verbatim, and sentence_before + answer + sentence_after "
             "forms a natural, properly spaced Spanish sentence."
         )

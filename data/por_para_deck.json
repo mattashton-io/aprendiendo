@@ -398,5 +398,105 @@
     "rule_label": "Destination (PARA)",
     "english_hint": "Even though it's cold, we're heading for the airport at six.",
     "explanation": "Use 'salir para' when heading toward a destination."
+  },
+  {
+    "id": "pp_041",
+    "sentence_before": "Compramos los billetes de avión ",
+    "sentence_after": " nuestras próximas vacaciones en España.",
+    "answer": "para",
+    "rule_category": "destination",
+    "rule_label": "Intended destination",
+    "english_hint": "We bought the plane tickets for (destination) our upcoming vacation in Spain.",
+    "explanation": "Para is used to indicate the final destination or place someone is heading toward."
+  },
+  {
+    "id": "pp_042",
+    "sentence_before": "Caminamos ",
+    "sentence_after": " el parque central todas las mañanas para hacer ejercicio.",
+    "answer": "por",
+    "rule_category": "movement",
+    "rule_label": "Movement through a place",
+    "english_hint": "We walk through the central park every morning to exercise.",
+    "explanation": "Por is used when describing movement through or along a place."
+  },
+  {
+    "id": "pp_043",
+    "sentence_before": "Necesitamos terminar este informe financiero ",
+    "sentence_after": " el viernes próximo sin falta.",
+    "answer": "para",
+    "rule_category": "deadline",
+    "rule_label": "Time limit or deadline",
+    "english_hint": "We need to finish this financial report by next Friday without fail.",
+    "explanation": "Para indicates a specific deadline or point in the future by which something must be done."
+  },
+  {
+    "id": "pp_044",
+    "sentence_before": "Pagué cincuenta euros ",
+    "sentence_after": " esta chaqueta de cuero en las rebajas.",
+    "answer": "por",
+    "rule_category": "exchange",
+    "rule_label": "Exchange or cost",
+    "english_hint": "I paid fifty euros for this leather jacket during the sales.",
+    "explanation": "Por is used to express an exchange, substitution, or the cost of something."
+  },
+  {
+    "id": "pp_045",
+    "sentence_before": "El nuevo proyecto fue desarrollado ",
+    "sentence_after": " todo el equipo de ingeniería.",
+    "answer": "por",
+    "rule_category": "cause",
+    "rule_label": "Agent in passive voice",
+    "english_hint": "The new project was developed by the entire engineering team.",
+    "explanation": "Por introduces the agent of an action in passive voice sentences."
+  },
+  {
+    "id": "pp_046",
+    "sentence_before": "Este regalo sorpresa es ",
+    "sentence_after": " tu cumpleaños, espero que te guste mucho.",
+    "answer": "para",
+    "rule_category": "recipient",
+    "rule_label": "Intended recipient",
+    "english_hint": "This surprise gift is for your birthday, I hope you like it a lot.",
+    "explanation": "Para indicates the recipient for whom something is intended."
+  },
+  {
+    "id": "pp_047",
+    "sentence_before": "Estudió arquitectura ",
+    "sentence_after": " conseguir un mejor puesto en la constructora.",
+    "answer": "para",
+    "rule_category": "goal",
+    "rule_label": "Goal or objective",
+    "english_hint": "He studied architecture in order to get a better position at the construction company.",
+    "explanation": "Para followed by an infinitive expresses the purpose or goal of an action."
+  },
+  {
+    "id": "pp_048",
+    "sentence_before": "No pudimos viajar a la costa ",
+    "sentence_after": " la huelga general de transportes.",
+    "answer": "por",
+    "rule_category": "cause",
+    "rule_label": "Reason or motive",
+    "english_hint": "We couldn't travel to the coast because of the general transport strike.",
+    "explanation": "Por indicates the cause, reason, or motive behind an event."
+  },
+  {
+    "id": "pp_049",
+    "sentence_before": "Hablaron ",
+    "sentence_after": " teléfono durante más de dos horas anoche.",
+    "answer": "por",
+    "rule_category": "means",
+    "rule_label": "Means of communication",
+    "english_hint": "They talked on the phone for more than two hours last night.",
+    "explanation": "Por is used to designate the medium or means by which something is done, such as communication."
+  },
+  {
+    "id": "pp_050",
+    "sentence_before": "Trabaja ",
+    "sentence_after": " una multinacional muy importante en Madrid.",
+    "answer": "para",
+    "rule_category": "employment",
+    "rule_label": "Employer",
+    "english_hint": "He works for a very important multinational company in Madrid.",
+    "explanation": "Para is used to indicate the employer or company someone works for."
   }
 ]

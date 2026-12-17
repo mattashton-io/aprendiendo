@@ -1,22 +1,802 @@
 [
-  {"id": "pr_001", "sentence_before": "El libro ", "sentence_after": " leí ayer es excelente.", "options": ["que", "lo que", "quien", "quienes"], "answer": "que", "rule_category": "rel_que_thing", "rule_label": "Restrictive clause (QUE)", "english_hint": "The book that I read yesterday is excellent.", "explanation": "Use 'que' as the default relative pronoun for things or people in restrictive clauses without a preposition."},
-  {"id": "pr_002", "sentence_before": "No entiendo ", "sentence_after": " dijo el profesor sobre el subjuntivo.", "options": ["que", "lo que", "quien", "quienes"], "answer": "lo que", "rule_category": "rel_lo_que_abstract", "rule_label": "Abstract idea / 'What' (LO QUE)", "english_hint": "I don't understand what the professor said about the subjunctive.", "explanation": "Use 'lo que' ('what' / 'that which') when referring to an abstract idea or statement rather than a specific noun."},
-  {"id": "pr_003", "sentence_before": "La amiga con ", "sentence_after": " viajé a Costa Mujeres habla tres idiomas.", "options": ["que", "lo que", "quien", "quienes"], "answer": "quien", "rule_category": "rel_quien_preposition", "rule_label": "Person after preposition (QUIEN)", "english_hint": "The friend with whom I traveled to Costa Mujeres speaks three languages.", "explanation": "Use 'quien' (singular) for a person directly after a preposition like 'con', 'para', 'por', or 'a'."},
-  {"id": "pr_004", "sentence_before": "Los vecinos con ", "sentence_after": " hablamos anoche son muy amables.", "options": ["que", "lo que", "quien", "quienes"], "answer": "quienes", "rule_category": "rel_quienes_plural", "rule_label": "Plural people after preposition (QUIENES)", "english_hint": "The neighbors with whom we spoke last night are very kind.", "explanation": "Use 'quienes' (plural) when referring to multiple people after a preposition."},
-  {"id": "pr_005", "sentence_before": "", "sentence_after": " más me gusta de San Diego es el clima.", "options": ["Que", "Lo que", "Quien", "Quienes"], "answer": "Lo que", "rule_category": "rel_lo_que_start", "rule_label": "'What' at start of sentence (LO QUE)", "english_hint": "What I like most about San Diego is the weather.", "explanation": "Use 'Lo que' to begin a sentence meaning 'What...' or 'The thing that...'."},
-  {"id": "pr_006", "sentence_before": "Mi hermana, ", "sentence_after": " vive en Madrid, viene de visita en julio.", "options": ["que", "lo que", "quien", "quienes"], "answer": "quien", "rule_category": "rel_quien_nonrestrictive", "rule_label": "Person between commas (QUIEN)", "english_hint": "My sister, who lives in Madrid, is coming to visit in July.", "explanation": "In non-restrictive clauses set off by commas referring to a person, 'quien' is preferred."},
-  {"id": "pr_007", "sentence_before": "El mecánico ", "sentence_after": " arregló mi coche trabaja muy rápido.", "options": ["que", "lo que", "quien", "quienes"], "answer": "que", "rule_category": "rel_que_person_restrictive", "rule_label": "Restrictive clause for person (QUE)", "english_hint": "The mechanic who fixed my car works very fast.", "explanation": "In restrictive clauses (no commas, no preposition), always use 'que' even for people."},
-  {"id": "pr_008", "sentence_before": "Haz ", "sentence_after": " te parezca mejor para el proyecto.", "options": ["que", "lo que", "quien", "quienes"], "answer": "lo que", "rule_category": "rel_lo_que_abstract", "rule_label": "Abstract 'whatever / what' (LO QUE)", "english_hint": "Do whatever seems best to you for the project.", "explanation": "Use 'lo que' when there is no specific noun antecedent ('whatever / that which')."},
-  {"id": "pr_009", "sentence_before": "El parque ", "sentence_after": " corremos cada mañana está cerca del mar.", "options": ["donde", "quien", "lo que", "quienes"], "answer": "donde", "rule_category": "rel_donde_place", "rule_label": "Place / 'Where' (DONDE)", "english_hint": "The park where we run every morning is near the ocean.", "explanation": "Use 'donde' to connect a clause referring to a physical place."},
-  {"id": "pr_010", "sentence_before": "Los estudiantes, ", "sentence_after": " practicaron toda la semana, sacaron una A.", "options": ["lo que", "quien", "quienes", "donde"], "answer": "quienes", "rule_category": "rel_quienes_nonrestrictive", "rule_label": "Plural people between commas (QUIENES)", "english_hint": "The students, who practiced all week, got an A.", "explanation": "Use 'quienes' for plural people in non-restrictive clauses set off by commas."},
-  {"id": "pr_011", "sentence_before": "Esa es la computadora portátil ", "sentence_after": " compré el mes pasado.", "options": ["que", "lo que", "quien", "quienes"], "answer": "que", "rule_category": "rel_que_thing", "rule_label": "Specific noun antecedent (QUE)", "english_hint": "That is the laptop that I bought last month.", "explanation": "Because 'la computadora portátil' is explicitly named, use 'que' (not 'lo que')."},
-  {"id": "pr_012", "sentence_before": "Dime ", "sentence_after": " necesitas del supermercado.", "options": ["que", "lo que", "quien", "quienes"], "answer": "lo que", "rule_category": "rel_lo_que_abstract", "rule_label": "Unspecified object / 'What' (LO QUE)", "english_hint": "Tell me what you need from the supermarket.", "explanation": "Use 'lo que' when 'what' means 'the things that' (not a direct question)."},
-  {"id": "pr_013", "sentence_before": "La persona a ", "sentence_after": " le envié el correo ya respondió.", "options": ["que", "lo que", "quien", "quienes"], "answer": "quien", "rule_category": "rel_quien_preposition", "rule_label": "Person after 'a' (A QUIEN)", "english_hint": "The person to whom I sent the email already replied.", "explanation": "After the preposition 'a' referring to a singular person, use 'quien'."},
-  {"id": "pr_014", "sentence_before": "Esos son los amigos para ", "sentence_after": " preparé la cena.", "options": ["que", "lo que", "quien", "quienes"], "answer": "quienes", "rule_category": "rel_quienes_plural", "rule_label": "Plural people after 'para' (PARA QUIENES)", "english_hint": "Those are the friends for whom I prepared dinner.", "explanation": "After 'para' referring to plural people, use 'quienes'."},
-  {"id": "pr_015", "sentence_before": "El autor ", "sentence_after": " libro estamos leyendo ganó un premio.", "options": ["cuyo", "quien", "lo que", "que"], "answer": "cuyo", "rule_category": "rel_cuyo_possession", "rule_label": "Possession / 'Whose' (CUYO)", "english_hint": "The author whose book we are reading won an award.", "explanation": "'Cuyo/a/os/as' means 'whose' and agrees in gender and number with the possessed noun ('libro' -> 'cuyo')."},
-  {"id": "pr_016", "sentence_before": "La casa ", "sentence_after": " ventanas miran al jardín es muy luminosa.", "options": ["cuyas", "cuyo", "quienes", "lo que"], "answer": "cuyas", "rule_category": "rel_cuyo_possession", "rule_label": "Possession agreement (CUYAS)", "english_hint": "The house whose windows face the garden is very bright.", "explanation": "'Cuyas' agrees with feminine plural 'ventanas'."},
-  {"id": "pr_017", "sentence_before": "Llegó tarde, ", "sentence_after": " nos sorprendió a todos.", "options": ["que", "lo cual", "quien", "donde"], "answer": "lo cual", "rule_category": "rel_lo_cual_clause", "rule_label": "Whole preceding clause (LO CUAL)", "english_hint": "He arrived late, which surprised all of us.", "explanation": "Use 'lo cual' (or 'lo que') after a comma to refer back to an entire preceding event/clause."},
-  {"id": "pr_018", "sentence_before": "Tengo dos teléfonos; ", "sentence_after": " uso para el trabajo es más nuevo.", "options": ["el que", "la que", "lo que", "quien"], "answer": "el que", "rule_category": "rel_el_que_choice", "rule_label": "'The one that' masculine (EL QUE)", "english_hint": "I have two phones; the one I use for work is newer.", "explanation": "'El que' ('the one that') matches masculine singular 'teléfono'."},
-  {"id": "pr_019", "sentence_before": "De todas las camisas, prefiero ", "sentence_after": " tiene rayas azules.", "options": ["el que", "la que", "lo que", "quien"], "answer": "la que", "rule_category": "rel_la_que_choice", "rule_label": "'The one that' feminine (LA QUE)", "english_hint": "Of all the shirts, I prefer the one that has blue stripes.", "explanation": "'La que' matches feminine singular 'camisa'."},
-  {"id": "pr_020", "sentence_before": "El restaurante ", "sentence_after": " cenamos el sábado sirve tacos increíbles.", "options": ["donde", "quien", "lo que", "cuyo"], "answer": "donde", "rule_category": "rel_donde_place", "rule_label": "Location clause (DONDE)", "english_hint": "The restaurant where we had dinner Saturday serves incredible tacos.", "explanation": "Use 'donde' to refer to a location where an action happens."}
+  {
+    "id": "pr_001",
+    "sentence_before": "El libro ",
+    "sentence_after": " leí ayer es excelente.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "que",
+    "rule_category": "rel_que_thing",
+    "rule_label": "Restrictive clause (QUE)",
+    "english_hint": "The book that I read yesterday is excellent.",
+    "explanation": "Use 'que' as the default relative pronoun for things or people in restrictive clauses without a preposition."
+  },
+  {
+    "id": "pr_002",
+    "sentence_before": "No entiendo ",
+    "sentence_after": " dijo el profesor sobre el subjuntivo.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "lo que",
+    "rule_category": "rel_lo_que_abstract",
+    "rule_label": "Abstract idea / 'What' (LO QUE)",
+    "english_hint": "I don't understand what the professor said about the subjunctive.",
+    "explanation": "Use 'lo que' ('what' / 'that which') when referring to an abstract idea or statement rather than a specific noun."
+  },
+  {
+    "id": "pr_003",
+    "sentence_before": "La amiga con ",
+    "sentence_after": " viajé a Costa Mujeres habla tres idiomas.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "quien",
+    "rule_category": "rel_quien_preposition",
+    "rule_label": "Person after preposition (QUIEN)",
+    "english_hint": "The friend with whom I traveled to Costa Mujeres speaks three languages.",
+    "explanation": "Use 'quien' (singular) for a person directly after a preposition like 'con', 'para', 'por', or 'a'."
+  },
+  {
+    "id": "pr_004",
+    "sentence_before": "Los vecinos con ",
+    "sentence_after": " hablamos anoche son muy amables.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "quienes",
+    "rule_category": "rel_quienes_plural",
+    "rule_label": "Plural people after preposition (QUIENES)",
+    "english_hint": "The neighbors with whom we spoke last night are very kind.",
+    "explanation": "Use 'quienes' (plural) when referring to multiple people after a preposition."
+  },
+  {
+    "id": "pr_005",
+    "sentence_before": "",
+    "sentence_after": " más me gusta de San Diego es el clima.",
+    "options": [
+      "Que",
+      "Lo que",
+      "Quien",
+      "Quienes"
+    ],
+    "answer": "Lo que",
+    "rule_category": "rel_lo_que_start",
+    "rule_label": "'What' at start of sentence (LO QUE)",
+    "english_hint": "What I like most about San Diego is the weather.",
+    "explanation": "Use 'Lo que' to begin a sentence meaning 'What...' or 'The thing that...'."
+  },
+  {
+    "id": "pr_006",
+    "sentence_before": "Mi hermana, ",
+    "sentence_after": " vive en Madrid, viene de visita en julio.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "quien",
+    "rule_category": "rel_quien_nonrestrictive",
+    "rule_label": "Person between commas (QUIEN)",
+    "english_hint": "My sister, who lives in Madrid, is coming to visit in July.",
+    "explanation": "In non-restrictive clauses set off by commas referring to a person, 'quien' is preferred."
+  },
+  {
+    "id": "pr_007",
+    "sentence_before": "El mecánico ",
+    "sentence_after": " arregló mi coche trabaja muy rápido.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "que",
+    "rule_category": "rel_que_person_restrictive",
+    "rule_label": "Restrictive clause for person (QUE)",
+    "english_hint": "The mechanic who fixed my car works very fast.",
+    "explanation": "In restrictive clauses (no commas, no preposition), always use 'que' even for people."
+  },
+  {
+    "id": "pr_008",
+    "sentence_before": "Haz ",
+    "sentence_after": " te parezca mejor para el proyecto.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "lo que",
+    "rule_category": "rel_lo_que_abstract",
+    "rule_label": "Abstract 'whatever / what' (LO QUE)",
+    "english_hint": "Do whatever seems best to you for the project.",
+    "explanation": "Use 'lo que' when there is no specific noun antecedent ('whatever / that which')."
+  },
+  {
+    "id": "pr_009",
+    "sentence_before": "El parque ",
+    "sentence_after": " corremos cada mañana está cerca del mar.",
+    "options": [
+      "donde",
+      "quien",
+      "lo que",
+      "quienes"
+    ],
+    "answer": "donde",
+    "rule_category": "rel_donde_place",
+    "rule_label": "Place / 'Where' (DONDE)",
+    "english_hint": "The park where we run every morning is near the ocean.",
+    "explanation": "Use 'donde' to connect a clause referring to a physical place."
+  },
+  {
+    "id": "pr_010",
+    "sentence_before": "Los estudiantes, ",
+    "sentence_after": " practicaron toda la semana, sacaron una A.",
+    "options": [
+      "lo que",
+      "quien",
+      "quienes",
+      "donde"
+    ],
+    "answer": "quienes",
+    "rule_category": "rel_quienes_nonrestrictive",
+    "rule_label": "Plural people between commas (QUIENES)",
+    "english_hint": "The students, who practiced all week, got an A.",
+    "explanation": "Use 'quienes' for plural people in non-restrictive clauses set off by commas."
+  },
+  {
+    "id": "pr_011",
+    "sentence_before": "Esa es la computadora portátil ",
+    "sentence_after": " compré el mes pasado.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "que",
+    "rule_category": "rel_que_thing",
+    "rule_label": "Specific noun antecedent (QUE)",
+    "english_hint": "That is the laptop that I bought last month.",
+    "explanation": "Because 'la computadora portátil' is explicitly named, use 'que' (not 'lo que')."
+  },
+  {
+    "id": "pr_012",
+    "sentence_before": "Dime ",
+    "sentence_after": " necesitas del supermercado.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "lo que",
+    "rule_category": "rel_lo_que_abstract",
+    "rule_label": "Unspecified object / 'What' (LO QUE)",
+    "english_hint": "Tell me what you need from the supermarket.",
+    "explanation": "Use 'lo que' when 'what' means 'the things that' (not a direct question)."
+  },
+  {
+    "id": "pr_013",
+    "sentence_before": "La persona a ",
+    "sentence_after": " le envié el correo ya respondió.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "quien",
+    "rule_category": "rel_quien_preposition",
+    "rule_label": "Person after 'a' (A QUIEN)",
+    "english_hint": "The person to whom I sent the email already replied.",
+    "explanation": "After the preposition 'a' referring to a singular person, use 'quien'."
+  },
+  {
+    "id": "pr_014",
+    "sentence_before": "Esos son los amigos para ",
+    "sentence_after": " preparé la cena.",
+    "options": [
+      "que",
+      "lo que",
+      "quien",
+      "quienes"
+    ],
+    "answer": "quienes",
+    "rule_category": "rel_quienes_plural",
+    "rule_label": "Plural people after 'para' (PARA QUIENES)",
+    "english_hint": "Those are the friends for whom I prepared dinner.",
+    "explanation": "After 'para' referring to plural people, use 'quienes'."
+  },
+  {
+    "id": "pr_015",
+    "sentence_before": "El autor ",
+    "sentence_after": " libro estamos leyendo ganó un premio.",
+    "options": [
+      "cuyo",
+      "quien",
+      "lo que",
+      "que"
+    ],
+    "answer": "cuyo",
+    "rule_category": "rel_cuyo_possession",
+    "rule_label": "Possession / 'Whose' (CUYO)",
+    "english_hint": "The author whose book we are reading won an award.",
+    "explanation": "'Cuyo/a/os/as' means 'whose' and agrees in gender and number with the possessed noun ('libro' -> 'cuyo')."
+  },
+  {
+    "id": "pr_016",
+    "sentence_before": "La casa ",
+    "sentence_after": " ventanas miran al jardín es muy luminosa.",
+    "options": [
+      "cuyas",
+      "cuyo",
+      "quienes",
+      "lo que"
+    ],
+    "answer": "cuyas",
+    "rule_category": "rel_cuyo_possession",
+    "rule_label": "Possession agreement (CUYAS)",
+    "english_hint": "The house whose windows face the garden is very bright.",
+    "explanation": "'Cuyas' agrees with feminine plural 'ventanas'."
+  },
+  {
+    "id": "pr_017",
+    "sentence_before": "Llegó tarde, ",
+    "sentence_after": " nos sorprendió a todos.",
+    "options": [
+      "que",
+      "lo cual",
+      "quien",
+      "donde"
+    ],
+    "answer": "lo cual",
+    "rule_category": "rel_lo_cual_clause",
+    "rule_label": "Whole preceding clause (LO CUAL)",
+    "english_hint": "He arrived late, which surprised all of us.",
+    "explanation": "Use 'lo cual' (or 'lo que') after a comma to refer back to an entire preceding event/clause."
+  },
+  {
+    "id": "pr_018",
+    "sentence_before": "Tengo dos teléfonos; ",
+    "sentence_after": " uso para el trabajo es más nuevo.",
+    "options": [
+      "el que",
+      "la que",
+      "lo que",
+      "quien"
+    ],
+    "answer": "el que",
+    "rule_category": "rel_el_que_choice",
+    "rule_label": "'The one that' masculine (EL QUE)",
+    "english_hint": "I have two phones; the one I use for work is newer.",
+    "explanation": "'El que' ('the one that') matches masculine singular 'teléfono'."
+  },
+  {
+    "id": "pr_019",
+    "sentence_before": "De todas las camisas, prefiero ",
+    "sentence_after": " tiene rayas azules.",
+    "options": [
+      "el que",
+      "la que",
+      "lo que",
+      "quien"
+    ],
+    "answer": "la que",
+    "rule_category": "rel_la_que_choice",
+    "rule_label": "'The one that' feminine (LA QUE)",
+    "english_hint": "Of all the shirts, I prefer the one that has blue stripes.",
+    "explanation": "'La que' matches feminine singular 'camisa'."
+  },
+  {
+    "id": "pr_020",
+    "sentence_before": "El restaurante ",
+    "sentence_after": " cenamos el sábado sirve tacos increíbles.",
+    "options": [
+      "donde",
+      "quien",
+      "lo que",
+      "cuyo"
+    ],
+    "answer": "donde",
+    "rule_category": "rel_donde_place",
+    "rule_label": "Location clause (DONDE)",
+    "english_hint": "The restaurant where we had dinner Saturday serves incredible tacos.",
+    "explanation": "Use 'donde' to refer to a location where an action happens."
+  },
+  {
+    "id": "pr_021",
+    "sentence_before": "Aquella es la famosa actriz con ",
+    "sentence_after": " trabajé el año pasado en Madrid.",
+    "answer": "quien",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Relativo con preposición",
+    "english_hint": "with whom",
+    "explanation": "Se usa 'quien' después de preposición para referirse a personas en una cláusula relativa.",
+    "options": [
+      "quien",
+      "quienes",
+      "que",
+      "lo que"
+    ]
+  },
+  {
+    "id": "pr_022",
+    "sentence_before": "Los arquitectos a ",
+    "sentence_after": " encargamos el proyecto entregaron los planos hoy.",
+    "answer": "quienes",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Relativo plural con preposición",
+    "english_hint": "to whom",
+    "explanation": "Se usa 'quienes' después de preposición para referirse a múltiples personas.",
+    "options": [
+      "quien",
+      "quienes",
+      "que",
+      "el cual"
+    ]
+  },
+  {
+    "id": "pr_023",
+    "sentence_before": "Todo ",
+    "sentence_after": "brilla bajo el sol no es oro necesariamente.",
+    "answer": "lo que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Neutro lo que",
+    "english_hint": "what / all that",
+    "explanation": "Se emplea 'lo que' para referirse a una idea abstracta o antecedente no especificado.",
+    "options": [
+      "lo que",
+      "que",
+      "el que",
+      "lo cual"
+    ]
+  },
+  {
+    "id": "pr_024",
+    "sentence_before": "Mi abuelo, ",
+    "sentence_after": " vivió la guerra civil, nos cuenta historias increíbles.",
+    "answer": "quien",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Cláusula explicativa",
+    "english_hint": "who",
+    "explanation": "En oraciones explicativas entre comas referidas a una persona singular se usa 'quien'.",
+    "options": [
+      "quien",
+      "que",
+      "el cual",
+      "donde"
+    ]
+  },
+  {
+    "id": "pr_025",
+    "sentence_before": "Entramos en la cueva oscura desde ",
+    "sentence_after": " se ve toda la costa.",
+    "answer": "donde",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Lugar con preposición",
+    "english_hint": "from where",
+    "explanation": "El adverbio 'donde' precedido de preposición indica ubicación física o procedencia.",
+    "options": [
+      "donde",
+      "la que",
+      "que",
+      "lo cual"
+    ]
+  },
+  {
+    "id": "pr_026",
+    "sentence_before": "Compró dos trajes carísimos, ninguno de ",
+    "sentence_after": " le queda bien.",
+    "answer": "los cuales",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Relativo con artículo y cual",
+    "english_hint": "which ones",
+    "explanation": "Tras preposición o cuantificador en oraciones complejas se prefiere 'el cual / los cuales'.",
+    "options": [
+      "los cuales",
+      "los que",
+      "quienes",
+      "que"
+    ]
+  },
+  {
+    "id": "pr_027",
+    "sentence_before": "Me regalaron un libro de poesía ",
+    "sentence_after": " leí en una sola noche.",
+    "answer": "que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Sujeto u objeto directo",
+    "english_hint": "that / which",
+    "explanation": "Se usa 'que' para cosas sin preposición en cláusulas restrictivas directas.",
+    "options": [
+      "que",
+      "lo que",
+      "donde",
+      "quien"
+    ]
+  },
+  {
+    "id": "pr_028",
+    "sentence_before": "Ese pueblo costero, en ",
+    "sentence_after": " pasábamos los veranos, ha cambiado mucho.",
+    "answer": "el que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Lugar con artículo",
+    "english_hint": "in which",
+    "explanation": "Se puede usar 'en el que' para referirse a lugares de forma muy natural.",
+    "options": [
+      "el que",
+      "donde",
+      "lo que",
+      "cuyo"
+    ]
+  },
+  {
+    "id": "pr_029",
+    "sentence_before": "La pintora ",
+    "sentence_after": " obra ganó el premio nacional expondrá mañana.",
+    "answer": "cuya",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Posesivo relativo",
+    "english_hint": "whose",
+    "explanation": "El relativo 'cuyo/a' concuerda en género y número con lo poseído.",
+    "options": [
+      "cuya",
+      "que",
+      "quien",
+      "la cual"
+    ]
+  },
+  {
+    "id": "pr_030",
+    "sentence_before": "Siempre dices ",
+    "sentence_after": " no vas a cumplir después.",
+    "answer": "lo que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Objeto abstracto",
+    "english_hint": "what",
+    "explanation": "Introduce una cláusula que actúa como objeto directo de un concepto abstracto.",
+    "options": [
+      "lo que",
+      "que",
+      "lo cual",
+      "el que"
+    ]
+  },
+  {
+    "id": "pr_031",
+    "sentence_before": "Los vecinos con ",
+    "sentence_after": " viajamos a Italia son muy simpáticos.",
+    "answer": "quienes",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Persona con preposición plural",
+    "english_hint": "with whom",
+    "explanation": "Con preposición y antecedente de persona plural se utiliza 'quienes'.",
+    "options": [
+      "quienes",
+      "que",
+      "los cuales",
+      "cuyos"
+    ]
+  },
+  {
+    "id": "pr_032",
+    "sentence_before": "Estudié toda la noche, ",
+    "sentence_after": " me ayudó a aprobar el examen final.",
+    "answer": "lo cual",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Oración consecutiva",
+    "english_hint": "which thing",
+    "explanation": "Se usa 'lo cual' para referirse a toda una oración previa como antecedente.",
+    "options": [
+      "lo cual",
+      "que",
+      "lo que",
+      "donde"
+    ]
+  },
+  {
+    "id": "pr_033",
+    "sentence_before": "Aquel es el despacho en ",
+    "sentence_after": " firmamos el contrato millonario.",
+    "answer": "donde",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Lugar estático",
+    "english_hint": "where",
+    "explanation": "Indica el lugar exacto donde ocurre una acción sin necesidad de preposición extra.",
+    "options": [
+      "donde",
+      "el que",
+      "que",
+      "cuyo"
+    ]
+  },
+  {
+    "id": "pr_034",
+    "sentence_before": "Las llaves con ",
+    "sentence_after": " abres esta puerta están en la cocina.",
+    "answer": "las que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Cosa con preposición",
+    "english_hint": "with which",
+    "explanation": "Para objetos con preposición se usa el artículo + que.",
+    "options": [
+      "las que",
+      "que",
+      "donde",
+      "las cuales"
+    ]
+  },
+  {
+    "id": "pr_035",
+    "sentence_before": "Los gerentes a ",
+    "sentence_after": " presentaron las quejas renunciaron ayer.",
+    "answer": "quienes",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Objeto indirecto persona",
+    "english_hint": "to whom",
+    "explanation": "El objeto indirecto de persona con preposición requiere 'quienes'.",
+    "options": [
+      "quienes",
+      "que",
+      "los cuales",
+      "cuyos"
+    ]
+  },
+  {
+    "id": "pr_036",
+    "sentence_before": "Me molestó profundamente ",
+    "sentence_after": " llegaras tan tarde a la cita.",
+    "answer": "que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Conjunción subordinante",
+    "english_hint": "that",
+    "explanation": "Introduce una subordinada sustantiva de sujeto.",
+    "options": [
+      "que",
+      "lo que",
+      "el que",
+      "lo cual"
+    ]
+  },
+  {
+    "id": "pr_037",
+    "sentence_before": "Esa montaña, a ",
+    "sentence_after": " subimos el mes pasado, es muy peligrosa.",
+    "answer": "la que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Lugar específico con artículo",
+    "english_hint": "to which",
+    "explanation": "Se emplea 'a la que' para referirse a un destino geográfico femenino.",
+    "options": [
+      "la que",
+      "donde",
+      "que",
+      "la cual"
+    ]
+  },
+  {
+    "id": "pr_038",
+    "sentence_before": "El director de cine de ",
+    "sentence_after": " te hablé ayer estrenará película.",
+    "answer": "quien",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Persona con preposición de",
+    "english_hint": "about whom",
+    "explanation": "Después de 'de' referido a persona se usa 'quien'.",
+    "options": [
+      "quien",
+      "que",
+      "cuyo",
+      "el cual"
+    ]
+  },
+  {
+    "id": "pr_039",
+    "sentence_before": "Tiene tres coches, dos de ",
+    "sentence_after": " son deportivos clásicos.",
+    "answer": "los cuales",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Parte de un todo",
+    "english_hint": "of which",
+    "explanation": "Se emplea 'los cuales' en estructuras partitivas formales.",
+    "options": [
+      "los cuales",
+      "los que",
+      "que",
+      "quienes"
+    ]
+  },
+  {
+    "id": "pr_040",
+    "sentence_before": "Busco un lugar ",
+    "sentence_after": " se pueda descansar en absoluto silencio.",
+    "answer": "donde",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Lugar indefinido",
+    "english_hint": "where",
+    "explanation": "Introduce una cláusula de lugar con antecedente indefinido (un lugar).",
+    "options": [
+      "donde",
+      "que",
+      "en el que",
+      "lo que"
+    ]
+  },
+  {
+    "id": "pr_041",
+    "sentence_before": "Los niños cuyos padres no firmen la autorización ",
+    "sentence_after": " no podrán ir al viaje.",
+    "answer": "no",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Estructura de frase",
+    "english_hint": "will not",
+    "explanation": "Completando la estructura sintáctica natural de la frase.",
+    "options": [
+      "no",
+      "sí",
+      "que",
+      "los cuales"
+    ]
+  },
+  {
+    "id": "pr_042",
+    "sentence_before": "Sabes perfectamente ",
+    "sentence_after": " no tolero las mentiras.",
+    "answer": "que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Conjunción completiva",
+    "english_hint": "that",
+    "explanation": "Conjunción que introduce la proposición subordinada completiva.",
+    "options": [
+      "que",
+      "lo que",
+      "el que",
+      "quien"
+    ]
+  },
+  {
+    "id": "pr_043",
+    "sentence_before": "El museo ",
+    "sentence_after": " visitamos ayer tiene una colección impresionante.",
+    "answer": "que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Direct object relative",
+    "english_hint": "that / which",
+    "explanation": "Que is used for direct objects referring to things when no preposition is present.",
+    "options": [
+      "que",
+      "donde",
+      "quien",
+      "lo que"
+    ]
+  },
+  {
+    "id": "pr_044",
+    "sentence_before": "La persona de ",
+    "sentence_after": " me hablaste es muy inteligente.",
+    "answer": "quien",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "After prepositions with persons",
+    "english_hint": "whom",
+    "explanation": "Quien is used after a preposition when referring to a specific person.",
+    "options": [
+      "que",
+      "quien",
+      "el cual",
+      "donde"
+    ]
+  },
+  {
+    "id": "pr_045",
+    "sentence_before": "No entiendo ",
+    "sentence_after": " estás intentando explicarme.",
+    "answer": "lo que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Neuter relative for abstract concepts",
+    "english_hint": "what / that which",
+    "explanation": "Lo que is used to refer to an abstract idea, concept, or previously stated situation.",
+    "options": [
+      "que",
+      "lo que",
+      "el cual",
+      "donde"
+    ]
+  },
+  {
+    "id": "pr_046",
+    "sentence_before": "La ciudad ",
+    "sentence_after": " nací es muy pequeña y tranquila.",
+    "answer": "donde",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Location relative",
+    "english_hint": "where",
+    "explanation": "Donde is used to indicate place or location without needing an explicit preposition.",
+    "options": [
+      "que",
+      "donde",
+      "la cual",
+      "lo que"
+    ]
+  },
+  {
+    "id": "pr_047",
+    "sentence_before": "Los documentos ",
+    "sentence_after": " firmamos ayer son confidenciales.",
+    "answer": "que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Restrictive relative for things",
+    "english_hint": "that",
+    "explanation": "Que is the most common relative pronoun for restrictive clauses involving things.",
+    "options": [
+      "los cuales",
+      "que",
+      "donde",
+      "quienes"
+    ]
+  },
+  {
+    "id": "pr_048",
+    "sentence_before": "Mi jefe, a ",
+    "sentence_after": " conoces muy bien, es muy exigente.",
+    "answer": "quien",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Non-restrictive relative for people",
+    "english_hint": "whom",
+    "explanation": "Quien is used after personal prepositions in non-restrictive clauses set off by commas.",
+    "options": [
+      "quien",
+      "que",
+      "cuyo",
+      "donde"
+    ]
+  },
+  {
+    "id": "pr_049",
+    "sentence_before": "El coche ",
+    "sentence_after": " motor hace tanto ruido es nuevo.",
+    "answer": "cuyo",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Possessive relative",
+    "english_hint": "whose",
+    "explanation": "Cuyo agrees in gender and number with the possessed noun (motor), acting as a possessive relative.",
+    "options": [
+      "que",
+      "cuyo",
+      "el cual",
+      "donde"
+    ]
+  },
+  {
+    "id": "pr_050",
+    "sentence_before": "Hay muchas cosas ",
+    "sentence_after": " todavía no comprendo.",
+    "answer": "que",
+    "rule_category": "pronombres_relativos",
+    "rule_label": "Relative pronoun for things",
+    "english_hint": "that",
+    "explanation": "Que connects the clause to things (cosas) directly as the object of the verb comprender.",
+    "options": [
+      "lo que",
+      "que",
+      "donde",
+      "quien"
+    ]
+  }
 ]

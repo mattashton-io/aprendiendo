@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements.txt
 
-COPY app.py tutor.py voice.py geo_context.py session_logger.py ingest_lessons.py mcp_server.py SKILLS.md ./
+COPY app.py tutor.py voice.py geo_context.py session_logger.py learning_optimizer.py ingest_lessons.py mcp_server.py SKILLS.md ./
 COPY templates ./templates
 COPY activities ./activities
 COPY data ./data

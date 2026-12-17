@@ -18,6 +18,7 @@ from google.cloud import storage
 
 from geo_context import get_environment_context
 from ingest_lessons import DEFAULT_BUCKET, DEFAULT_PROJECT_ID, resolve_gemini_api_key
+from learning_optimizer import build_optimization_context
 from session_logger import SessionLogger
 
 LOCAL_SKILLS_PATH = Path(__file__).parent / "SKILLS.md"
@@ -231,7 +232,17 @@ class TutorRole:
             parts.append(
                 "Learner Progress Profile (from SKILLS.md — use this to personalize level, "
                 "target grammar, and vocabulary):\n"
-                + skills_md[:12000]
+                + skills_md[:11000]
+            )
+        opt_signals = build_optimization_context(
+            bucket_name=self.bucket_name,
+            project_id=self.project_id,
+        )
+        if opt_signals:
+            parts.append(
+                "Live Learning Optimization Signals (from recent logged sessions & practice mistakes — "
+                "subtly weave these weak spots into today's conversation and drills):\n"
+                + opt_signals[:4000]
             )
         return "\n\n".join(parts)
 

@@ -520,9 +520,13 @@
     // Unified Practice Modules Arena Logic
     function updatePorParaStats(stats) {
       if (!stats) return;
-      ppStreak.textContent = `🔥 ${stats.streak}`;
-      ppAccuracy.textContent = `🎯 ${stats.accuracy_pct}% (${stats.total_correct}/${stats.total_answered})`;
-      ppDue.textContent = `📚 ${stats.due_count} due`;
+      const dStreak = stats.daily_streak ?? stats.streak ?? 0;
+      const dCorrect = stats.daily_correct ?? stats.total_correct ?? 0;
+      const dAnswered = stats.daily_answered ?? stats.total_answered ?? 0;
+      const dAcc = stats.daily_accuracy_pct ?? stats.accuracy_pct ?? 0;
+      ppStreak.textContent = `🔥 Today: ${dStreak}`;
+      ppAccuracy.textContent = `🎯 Today: ${dAnswered ? dAcc + '%' : '--%'} (${dCorrect}/${dAnswered})`;
+      ppDue.textContent = `📚 ${stats.due_count}/${stats.deck_size} due`;
       if (stats.weakest_rules && stats.weakest_rules.length > 0) {
         const w = stats.weakest_rules[0];
         ppWeakRule.textContent = `Focus: ${w.rule.replace(/_/g, ' ')} (${w.accuracy_pct}%)`;

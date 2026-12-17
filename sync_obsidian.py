@@ -139,12 +139,23 @@ def sync_vault(
         "sessions": vault_dir / "Lessons" / "Sessions",
         "vocab": vault_dir / "Lessons" / "Vocab",
         "app_sessions": vault_dir / "App-Sessions",
+        "daily_progress": vault_dir / "Daily-Progress",
     }
     for d in dirs.values():
         d.mkdir(parents=True, exist_ok=True)
 
-    counts = {"skills": 0, "grammar": 0, "recordings": 0, "sessions": 0, "vocab": 0, "app_sessions": 0}
-    note_lists: dict[str, list[str]] = {k: [] for k in ("recordings", "sessions", "vocab", "app_sessions")}
+    counts = {
+        "skills": 0,
+        "grammar": 0,
+        "recordings": 0,
+        "sessions": 0,
+        "vocab": 0,
+        "app_sessions": 0,
+        "daily_progress": 0,
+    }
+    note_lists: dict[str, list[str]] = {
+        k: [] for k in ("recordings", "sessions", "vocab", "app_sessions", "daily_progress")
+    }
 
     # 1. Sync SKILLS.md into vault/SKILLS.md
     skills_blob = bucket.blob("SKILLS.md")
@@ -183,6 +194,10 @@ def sync_vault(
             target_dir = dirs["app_sessions"]
             note_type = "app-session"
             bucket_key = "app_sessions"
+        elif category == "daily_progress":
+            target_dir = dirs["daily_progress"]
+            note_type = "daily-progress"
+            bucket_key = "daily_progress"
         else:
             target_dir = dirs["sessions"]
             note_type = "lesson-note"
@@ -227,6 +242,7 @@ def sync_vault(
     )
     recording_links = "\n".join(f"- [[{s}]]" for s in sorted(note_lists["recordings"], reverse=True)) or "- *(None yet)*"
     app_session_links = "\n".join(f"- [[{s}]]" for s in sorted(note_lists["app_sessions"], reverse=True)[:15]) or "- *(Save a session in Aprendiendo to populate)*"
+    daily_progress_links = "\n".join(f"- [[{s}]]" for s in sorted(note_lists["daily_progress"], reverse=True)[:15]) or "- *(Auto-populated each day at rollover)*"
     vocab_links = "\n".join(f"- [[{s}]]" for s in sorted(note_lists["vocab"])) or "- *(None yet)*"
 
     dashboard_md = (
@@ -246,6 +262,8 @@ def sync_vault(
         f"{recording_links}\n\n"
         "## Recent Aprendiendo App Coaching Sessions\n"
         f"{app_session_links}\n\n"
+        "## Daily Progress Rollups\n"
+        f"{daily_progress_links}\n\n"
         "## Vocabulary Sheets & References\n"
         f"{vocab_links}\n\n"
         f"## Curriculum Worksheets\n"
